@@ -1,0 +1,372 @@
+{
+ "server": "dagstudio-mcp",
+ "checked_at": "2026-12-10T01:40Z",
+ "status": "CONNECTED",
+ "transport": "stdio",
+ "sandbox": "Claude cloud container (linux, python 3.13.18, node 22.23.5)",
+ "repo": "https://github.com/Black-Swan-Causal-Labs/dagstudio-mcp",
+ "commit": "ba5488dad3a416ca2baaedfd79a20cb7527af1aa",
+ "commit_date": "2026-11-12",
+ "package_version": "0.1.0 (package.json + server.json)",
+ "spec_version": "engine_version 0.3.0+ba5488d; dagitty concordance 15/15 (ref commit 7a65777); MCP_REQUIREMENTS.md v1",
+ "setup": [
+  "git clone https://github.com/Black-Swan-Causal-Labs/dagstudio-mcp $MCP_HOME/dagstudio-mcp",
+  "git -C $MCP_HOME/dagstudio-mcp checkout ba5488dad3a416ca2baaedfd79a20cb7527af1aa",
+  "cd $MCP_HOME/dagstudio-mcp && npm ci && npm run build   # Node >=20; tested on v22.23.5"
+ ],
+ "launch": {
+  "command": "node",
+  "args": [
+   "$MCP_HOME/dagstudio-mcp/dist/index.js"
+  ],
+  "cwd": "$MCP_HOME/dagstudio-mcp"
+ },
+ "notes": [
+  "Analytical MCP (src/index.ts stdio entry). Hosted endpoint and WebMCP canvas NOT used; no token used.",
+  "Stateless: each call takes the full DAG (canonical object or dagitty_string).",
+  "No orchestration skill in repo."
+ ],
+ "protocol_version": "2025-11-25",
+ "server_info": {
+  "name": "dag-studio-mcp",
+  "version": "0.1.0"
+ },
+ "initialize_ms": 185,
+ "server_instructions": null,
+ "tool_count": 9,
+ "tools": [
+  {
+   "name": "parse_dagitty",
+   "description": "Parse a dagitty DSL string into the canonical DAG shape used by other DAG Studio tools. Accepts the bare DSL (dag { ... }, as exported by dagitty.net) and the R forms dagitty('dag { ... }'), dagitty(\"...\"), and dagitty::dagitty(...). Supports quoted node names, chains (A -> B -> C), and node groups ({A B} -> C).\n\nA bidirected edge (A <-> B) is converted to an explicit latent common cause and reported in `warnings`. Undirected edges (--) and anything else that cannot be represented as a DAG are rejected with an error; no statement is ever dropped silently.\n\nThis tool parses notation; it does not validate that the encoded DAG is a correct or complete causal model. That is a domain-knowledge question outside the scope of any graph tool.\n\nWhen the DAG depicts a paper's causal model, encode the structural assumptions of the study being protocolized, including those that are implicit in the analytical approach (what is adjusted for, what is treated as exposure or outcome, what is decomposed into mediators, what is acknowledged as unmeasured or latent confounding, and what is conditioned on as a collider), rather than only what is formally depicted. Most papers contain no explicit DAG; the structural commitments live in the methods and the choice of estimator. Surface the construct-vs-reproduce ambiguity to the user before constructing the DAG, and do not silently overlay normative or theoretical positions from outside literature onto the paper's stated estimand.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "dagitty_string": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000,
+      "description": "A dagitty DSL string, e.g. \"dag { X [exposure]; Y [outcome]; X -> Y }\" or \"dagitty('dag { X [exposure]; Y [outcome]; X -> Y }')\"."
+     }
+    },
+    "required": [
+     "dagitty_string"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": null,
+   "annotations": null
+  },
+  {
+   "name": "analyze_dag",
+   "description": "Returns identifiability status and minimal adjustment sets given the DAG provided. Specifically: open backdoor paths from exposure to outcome (Pearl 2009 Theorem 3.3.2), the minimal sufficient adjustment sets that block them, and all directed paths.\n\nAccepts either a canonical DAG object or a `dagitty_string`. Returns a diagnostics block summarizing identifiability, unmeasured confounding, and any flagged issues, plus a static concordance attestation for the engine release.\n\nDAG Studio verifies analyses given a DAG. It does not verify that the DAG correctly encodes domain knowledge or that the variables are measurable in any specific dataset. Outputs are conditional on the encoded structure.\n\nWhen the DAG is meant to depict a paper's causal model, the encoded structure should reflect the paper's own structural assumptions, including those implicit in its analytical approach (what is adjusted for, what is treated as exposure or outcome, what is decomposed into mediators, what is acknowledged as unmeasured or latent confounding, and what is conditioned on as a collider), rather than an external theoretical framing imported from other literature. If the paper contains no explicit DAG, surface the construct-vs-reproduce ambiguity to the user before treating downstream analysis as a reproduction of the paper.",
+   "inputSchema": {
+    "type": "object",
+    "description": "Provide either a canonical DAG (nodes + edges + optional exposure/outcome) OR a dagitty_string. Mixing the two is allowed but only the dagitty_string is used when present; the DAG fields are ignored, and an invalid dagitty_string is an error rather than a fallback to the DAG fields.",
+    "properties": {
+     "nodes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "type": {
+         "type": "string",
+         "enum": [
+          "exposure",
+          "outcome",
+          "confounder",
+          "mediator",
+          "latent",
+          "modifier",
+          "unclassified"
+         ]
+        },
+        "x": {
+         "type": "number"
+        },
+        "y": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "id",
+        "label"
+       ]
+      }
+     },
+     "edges": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "src": {
+         "type": "string"
+        },
+        "tgt": {
+         "type": "string"
+        },
+        "id": {
+         "type": "string"
+        },
+        "bend": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "src",
+        "tgt"
+       ]
+      }
+     },
+     "exposure": {
+      "type": "string"
+     },
+     "outcome": {
+      "type": "string"
+     },
+     "dagitty_string": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Alternative input: dagitty('dag { ... }') DSL parsed before analysis."
+     }
+    }
+   },
+   "outputSchema": null,
+   "annotations": null
+  },
+  {
+   "name": "check_overadjustment",
+   "description": "Validate a proposed adjustment set for the total effect of exposure on outcome. Answers two questions: (1) is the set SUFFICIENT — does it block every backdoor path (exact d-separation test; `sufficient`, with any paths left open in `open_backdoor_paths`); and (2) does it OVERADJUST — does any member bias the estimate. `ok` is true only when the set is sufficient and free of overadjustment. Use this to check the covariates a paper or protocol actually adjusted for.\n\nOveradjustment failure modes:\n  • descendant_of_exposure — variable is caused by the exposure; conditioning on it blocks part of the causal effect being estimated, changing the estimand (Schisterman 2009).\n  • collider — variable is a collider on a non-causal X→Y path whose conditioning opens that path; conditioning is unjustified unless another set member re-blocks it.\n  • descendant_of_collider — variable is downstream of an unconditioned collider; conditioning induces the same M-bias as conditioning on the collider directly (Greenland 2003).\n\nAlso warns (without failing the set) when a member is instrument-like — it affects the outcome only through the exposure — or is declared latent.\n\nAccepts either a canonical DAG object or a dagitty_string; both forms must be paired with adjustment_set.\n\nOutputs are conditional on the encoded structure. DAG Studio verifies analyses given a DAG; it does not verify the DAG correctly encodes domain knowledge.",
+   "inputSchema": {
+    "type": "object",
+    "description": "Provide either `dag` (canonical DAG object) or `dagitty_string`, plus the `adjustment_set` to evaluate.",
+    "properties": {
+     "dag": {
+      "type": "object",
+      "description": "Canonical DAG object (nodes + edges + exposure + outcome)."
+     },
+     "dagitty_string": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Alternative DAG input: dagitty('dag { ... }') DSL."
+     },
+     "adjustment_set": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Array of node ids proposed for adjustment."
+     }
+    },
+    "required": [
+     "adjustment_set"
+    ]
+   },
+   "outputSchema": null,
+   "annotations": null
+  },
+  {
+   "name": "get_canonical_example",
+   "description": "Return one of the canonical validated DAGs from the engine's test suite by ID (T01–T15 for backdoor / adjustment-set canonical structures, EM01–EM20 for effect-modification structures from VanderWeele-Robins 2007 and Weinberg 2007). Useful for few-shot prompting, regression checks, and teaching. The returned DAG is the same one the engine is validated against, so analyze_dag's output on it will match the listed expected values.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Test ID. Main-suite IDs are T01–T15; effect-modification IDs are EM01–EM20."
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": null,
+   "annotations": null
+  },
+  {
+   "name": "validate_engine",
+   "description": "Run the canonical validation suite (T01–T15 backdoor / adjustment-set cases, EM01–EM20 effect-modification structures from VanderWeele-Robins 2007 and Weinberg 2007) against the current engine and return pass/fail per case. Use this when an agent or reviewer wants to verify the engine is trustworthy before relying on analyze_dag, check_overadjustment, or classify_effect_modification.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "suite": {
+      "type": "string",
+      "enum": [
+       "main",
+       "effect_modification",
+       "all"
+      ],
+      "description": "'main' runs T01–T15. 'effect_modification' runs EM01–EM20. 'all' runs both. Default: 'all'."
+     }
+    },
+    "additionalProperties": false
+   },
+   "outputSchema": null,
+   "annotations": null
+  },
+  {
+   "name": "generate_code",
+   "description": "Emit idiomatic Python (networkx.DiGraph) or R (dagitty DSL) source representing the DAG. The identifier_map lets agents trace canvas labels to sanitized code identifiers when these differ (e.g., when labels contain spaces or special characters that aren't valid Python/R identifiers). Useful for handing the DAG to a downstream analysis pipeline. Also returns dagstudio_url — a one-click deep-link that opens the same DAG on the DAG Studio canvas at dagstudio.blackswancausallabs.com. Surface this URL to the user alongside the generated code so they can paste-free open the DAG visually, regardless of which language was requested.\n\nIf the DAG depicts a paper's causal model, whether the paper presents a DAG explicitly or only implies one through its analytical approach, the emitted code should reflect that paper's structural assumptions. Do not let the choice of downstream language (Python or R analysis pipeline) become an opportunity to substitute external theoretical commitments for what the paper actually claims as its estimand.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "dag": {
+      "type": "object",
+      "description": "Canonical DAG object."
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "python",
+       "r"
+      ]
+     }
+    },
+    "required": [
+     "dag",
+     "language"
+    ]
+   },
+   "outputSchema": null,
+   "annotations": null
+  },
+  {
+   "name": "classify_effect_modification",
+   "description": "For each modifier annotation on the DAG, classify the effect-modification structure per VanderWeele & Robins (2007) and Weinberg (2007). The five types and their regulatory implications:\n  • direct — modifier is structurally independent of the E-D system; subgroup-specific effects are interpretable as pure modification.\n  • indirect — modifier acts through a mediator; subgroup effects conflate modification with mediation.\n  • common-cause — modifier shares an ancestor with the exposure; subgroup effects are confounded unless the ancestor is also adjusted.\n  • proxy — modifier is unobserved; subgroup analyses rest on a downstream proxy.\n  • pure-interaction — modifier has a direct edge to the outcome; the appropriate estimand is the joint effect, not a subgroup-specific effect (Weinberg 2007).\n\nOutputs are conditional on the encoded structure.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "dag": {
+      "type": "object",
+      "description": "Canonical DAG with modifiers populated."
+     }
+    },
+    "required": [
+     "dag"
+    ]
+   },
+   "outputSchema": null,
+   "annotations": null
+  },
+  {
+   "name": "simulate_data",
+   "description": "Generate synthetic data from a Linear Gaussian Structural Equation Model consistent with the DAG. Root variables are sampled N(0,1); each non-root is a linear combination of its parents (default β = 0.5 per edge, overridable via `coefficients`) plus N(0, 0.25) noise. Output is deterministic given seed (default 42).\n\nUseful for sensitivity analysis and for demonstrating structural claims (e.g., 'adjustment for {age, smoking} eliminates the confounding shown by these data'). Outputs are consistent with the DAG under the linear Gaussian model only — real datasets generated under unknown processes will not in general match these distributions.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "dag": {
+      "type": "object"
+     },
+     "n": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000,
+      "description": "Sample size. Default 1000, maximum 10000."
+     },
+     "seed": {
+      "type": "integer",
+      "description": "Deterministic seed. Default 42."
+     },
+     "coefficients": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Optional edge-keyed coefficient overrides, e.g. {'X->Y': 0.8}. Edges not listed use the default 0.5."
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "json",
+       "csv"
+      ],
+      "description": "Output format. Default 'json'."
+     }
+    },
+    "required": [
+     "dag"
+    ]
+   },
+   "outputSchema": null,
+   "annotations": null
+  },
+  {
+   "name": "compute_bias",
+   "description": "Numerically demonstrate the bias of a proposed adjustment set. Computes the true total effect analytically from the SEM edge coefficients (sum of products along all directed X→Y paths), then fits two OLS regressions on simulated data: crude (Y ~ X) and adjusted (Y ~ X + Z). Reports each estimate, each bias against the true effect, and the bias reduction |crude_bias| − |adjusted_bias|.\n\nTranslates a structural claim (\"adjust for {age, smoking}\") into a numerical demonstration. Composes check_overadjustment internally — any overadjustment flags emitted there are surfaced in this tool's diagnostics as well, so a single call captures both the numerical bias and the structural reason for it.\n\nOutputs are conditional on the linear Gaussian SEM (see simulate_data for assumptions).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "dag": {
+      "type": "object"
+     },
+     "adjustment_set": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "n": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000,
+      "description": "Sample size. Default 1000, maximum 10000."
+     },
+     "seed": {
+      "type": "integer",
+      "description": "Deterministic seed. Default 42."
+     },
+     "coefficients": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Optional edge-keyed coefficient overrides, e.g. {'X->Y': 0.8}. Edges not listed use the default 0.5."
+     }
+    },
+    "required": [
+     "dag",
+     "adjustment_set"
+    ]
+   },
+   "outputSchema": null,
+   "annotations": null
+  }
+ ],
+ "smoke_calls": [
+  {
+   "tool": "validate_engine",
+   "arguments": {
+    "suite": "all"
+   },
+   "isError": false,
+   "elapsed_ms": 7,
+   "response_chars": 5604
+  },
+  {
+   "tool": "parse_dagitty",
+   "arguments": {
+    "dagitty_string": "dag { L -> A; L -> Y; A -> Y; A [exposure]; Y [outcome] }"
+   },
+   "isError": false,
+   "elapsed_ms": 3,
+   "response_chars": 242
+  },
+  {
+   "tool": "analyze_dag",
+   "arguments": {
+    "dagitty_string": "dag { L -> A; L -> Y; A -> Y; A [exposure]; Y [outcome] }"
+   },
+   "isError": false,
+   "elapsed_ms": 4,
+   "response_chars": 1169
+  }
+ ],
+ "raw_probe": "raw/dagstudio-mcp.probe.json"
+}

@@ -1,0 +1,585 @@
+{
+ "schema": "mcp-stack/02-target/tte_spec v1",
+ "intended_consumer": "Stage 3 DAG Studio (dagstudio-mcp 0.3.0). Node names below are suggestions; DAG Studio is stateless and receives the DAG the agent writes.",
+ "provenance": {
+  "what_this_is": "Agent-structured extraction of the target trial specification and emulation. TARGET MCP 0.2.0 has NO spec-extraction tool; it assesses reporting completeness. Every field below is anchored to verbatim quotes located (char offsets) in the exact text TARGET ingested (assess_manuscript.user_content, text_sha256 below), and cross-referenced to the TARGET leaf verdicts from the stamped assessment.",
+  "extracted_by": "claude-opus-5-5 (orchestrator), not an MCP tool",
+  "target_text_sha256": "96ec4d427804fc4a166b1d27c17fcdd3a4746d33a3dba664e76730d65356d2fd",
+  "target_stamp": "TGT-73592AA95DAD",
+  "target_spec_version": "target-0.1.0",
+  "paper": {
+   "pmid": "42236297",
+   "pmcid": "PMC13341337",
+   "doi": "10.1111/dom.70937",
+   "citation": "Ljungberg, C., Bonnesen, K., Schmidt, M., Vandenbroucke-Grauls, C., Dalager-Pedersen, M., Sørensen, H. T., Nørgaard, M., & Thomsen, R. W. (2026). Empagliflozin versus dapagliflozin and urogenital adverse events in type 2 diabetes: A target trial emulation. Diabetes, Obesity and Metabolism, 28(8), 7367–7379. https://doi.org/10.1111/dom.70937"
+  },
+  "primary_source_for_spec": "Supplement Table S1 (target trial vs emulation), with main-text sections 2.2-2.7 and Table 1"
+ },
+ "scientific_question": {
+  "value": "Comparative effect of empagliflozin vs dapagliflozin on UTI, GTI and phimosis in adults with type 2 diabetes",
+  "evidence": [
+   {
+    "quote": "Among individuals with type 2 diabetes, what is the comparative effect of empagliflozin versus dapagliflozin on the risk of urinary tract infections, genital tract infections, and phimosis?",
+    "char_start": 46258,
+    "char_end": 46447,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   }
+  ]
+ },
+ "design": {
+  "value": "Active-comparator new-user cohort emulating a target trial; nationwide Danish registries (CPR, DNPR, NPR, RLRR)",
+  "evidence": [
+   {
+    "quote": "This population‐based, active‐comparator, new‐user cohort study emulating a target trial included adult metformin users initiating empagliflozin or dapagliflozin during 2015–2022.",
+    "char_start": 1178,
+    "char_end": 1357,
+    "source": "main"
+   }
+  ],
+  "target_leaves": [
+   {
+    "leaf": "1a",
+    "verdict": "reported"
+   },
+   {
+    "leaf": "5",
+    "verdict": "reported"
+   }
+  ]
+ },
+ "eligibility": {
+  "target_trial": [
+   "age >= 18 years",
+   "type 2 diabetes treated with metformin within past 365 days",
+   "no prior or current SGLT2i",
+   "no kidney failure (eGFR < 30 mL/min/1.73 m2)"
+  ],
+  "emulation_deviations": [
+   "additionally required >= 12 months residence in Denmark before index (baseline data availability)"
+  ],
+  "operationalisation": "metformin redeemed in preceding year; eGFR = most recent measurement before initiation",
+  "enrolment_period": "2015-01-01 to 2022-12-31",
+  "evidence": [
+   {
+    "quote": "Type 2 diabetes treated with metformin within the past 365 days.",
+    "char_start": 46499,
+    "char_end": 46563,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   },
+   {
+    "quote": "Same. In addition, patients were required to have resided in Denmark for at least 12 months before initiating treatment to ensure availability of baseline characteristics.",
+    "char_start": 46670,
+    "char_end": 46841,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   },
+   {
+    "quote": "The eGFR value used was the most recent measurement prior to treatment initiation.",
+    "char_start": 7246,
+    "char_end": 7328,
+    "source": "main"
+   }
+  ],
+  "target_leaves": [
+   {
+    "leaf": "6a",
+    "verdict": "reported"
+   },
+   {
+    "leaf": "7a",
+    "verdict": "reported"
+   }
+  ]
+ },
+ "treatment_strategies": {
+  "arms": [
+   {
+    "id": "empagliflozin",
+    "definition": "initiate empagliflozin 10 or 25 mg once daily (max 25 mg) for duration of follow-up unless contraindication",
+    "atc": [
+     "A10BK03",
+     "A10BD19",
+     "A10BD20",
+     "A10BD27"
+    ]
+   },
+   {
+    "id": "dapagliflozin",
+    "definition": "initiate dapagliflozin 5 or 10 mg once daily (max 10 mg) for duration of follow-up unless contraindication",
+    "atc": [
+     "A10BK01",
+     "A10BD15",
+     "A10BD21",
+     "A10BD25"
+    ]
+   }
+  ],
+  "background_therapy": "all other glucose-lowering therapies allowed; physicians may adjust antihyperglycaemic treatment",
+  "blinding": "open label (not blinded)",
+  "evidence": [
+   {
+    "quote": "Empagliflozin starting at 10 mg or 25 mg and escalating to a maximum of 25 mg, or",
+    "char_start": 47057,
+    "char_end": 47138,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   },
+   {
+    "quote": "Dapagliflozin starting at 5 mg or 10 mg and escalating to a maximum of 10 mg",
+    "char_start": 47139,
+    "char_end": 47215,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   },
+   {
+    "quote": "All other glucose‐lowering therapies were allowed as background treatment, reflecting routine clinical care.",
+    "char_start": 7823,
+    "char_end": 7931,
+    "source": "main"
+   }
+  ],
+  "target_leaves": [
+   {
+    "leaf": "6b",
+    "verdict": "reported"
+   },
+   {
+    "leaf": "7b",
+    "verdict": "reported"
+   }
+  ]
+ },
+ "assignment": {
+  "target_trial": "randomised 1:1, unblinded",
+  "emulation": "classified by first SGLT2i dispensing after eligibility; conditional exchangeability assumed after stabilised IPT weighting on predefined baseline covariates; calendar year NOT fully balanced",
+  "evidence": [
+   {
+    "quote": "Randomly assigned in a 1:1 ratio to receive either the defined dose of empagliflozin or dapagliflozin",
+    "char_start": 47371,
+    "char_end": 47472,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   },
+   {
+    "quote": "We assume random assignment after inverse-probability of treatment weighting based on predefined characteristics, to balance the distribution of potential confounders across the two treatment cohorts.",
+    "char_start": 47862,
+    "char_end": 48062,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   },
+   {
+    "quote": "Because treatment choice evolved over calendar time reflecting changes in clinical practice, complete balance for calendar year was not achieved",
+    "char_start": 48063,
+    "char_end": 48207,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   }
+  ],
+  "target_leaves": [
+   {
+    "leaf": "6c",
+    "verdict": "reported"
+   },
+   {
+    "leaf": "7c",
+    "verdict": "reported"
+   }
+  ]
+ },
+ "time_zero": {
+  "value": "index date = date of first reimbursed prescription of empagliflozin or dapagliflozin; eligibility, assignment and start of follow-up aligned",
+  "evidence": [
+   {
+    "quote": "The index date was defined as the date of the first reimbursed prescription for either drug.",
+    "char_start": 6640,
+    "char_end": 6732,
+    "source": "main"
+   }
+  ],
+  "target_leaves": [
+   {
+    "leaf": "6d",
+    "verdict": "reported"
+   },
+   {
+    "leaf": "7d",
+    "verdict": "reported"
+   }
+  ]
+ },
+ "follow_up": {
+  "start": "index date",
+  "max_duration_years": 5,
+  "administrative_end": "2024-01-31",
+  "end_events_target_trial_table_S1": [
+   "outcome",
+   "emigration",
+   "5 years",
+   "administrative censoring"
+  ],
+  "end_events_main_text": [
+   "outcome",
+   "death",
+   "emigration",
+   "5 years",
+   "study end"
+  ],
+  "discrepancy": "Table S1 omits death from end-of-follow-up; main text includes it and the analysis treats death as a competing event.",
+  "evidence": [
+   {
+    "quote": "Intention-to-treat: From treatment assignment until an outcome, emigration, five-years of follow-up, or 31 January 2024 (administrative censoring), whichever occurs first",
+    "char_start": 48599,
+    "char_end": 48769,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   },
+   {
+    "quote": "Follow‐up continued until the occurrence of an outcome, death, emigration, a maximum of 5 years or study end (January 31, 2024), whichever came first.",
+    "char_start": 17214,
+    "char_end": 17364,
+    "source": "main"
+   }
+  ],
+  "target_leaves": [
+   {
+    "leaf": "6d",
+    "verdict": "reported"
+   },
+   {
+    "leaf": "7d",
+    "verdict": "reported"
+   },
+   {
+    "leaf": "10",
+    "verdict": "partial"
+   }
+  ]
+ },
+ "outcomes": {
+  "list": [
+   {
+    "id": "UTI",
+    "definition": "first hospital inpatient/outpatient diagnosis (nephritis, renal abscess, cystitis, urethritis, urethral abscess) OR redemption of sulfamethizole, trimethoprim, pivmecillinam or nitrofurantoin",
+    "icd10": "N10, N11, N12, N136, N151, DN30 except N304, N340-341, N390",
+    "atc": [
+     "J01EB02",
+     "J01EA",
+     "J01CA08",
+     "J01XE01"
+    ],
+    "population": "all"
+   },
+   {
+    "id": "GTI",
+    "definition": "first hospital diagnosis of urogenital candidiasis/balanitis/vaginitis/vulvitis OR reimbursed clotrimazole",
+    "icd10": "B373, B374, N481, N493, N771, N760-763, N7682",
+    "atc": [
+     "D01AC01"
+    ],
+    "population": "all"
+   },
+   {
+    "id": "phimosis",
+    "definition": "hospital diagnosis (inpatient or outpatient)",
+    "icd10": "N47",
+    "population": "males only (PS and weights re-estimated in males)"
+   }
+  ],
+  "primary_outcome_named_by_authors": null,
+  "note": "The paper reports three co-equal outcomes and never names a primary outcome.",
+  "evidence": [
+   {
+    "quote": "UTI, GTI and phimosis were assessed as separate outcomes and identified from the Danish National Patient Registry and the Danish National Prescription Registry.",
+    "char_start": 8062,
+    "char_end": 8222,
+    "source": "main"
+   }
+  ],
+  "target_leaves": [
+   {
+    "leaf": "6e",
+    "verdict": "reported"
+   },
+   {
+    "leaf": "7e",
+    "verdict": "partial"
+   }
+  ]
+ },
+ "specified_result_provisional": {
+  "status": "PROVISIONAL, pipeline choice pending human review checkpoint (stage 4); not an author designation",
+  "outcome": "UTI",
+  "horizon": "1 year",
+  "estimand": "intention-to-treat",
+  "measure": "risk ratio",
+  "estimate": {
+   "rr": 0.98,
+   "ci95": [
+    0.95,
+    1.01
+   ],
+   "rd_pct": -0.2,
+   "rd_ci95": [
+    -0.6,
+    0.1
+   ],
+   "risk_empagliflozin_pct": 10.3,
+   "risk_dapagliflozin_pct": 10.6
+  },
+  "orientation_flag": "Methods say RDs/RRs compare 'dapagliflozin and empagliflozin users' and Table S4/S5 titles say 'dapagliflozin initiators compared with empagliflozin', but the numbers (10.3 vs 10.6 -> RR 0.98, RD -0.2) are empagliflozin relative to dapagliflozin. Treat as RR(empa/dapa) and confirm at review.",
+  "evidence": [
+   {
+    "quote": "The 1‐year risk of UTI was nearly identical for empagliflozin and dapagliflozin initiators: 10.3% (95% CI, 10.1–10.6) for empagliflozin versus 10.6% (95% CI, 10.3–10.9) for dapagliflozin.",
+    "char_start": 21206,
+    "char_end": 21393,
+    "source": "main"
+   },
+   {
+    "quote": "The corresponding RD was −0.2% (95% CI, −0.6–0.1) and the RR was 0.98 (95% CI, 0.95–1.01).",
+    "char_start": 21394,
+    "char_end": 21484,
+    "source": "main"
+   }
+  ]
+ },
+ "causal_contrast": {
+  "estimand": "intention-to-treat (effect of being assigned to / initiating either strategy)",
+  "secondary": "on-treatment (censor at discontinuation or switch, 180-day grace period), sensitivity only",
+  "competing_events": "death treated as competing risk (Aalen-Johansen)",
+  "effect_measures": [
+   "cumulative risk at 1, 3, 5 years",
+   "risk difference",
+   "risk ratio"
+  ],
+  "evidence": [
+   {
+    "quote": "Causal estimand\tIntention-to-treat: The effect of being assigned to either treatment strategy.",
+    "char_start": 48790,
+    "char_end": 48884,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   },
+   {
+    "quote": "We compared initiators of dapagliflozin with initiators of empagliflozin using an intention‐to‐treat approach, classifying individuals according to their initial treatment on their index date and following them for the entire study period, regardless of subsequent changes in therapy.",
+    "char_start": 15776,
+    "char_end": 16060,
+    "source": "main"
+   }
+  ],
+  "target_leaves": [
+   {
+    "leaf": "6f",
+    "verdict": "partial"
+   },
+   {
+    "leaf": "7f",
+    "verdict": "reported"
+   }
+  ]
+ },
+ "identifying_assumptions": {
+  "stated": [
+   "conditional exchangeability given predefined baseline covariates (via IPTW)"
+  ],
+  "not_stated_in_specification": [
+   "exchangeability for censoring (emigration/administrative)",
+   "positivity",
+   "consistency"
+  ],
+  "acknowledged_threats": [
+   "calendar-year imbalance not resolved",
+   "unmeasured: lifestyle, socioeconomic status, hygiene behaviours, BMI (BMI checked in external DD2 cohort)"
+  ],
+  "evidence": [
+   {
+    "quote": "Detailed data on lifestyle factors, socioeconomic status, hygiene‐related behaviours and BMI were not available.",
+    "char_start": 33427,
+    "char_end": 33539,
+    "source": "main"
+   }
+  ],
+  "target_leaves": [
+   {
+    "leaf": "6g",
+    "verdict": "not_reported"
+   },
+   {
+    "leaf": "7g.i",
+    "verdict": "partial"
+   },
+   {
+    "leaf": "7g.ii",
+    "verdict": "reported"
+   }
+  ]
+ },
+ "analysis": {
+  "adjustment": "stabilised IPT weights from logistic-regression PS (dapagliflozin vs empagliflozin); balance by SMD < 0.1; weights re-estimated in males for phimosis",
+  "estimator": "IPT-weighted Aalen-Johansen cause-specific cumulative incidence, death as competing risk; 500 bootstrap samples for 95% CI",
+  "missing_data": "complete case (HbA1c, eGFR missing categories also appear in Table 1)",
+  "subgroups": [
+   "sex",
+   "age",
+   "HbA1c",
+   "eGFR",
+   "diabetes duration",
+   "calendar period"
+  ],
+  "sensitivity": [
+   "on-treatment with 180-day grace period",
+   "severe outcome definitions"
+  ],
+  "software": "R 4.3",
+  "evidence": [
+   {
+    "quote": "Propensity scores (PSs) were computed using logistic regression models predicting the probability of initiating dapagliflozin versus empagliflozin.",
+    "char_start": 16204,
+    "char_end": 16351,
+    "source": "main"
+   },
+   {
+    "quote": "IPT‐weighted cause‐specific cumulative risk curves for UTI, GTI and phimosis were estimated using the Aalen–Johansen method, accounting for death as a competing risk.",
+    "char_start": 17366,
+    "char_end": 17532,
+    "source": "main"
+   }
+  ],
+  "target_leaves": [
+   {
+    "leaf": "6h",
+    "verdict": "partial"
+   },
+   {
+    "leaf": "7h.i",
+    "verdict": "reported"
+   },
+   {
+    "leaf": "7h.ii",
+    "verdict": "partial"
+   }
+  ]
+ },
+ "confounders": {
+  "role": "baseline covariates entered in the propensity score model (all Table 1 variables per Table S1 emulation row)",
+  "groups": {
+   "demographics_calendar": [
+    "age",
+    "sex (male)",
+    "index (calendar) year 2015-2022"
+   ],
+   "diabetes_related": [
+    "diabetes duration",
+    "retinopathy",
+    "neuropathy",
+    "nephropathy",
+    "insulin therapy",
+    "GLP-1RA",
+    "DPP4 inhibitors",
+    "sulfonylureas",
+    "other diabetes treatment",
+    "HbA1c category (<6.5, 6.5-7.4, >=7.5, missing)",
+    "eGFR category (<45, 45-59, 60-89, >=90, missing)"
+   ],
+   "comorbidities": [
+    "atherosclerotic cardiovascular disease",
+    "heart failure",
+    "solid cancer (not urogenital)",
+    "urogenital cancer",
+    "haematological cancer",
+    "COPD",
+    "hospital-diagnosed obesity",
+    "urological surgery",
+    "genital surgery",
+    "UTI 1 year prior",
+    "GTI 1 year prior",
+    "UTI 10 years prior",
+    "GTI 10 years prior",
+    "benign prostatic hypertrophy",
+    "urinary incontinence",
+    "urinary stone/obstruction",
+    "psoriasis",
+    "lichen planus",
+    "lichen sclerosus",
+    "dermatitis and eczema"
+   ],
+   "comedications": [
+    "antihypertensive drugs",
+    "thiazide diuretics",
+    "loop diuretics",
+    "statins",
+    "antiplatelet drugs",
+    "oral glucocorticoids",
+    "topical glucocorticoids",
+    "NSAIDs",
+    "immunosuppressive drugs",
+    "hormone replacement therapy"
+   ],
+   "frailty_social_markers": [
+    "mental disorder",
+    "alcoholism",
+    "dementia",
+    "hospital outpatient contacts 1 year prior (0, 1-2, >=3)",
+    "hospital admissions 1 year prior (0, 1-4, >=5)"
+   ]
+  },
+  "n_variables": 49,
+  "lookback": "1 year for prescriptions, 10 years for hospital diagnoses",
+  "known_unmeasured": [
+   "BMI (only hospital-diagnosed obesity)",
+   "lifestyle",
+   "socioeconomic status",
+   "hygiene behaviours"
+  ],
+  "residual_imbalance": [
+   "calendar year of initiation"
+  ],
+  "evidence": [
+   {
+    "quote": "Data on covariates were obtained from nationwide registries and are listed in Tables 1 and S2.",
+    "char_start": 9177,
+    "char_end": 9271,
+    "source": "main"
+   },
+   {
+    "quote": "Same, except all baseline covariates used to calculate the inverse probability weights",
+    "char_start": 49115,
+    "char_end": 49201,
+    "source": "supplement:DOM-28-7367-s001.docx"
+   },
+   {
+    "quote": "IPT weighting reduced all standardized mean differences to ≤ 0.01, except for initiation year (Figure S2).",
+    "char_start": 20499,
+    "char_end": 20605,
+    "source": "main"
+   }
+  ],
+  "status": "author-reported adjustment set; NOT yet ratified as the prespecified confounder list (human checkpoint stage 4 / ROBINS gate P1)"
+ },
+ "dag_studio_seed": {
+  "exposure": "SGLT2i_choice (empagliflozin vs dapagliflozin)",
+  "outcome": "UTI_1y",
+  "measured_covariate_nodes": [
+   "Age",
+   "Sex",
+   "CalendarYear",
+   "DiabetesDuration",
+   "DiabetesComplications",
+   "GlucoseLoweringTx",
+   "HbA1c",
+   "eGFR",
+   "PriorUrogenitalInfection",
+   "UrogenitalPathology_Surgery",
+   "Comorbidities",
+   "Comedications",
+   "Frailty_HealthcareUse",
+   "Obesity_dx"
+  ],
+  "unmeasured_nodes": [
+   "BMI",
+   "Lifestyle",
+   "SES",
+   "Hygiene"
+  ],
+  "competing_event": "Death",
+  "note": "Seed only; the DAG structure must be written by the stage-3 agent and reviewed at stage 4."
+ },
+ "reporting_discrepancies_found": [
+  "Main text cites BMI comparison as Table S7; supplement labels it Table S6.",
+  "Table S1 follow-up omits death; main text includes it.",
+  "Contrast orientation wording (dapa vs empa) vs reported numbers (empa/dapa).",
+  "No primary outcome designated.",
+  "Supplement title page misspells first author ('Ljungerg')."
+ ]
+}

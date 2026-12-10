@@ -1,0 +1,212 @@
+{
+ "schema": "mcp-stack/05-robins/judgements v1",
+ "result_id": "UTI1y_ITT_empa_vs_dapa",
+ "source": "raw/13_render_report.json (render_report, server-computed; artifact of record = ROBINS-I_V2_report.UTI1y_ITT.html)",
+ "overall": "moderate",
+ "overall_label": "Moderate",
+ "domains": [
+  {
+   "domain": 1,
+   "label": "Bias due to confounding",
+   "judgement": "moderate",
+   "algorithm_judgement": "moderate",
+   "overridden": false,
+   "direction_of_bias": "Unpredictable (calendar-year residual imbalance and unmeasured BMI/SES/lifestyle/hygiene have no clearly established direction)",
+   "path": [
+    {
+     "question": "1.1",
+     "response": "WN",
+     "node": "1.1"
+    },
+    {
+     "question": "1.3",
+     "response": "N",
+     "node": "1.3@partial"
+    },
+    {
+     "question": "1.2",
+     "response": "PY",
+     "node": "1.2@partial"
+    },
+    {
+     "question": "1.4",
+     "response": "N",
+     "node": "1.4@minor"
+    }
+   ],
+   "not_reached": []
+  },
+  {
+   "domain": 2,
+   "label": "Bias in classification of interventions",
+   "judgement": "low",
+   "algorithm_judgement": "low",
+   "overridden": false,
+   "direction_of_bias": "Likely negligible; any residual non-differential misclassification would bias toward the null",
+   "path": [
+    {
+     "question": "2.1",
+     "response": "Y",
+     "node": "2.1"
+    },
+    {
+     "question": "2.4",
+     "response": "N",
+     "node": "2.4@0"
+    },
+    {
+     "question": "2.5",
+     "response": "PN",
+     "node": "2.5@0"
+    }
+   ],
+   "not_reached": [
+    "2.2",
+    "2.3"
+   ]
+  },
+  {
+   "domain": 3,
+   "label": "Bias in selection of participants",
+   "judgement": "low",
+   "algorithm_judgement": "low",
+   "overridden": false,
+   "direction_of_bias": "No direction predicted for selection bias",
+   "path": [
+    {
+     "question": "3.1",
+     "response": "Y",
+     "node": "3.1"
+    },
+    {
+     "question": "3.2",
+     "response": "N",
+     "node": "3.2"
+    },
+    {
+     "question": "3.3",
+     "response": "N",
+     "node": "3.3"
+    }
+   ],
+   "not_reached": [
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8"
+   ]
+  },
+  {
+   "domain": 4,
+   "label": "Bias due to missing data",
+   "judgement": "low",
+   "algorithm_judgement": "low",
+   "overridden": false,
+   "direction_of_bias": "Unpredictable, probably negligible (small, mildly differential missingness in HbA1c and eGFR only)",
+   "path": [
+    {
+     "question": "4.1",
+     "response": "Y",
+     "node": "entry"
+    },
+    {
+     "question": "4.2",
+     "response": "Y",
+     "node": "entry"
+    },
+    {
+     "question": "4.3",
+     "response": "PY",
+     "node": "entry"
+    }
+   ],
+   "not_reached": [
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11"
+   ]
+  },
+  {
+   "domain": 5,
+   "label": "Bias in measurement of the outcome",
+   "judgement": "moderate",
+   "algorithm_judgement": "moderate",
+   "overridden": false,
+   "direction_of_bias": "Unpredictable; any non-differential misclassification would tend toward the null",
+   "path": [
+    {
+     "question": "5.1",
+     "response": "PN",
+     "node": "5.1"
+    },
+    {
+     "question": "5.2",
+     "response": "Y",
+     "node": "5.2@comparable"
+    },
+    {
+     "question": "5.3",
+     "response": "WY",
+     "node": "5.3@comparable"
+    }
+   ],
+   "not_reached": []
+  },
+  {
+   "domain": 6,
+   "label": "Bias in selection of the reported result",
+   "judgement": "low",
+   "algorithm_judgement": "low",
+   "overridden": false,
+   "direction_of_bias": "Unpredictable (no evidence of selective reporting)",
+   "path": [
+    {
+     "question": "6.1",
+     "response": "NI",
+     "node": "6.1"
+    },
+    {
+     "question": "6.2",
+     "response": "PN",
+     "node": "6.2-6.4"
+    },
+    {
+     "question": "6.3",
+     "response": "PN",
+     "node": "6.2-6.4"
+    },
+    {
+     "question": "6.4",
+     "response": "PN",
+     "node": "6.2-6.4"
+    }
+   ],
+   "not_reached": []
+  }
+ ],
+ "ratification_queue": [
+  "1.1 — judged against reviewer priors (P1 all 14 nodes (Age, Sex, CalendarYear, DiabetesDuration, DiabetesComplications, GlucoseLoweringTx, HbA1c, eGFR, PriorUrogenitalInfection, UrogenitalPathology_Surgery, Comorbidities, Comedications, Frailty_HealthcareUse, Obesity_dx); deciding item = CalendarYear (residual index-year SMD 0.40 after IPTW))",
+  "4.3 — judged against reviewer priors (P1 items 'HbA1c: HbA1c category (<6.5, 6.5-7.4, >=7.5, missing)' and 'eGFR: eGFR category (<45, 45-59, 60-89, >=90, missing)'; all other P1 items are registry-derived with no reported missingness)"
+ ],
+ "provenance_stamp": {
+  "instrument": "ROBINS-I V2 (follow-up/cohort)",
+  "implementation": "Black Swan Causal Labs",
+  "source_status": "draft (20 Nov 2025 release, subject to change)",
+  "spec_version": "robins-i-v2-cohort-0.1.0",
+  "algorithm_fingerprint": "sha256:da46a69afa13",
+  "text_sha256": "96ec4d427804fc4a166b1d27c17fcdd3a4746d33a3dba664e76730d65356d2fd",
+  "extractor_version": "robins-i-mcp-ingest/0.1.0 (pypdf)",
+  "supplement_status": "user_provided",
+  "model": "claude-opus-5-5",
+  "domain1_variant": "A (intention-to-treat)",
+  "generated_at": "2026-12-10 02:19 UTC"
+ },
+ "status": "NOT FINAL: 2 reviewer_prior answers (1.1, 4.3) await human ratification; ROBINS-I V2 source is a draft (20 Nov 2025)",
+ "who_did_what": "Signalling-question answers: 6 scorer subagents (one per domain, model claude-opus-5-5, no server access). Judgements: computed by robins-i-mcp from those answers. No overrides. Orchestrator made every MCP call and did not alter answers."
+}

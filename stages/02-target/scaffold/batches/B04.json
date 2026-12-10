@@ -1,0 +1,43 @@
+[
+ {
+  "id": "6c",
+  "verdict": "reported",
+  "confidence": 0.9,
+  "rationale": "The protocol table (Table S1) has a target-trial assignment row. It states random 1:1 assignment and that participants and physicians are unblinded, which meets the explicit random-assignment requirement.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (16 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (10 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "7c",
+  "verdict": "reported",
+  "confidence": 0.85,
+  "rationale": "Individuals were classified by the first SGLT2i dispensing after they met eligibility, on the index date, which is also the start of follow-up. The two active strategies can be told apart at time zero, so the cloning clause does not apply.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (24 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (15 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (25 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "6d",
+  "verdict": "reported",
+  "confidence": 0.85,
+  "rationale": "The target-trial follow-up row states that follow-up starts at treatment assignment. It also lists the end-of-follow-up events: outcome, emigration, 5 years, or administrative censoring on 31 January 2024.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (20 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "7d",
+  "verdict": "reported",
+  "confidence": 0.75,
+  "rationale": "Data-level time zero is the index date, the date of the first reimbursed prescription, and the end-of-follow-up events are listed. The text names the sources used to ascertain them: the Civil Registration System gives vital status and migration, and the follow-up row lists CPR, DNPR and NPR. The comparator is active, so the which-eligible-time clause does not apply.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (16 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (24 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (16 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ }
+]

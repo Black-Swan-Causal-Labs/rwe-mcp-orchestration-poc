@@ -1,0 +1,265 @@
+{
+ "call": {
+  "request": "00_parse_document.json",
+  "tool": "parse_document",
+  "arguments": {
+   "document": "stages/01-pubmed/fulltext.PMC13341337.txt",
+   "manuscript_id": "PMC13341337",
+   "supplements": [
+    "stages/01-pubmed/supplements/DOM-28-7367-s001.docx"
+   ],
+   "supplement_status": "user_provided",
+   "citation": "<str len=342>"
+  },
+  "at": "2026-12-10T02:12:39.896989+00:00",
+  "isError": false,
+  "elapsed_ms": 1095
+ },
+ "arguments": {
+  "document": "stages/01-pubmed/fulltext.PMC13341337.txt",
+  "manuscript_id": "PMC13341337",
+  "supplements": [
+   "stages/01-pubmed/supplements/DOM-28-7367-s001.docx"
+  ],
+  "supplement_status": "user_provided",
+  "citation": "Ljungberg, C., Bonnesen, K., Schmidt, M., Vandenbroucke-Grauls, C., Dalager-Pedersen, M., Sørensen, H. T., Nørgaard, M., & Thomsen, R. W. (2026). Empagliflozin versus dapagliflozin and urogenital adverse events in type 2 diabetes: A target trial emulation. Diabetes, Obesity and Metabolism, 28(8), 7367-7379. https://doi.org/10.1111/dom.70937"
+ },
+ "structured": {
+  "source": "stages/01-pubmed/fulltext.PMC13341337.txt",
+  "manuscript_id": "PMC13341337",
+  "extractor_version": "robins-i-mcp-ingest/0.1.0 (pypdf)",
+  "text_sha256": "96ec4d427804fc4a166b1d27c17fcdd3a4746d33a3dba664e76730d65356d2fd",
+  "full_text": "<61793 chars omitted>",
+  "sections": [
+   {
+    "name": "other",
+    "heading": "",
+    "source": "main",
+    "start": 0,
+    "end": 320,
+    "chars": 320
+   },
+   {
+    "name": "abstract",
+    "heading": "ABSTRACT",
+    "source": "main",
+    "start": 320,
+    "end": 789,
+    "chars": 469
+   },
+   {
+    "name": "methods",
+    "heading": "Materials and Methods",
+    "source": "main",
+    "start": 789,
+    "end": 1356,
+    "chars": 567
+   },
+   {
+    "name": "results",
+    "heading": "Results",
+    "source": "main",
+    "start": 1356,
+    "end": 26734,
+    "chars": 25378
+   },
+   {
+    "name": "discussion",
+    "heading": "4 Discussion",
+    "source": "main",
+    "start": 26734,
+    "end": 34768,
+    "chars": 8034
+   },
+   {
+    "name": "other",
+    "heading": "Funding",
+    "source": "main",
+    "start": 34768,
+    "end": 37771,
+    "chars": 3003
+   },
+   {
+    "name": "supplement",
+    "heading": "SUPPLEMENT: DOM-28-7367-s001.docx",
+    "source": "supplement:DOM-28-7367-s001.docx",
+    "start": 37832,
+    "end": 61793,
+    "chars": 23961
+   }
+  ],
+  "n_pages": null,
+  "warnings": [
+   "Out-of-order heading '1 Introduction' at 2199 ignored"
+  ],
+  "supplement_status": "user_provided",
+  "documents": [
+   {
+    "source": "main",
+    "kind": "main",
+    "filename": "stages/01-pubmed/fulltext.PMC13341337.txt",
+    "char_start": 0,
+    "char_end": 37771,
+    "sha256": "aa013cc60311c0f08e432a25df39c8ef6cc49c2e75f94173050f2f4c3241e518",
+    "n_pages": null
+   },
+   {
+    "source": "supplement:DOM-28-7367-s001.docx",
+    "kind": "supplement",
+    "filename": "DOM-28-7367-s001.docx",
+    "char_start": 37832,
+    "char_end": 61793,
+    "sha256": "c1fc3c4c2783375f1578473d179daf7f3121959effe454e88a71c7541b49e55e",
+    "n_pages": null
+   }
+  ],
+  "citation": "Ljungberg, C., Bonnesen, K., Schmidt, M., Vandenbroucke-Grauls, C., Dalager-Pedersen, M., Sørensen, H. T., Nørgaard, M., & Thomsen, R. W. (2026). Empagliflozin versus dapagliflozin and urogenital adverse events in type 2 diabetes: A target trial emulation. Diabetes, Obesity and Metabolism, 28(8), 7367-7379. https://doi.org/10.1111/dom.70937",
+  "cue_survey": [
+   {
+    "cue": "target_trial_table",
+    "informs": [
+     "C1",
+     "C2",
+     "C3",
+     "C4"
+    ],
+    "n_hits": 19,
+    "note": "C1-C3 usually come from a specification/emulation table, often in the supplement."
+   },
+   {
+    "cue": "estimand",
+    "informs": [
+     "C4"
+    ],
+    "n_hits": 8,
+    "note": "C4 selects the domain 1 variant, so this cue gates half the assessment."
+   },
+   {
+    "cue": "deviation_handling",
+    "informs": [
+     "C4",
+     "1.1B"
+    ],
+    "n_hits": 22,
+    "note": "Censoring or follow-up partitioning at deviation is what makes C4 = yes."
+   },
+   {
+    "cue": "confounder_control",
+    "informs": [
+     "1.1",
+     "1.2",
+     "1.3"
+    ],
+    "n_hits": 18,
+    "note": ""
+   },
+   {
+    "cue": "negative_control",
+    "informs": [
+     "1.4",
+     "1.5B"
+    ],
+    "n_hits": 1,
+    "note": "Answering 1.4 N without searching for these is unsafe."
+   },
+   {
+    "cue": "exposure_ascertainment",
+    "informs": [
+     "2.1",
+     "2.4",
+     "2.5"
+    ],
+    "n_hits": 21,
+    "note": ""
+   },
+   {
+    "cue": "followup_start",
+    "informs": [
+     "3.1",
+     "3.2"
+    ],
+    "n_hits": 37,
+    "note": "Immortal time and prevalent-user problems live here."
+   },
+   {
+    "cue": "selection",
+    "informs": [
+     "3.3",
+     "3.4",
+     "3.5"
+    ],
+    "n_hits": 16,
+    "note": ""
+   },
+   {
+    "cue": "selection_correction",
+    "informs": [
+     "3.6",
+     "3.7",
+     "3.8"
+    ],
+    "n_hits": 2,
+    "note": ""
+   },
+   {
+    "cue": "missing_data",
+    "informs": [
+     "4.1",
+     "4.2",
+     "4.3",
+     "4.4"
+    ],
+    "n_hits": 7,
+    "note": ""
+   },
+   {
+    "cue": "imputation",
+    "informs": [
+     "4.7",
+     "4.8",
+     "4.9",
+     "4.10"
+    ],
+    "n_hits": 1,
+    "note": ""
+   },
+   {
+    "cue": "outcome_ascertainment",
+    "informs": [
+     "5.1"
+    ],
+    "n_hits": 31,
+    "note": ""
+   },
+   {
+    "cue": "blinding",
+    "informs": [
+     "5.2",
+     "5.3"
+    ],
+    "n_hits": 2,
+    "note": "Observational studies rarely blind; 5.2 is usually answered from absence."
+   },
+   {
+    "cue": "prespecification",
+    "informs": [
+     "6.1"
+    ],
+    "n_hits": 8,
+    "note": "6.1 is answerable only against a plan; absence here is the usual finding."
+   },
+   {
+    "cue": "multiplicity",
+    "informs": [
+     "6.2",
+     "6.3",
+     "6.4"
+    ],
+    "n_hits": 14,
+    "note": ""
+   }
+  ],
+  "next_step": "Set P1 with set_prespecified_confounders (blocking for domain 1), then call specify_result to name the ONE numerical result you are assessing and settle C4."
+ },
+ "text": null
+}

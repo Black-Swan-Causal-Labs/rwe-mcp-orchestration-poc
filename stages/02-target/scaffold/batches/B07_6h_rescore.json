@@ -1,0 +1,13 @@
+[
+ {
+  "id": "6h",
+  "verdict": "partial",
+  "confidence": 0.65,
+  "rationale": "The supplement's Table S1 does give a specification-level analysis plan for the single ITT estimand (Aalen-Johansen risks, RDs and RRs with IPT weighting), so there is a plan and the per-estimand requirement is met trivially. But the specification gives no modeling assumptions, no missing-data or loss-to-follow-up handling, and no subgroup or sensitivity plans. Complete-case analysis is mentioned only in the general methods, not as part of the target-trial specification.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (27 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (12 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (17 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ }
+]

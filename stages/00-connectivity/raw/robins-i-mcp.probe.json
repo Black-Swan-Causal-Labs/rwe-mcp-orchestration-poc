@@ -1,0 +1,2294 @@
+{
+ "launch": {
+  "command": "uvx",
+  "args": [
+   "robins-i-mcp"
+  ],
+  "cwd": "/tmp",
+  "smoke": [
+   {
+    "tool": "get_spec",
+    "arguments": {
+     "detail": "compact"
+    }
+   }
+  ]
+ },
+ "initialize_ms": 939,
+ "protocol_version": "2025-11-25",
+ "server_info": {
+  "name": "robins-i",
+  "version": "1.30.0"
+ },
+ "capabilities": {
+  "experimental": {},
+  "prompts": {
+   "listChanged": false
+  },
+  "resources": {
+   "subscribe": false,
+   "listChanged": false
+  },
+  "tools": {
+   "listChanged": false
+  }
+ },
+ "instructions": "ROBINS-I V2 (follow-up/cohort variant, 20 November 2025) as a deterministic, provenanced risk-of-bias engine. The unit of assessment is ONE numerical result — a paper reporting three outcomes across two analyses is six assessments, not one. Flow: parse_document (or parse_pmcid) -> set_prespecified_confounders -> specify_result -> assess_result(domain=N) -> submit_answers(domain=N) for each of the six domains -> submit_answers(domain=0) to finalize, which returns the provenance-STAMPED report inline. That stamped render is the ARTIFACT OF RECORD; render_report re-renders it on demand. Do NOT hand-build your own risk-of-bias table — it lacks the stamp and cannot be verified. TWO GATES, both deliberate. set_prespecified_confounders supplies P1, the review's list of important confounding factors; domain 1 is UNANSWERABLE without it, because question 1.1 asks whether all IMPORTANT confounders were controlled and 'important' is the reviewer's judgement, not the paper's covariate table — the server refuses to score domain 1 rather than silently substituting one for the other. specify_result must settle C4 (does the analysis account for protocol deviations / treatment switching?) before anything is scored, because C4 swaps domain 1's entire question set and algorithm. Judge C4 on what the ANALYSIS does, not on the label the authors give their estimand. You answer signalling questions; the server computes every judgement. Answers carry one of three evidence modes: manuscript_positive (needs a verbatim quote, resolved to offsets or rejected), manuscript_absent (needs a search — name a cue and the server runs it), reviewer_prior (needs the prespecified item invoked, and enters the human ratification queue). Supplements matter: the target-trial specification that settles C1-C4 and the analysis detail domains 1 and 4 turn on routinely live only in the appendix, so pass it to parse_document when you have it. get_spec introspects the encoded specification and is OPTIONAL — assess_result already carries the rubric for the domain in hand. ACROSS RUNS: a review of many studies is many separate runs, and this server keeps NO state between them. submit_answers(domain=0) returns a small portable `record` alongside the report — save it. export_robvis takes any number of those records, from any number of sessions, and combines them into one figure-ready CSV.",
+ "tools": [
+  {
+   "name": "get_spec",
+   "description": "Return the encoded ROBINS-I V2 specification: 13 preliminaries, 40\nsignalling questions across 6 domains (domain 1 in two variants), the\nresponse vocabularies, the evidence policy, and the algorithm fingerprint.\n\nOPTIONAL in the assessment flow — introspection only. assess_result already\ncarries the rubric for the domain in hand, so calling both duplicates the\npayload. detail='compact' (default) gives question ids, own-words labels,\nresponse options and evidence modes; detail='full' adds every intent and\nassessor note.\n\nThe descriptions are this implementation's own wording, NOT the published\nsignalling-question text, which is not redistributable. The published\nquestion IDs are what make the output interoperable.",
+   "inputSchema": {
+    "properties": {
+     "spec_version": {
+      "default": "robins-i-v2-cohort-0.1.0",
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "detail": {
+      "default": "compact",
+      "title": "Detail",
+      "type": "string"
+     }
+    },
+    "title": "get_specArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "tool_version": {
+      "default": null,
+      "title": "Tool Version",
+      "type": "string"
+     },
+     "source_status": {
+      "default": null,
+      "title": "Source Status",
+      "type": "string"
+     },
+     "source_status_note": {
+      "default": null,
+      "title": "Source Status Note",
+      "type": "string"
+     },
+     "variant_scope": {
+      "default": null,
+      "title": "Variant Scope",
+      "type": "string"
+     },
+     "variant_scope_note": {
+      "default": null,
+      "title": "Variant Scope Note",
+      "type": "string"
+     },
+     "guideline_scope": {
+      "default": null,
+      "title": "Guideline Scope",
+      "type": "string"
+     },
+     "assessment_unit": {
+      "default": null,
+      "title": "Assessment Unit",
+      "type": "string"
+     },
+     "assessment_unit_note": {
+      "default": null,
+      "title": "Assessment Unit Note",
+      "type": "string"
+     },
+     "judgement_source": {
+      "default": null,
+      "title": "Judgement Source",
+      "type": "string"
+     },
+     "judgement_source_note": {
+      "default": null,
+      "title": "Judgement Source Note",
+      "type": "string"
+     },
+     "judgements": {
+      "default": null,
+      "items": {},
+      "title": "Judgements",
+      "type": "array"
+     },
+     "response_vocabularies": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Response Vocabularies",
+      "type": "object"
+     },
+     "response_semantics": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Response Semantics",
+      "type": "object"
+     },
+     "evidence_policy": {
+      "default": null,
+      "title": "Evidence Policy",
+      "type": "string"
+     },
+     "override_policy": {
+      "default": null,
+      "title": "Override Policy",
+      "type": "string"
+     },
+     "human_ratification": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Human Ratification",
+      "type": "object"
+     },
+     "algorithm_fingerprint": {
+      "default": null,
+      "title": "Algorithm Fingerprint",
+      "type": "string"
+     },
+     "preliminaries": {
+      "default": null,
+      "items": {},
+      "title": "Preliminaries",
+      "type": "array"
+     },
+     "domains": {
+      "default": null,
+      "items": {},
+      "title": "Domains",
+      "type": "array"
+     },
+     "attribution": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Attribution",
+      "type": "object"
+     }
+    },
+    "title": "SpecDoc",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "parse_document",
+   "description": "PRIMARY entry point: parse a study report into a bundle with\ncharacter-offset, source-tagged section spans. Every quote you later cite is\nresolved against THIS text, and every claim of absence is searched in it.\n\nPASS `citation=`: the full bibliographic reference in APA style. It appears\non the rendered assessment so the study being judged is unambiguous.\n\n`document` is EITHER the raw text OR a file path — but the path must be\nreadable on the SERVER host. If your files live on your own filesystem, paste\nthe TEXT instead, or use parse_pmcid for an open-access PMCID. A path-looking\nstring the server cannot find raises rather than being ingested as its own\ntext.\n\nPASS THE SUPPLEMENT WHEN YOU HAVE IT. `supplements` is a list of\nserver-readable paths merged as supplementary material. This matters more for\nROBINS-I than for a reporting audit: the target-trial specification that\nsettles C1-C4, and the analysis detail domains 1 and 4 turn on, routinely live\nonly in the appendix. Without it those questions read NI when the answer was\nmerely in a file nobody passed. supplement_status defaults to 'user_provided'\nwhen supplements are given; pass 'none_exists' to assert the article has none.\n\nReturns the section map, the text hash that keys later calls, and a cue survey\n— hit counts for the 15 evidence patterns, so you can see before reading where\neach domain's evidence lives and which absences already look real.",
+   "inputSchema": {
+    "properties": {
+     "document": {
+      "title": "Document",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "supplements": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Supplements"
+     },
+     "supplement_status": {
+      "default": "",
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "citation": {
+      "default": "",
+      "title": "Citation",
+      "type": "string"
+     }
+    },
+    "required": [
+     "document"
+    ],
+    "title": "parse_documentArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "source": {
+      "default": null,
+      "title": "Source",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "extractor_version": {
+      "default": null,
+      "title": "Extractor Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "full_text": {
+      "default": null,
+      "title": "Full Text",
+      "type": "string"
+     },
+     "sections": {
+      "default": null,
+      "items": {},
+      "title": "Sections",
+      "type": "array"
+     },
+     "n_pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "N Pages"
+     },
+     "warnings": {
+      "default": null,
+      "items": {},
+      "title": "Warnings",
+      "type": "array"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "documents": {
+      "default": null,
+      "items": {},
+      "title": "Documents",
+      "type": "array"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "cue_survey": {
+      "default": null,
+      "items": {},
+      "title": "Cue Survey",
+      "type": "array"
+     },
+     "next_step": {
+      "default": null,
+      "title": "Next Step",
+      "type": "string"
+     }
+    },
+    "title": "BundleSummary",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "parse_pmcid",
+   "description": "CONVENIENCE entry point: retrieve an open-access article from Europe PMC by\nPMCID and parse it, main text plus PMC-hosted supplements, merged into one\nsource-tagged bundle. Use it when you have no file in hand, or to auto-fetch\nan open-access paper's supplement; for a manuscript you were given, use\nparse_document.\n\nsupplement_status is 'retrieved' when a supplement was obtained, else\n'not_retrieved' — a supplement may still exist on the publisher site, so\nabsence of retrieval is never proof of absence. Raises if no open-access full\ntext is available. An APA-style citation is built from the article's JATS\nmetadata; pass citation= to override it.",
+   "inputSchema": {
+    "properties": {
+     "pmcid": {
+      "title": "Pmcid",
+      "type": "string"
+     },
+     "include_supplements": {
+      "default": true,
+      "title": "Include Supplements",
+      "type": "boolean"
+     },
+     "citation": {
+      "default": "",
+      "title": "Citation",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pmcid"
+    ],
+    "title": "parse_pmcidArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "source": {
+      "default": null,
+      "title": "Source",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "extractor_version": {
+      "default": null,
+      "title": "Extractor Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "full_text": {
+      "default": null,
+      "title": "Full Text",
+      "type": "string"
+     },
+     "sections": {
+      "default": null,
+      "items": {},
+      "title": "Sections",
+      "type": "array"
+     },
+     "n_pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "N Pages"
+     },
+     "warnings": {
+      "default": null,
+      "items": {},
+      "title": "Warnings",
+      "type": "array"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "documents": {
+      "default": null,
+      "items": {},
+      "title": "Documents",
+      "type": "array"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "cue_survey": {
+      "default": null,
+      "items": {},
+      "title": "Cue Survey",
+      "type": "array"
+     },
+     "next_step": {
+      "default": null,
+      "title": "Next Step",
+      "type": "string"
+     }
+    },
+    "title": "BundleSummary",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "set_prespecified_confounders",
+   "description": "Supply P1 — the confounding factors this REVIEW judges important for the\nintervention-outcome relationship, listed before any study is assessed.\n\nTHIS IS BLOCKING. Domain 1 will not be scored without it. Question 1.1 asks\nwhether all IMPORTANT confounding factors were controlled for, and 'important'\nis defined by this list, not by the paper's covariate table. Substituting the\npaper's own list would let the study grade its own confounding control, which\nis exactly the judgement ROBINS-I asks the reviewer to make independently.\n\n'Important' means adjustment would be expected to change the estimate\nmeaningfully; factors with only very weak associations are excluded.\n\nYou MAY propose a list from domain knowledge or a DAG — that is useful and is\nwhat this parameter is for — but a proposed list is not a ratified one. Leave\n`ratified_by` empty unless a human in this conversation has actually reviewed\nand accepted the list; the assessment then carries P1 in its ratification\nqueue and is explicitly not final until they do. Do not sign it off on their\nbehalf.\n\nScoped by `review_id` because P1 belongs to the review, not to one study: the\nsame list applies to every result assessed under it.",
+   "inputSchema": {
+    "properties": {
+     "confounders": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Confounders",
+      "type": "array"
+     },
+     "review_id": {
+      "default": "default",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "rationale": {
+      "default": "",
+      "title": "Rationale",
+      "type": "string"
+     },
+     "ratified_by": {
+      "default": "",
+      "title": "Ratified By",
+      "type": "string"
+     }
+    },
+    "required": [
+     "confounders"
+    ],
+    "title": "set_prespecified_confoundersArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "review_id": {
+      "default": null,
+      "title": "Review Id",
+      "type": "string"
+     },
+     "prespecified_confounders": {
+      "default": null,
+      "items": {},
+      "title": "Prespecified Confounders",
+      "type": "array"
+     },
+     "n_factors": {
+      "default": null,
+      "title": "N Factors",
+      "type": "integer"
+     },
+     "rationale": {
+      "default": null,
+      "title": "Rationale",
+      "type": "string"
+     },
+     "ratified_by": {
+      "default": null,
+      "title": "Ratified By",
+      "type": "string"
+     },
+     "ratified": {
+      "default": null,
+      "title": "Ratified",
+      "type": "boolean"
+     },
+     "note": {
+      "default": null,
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "title": "PriorsRecord",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "specify_result",
+   "description": "Name the ONE numerical result being assessed, and settle C4. Required\nbefore any domain can be scored.\n\nROBINS-I assesses a single effect estimate, not a paper. A study reporting\nthree outcomes across two analyses yields six assessments; give each its own\n`result_id` and run them separately.\n\n`accounts_for_deviations` IS C4, and it is the highest-leverage input here:\nit swaps domain 1's entire question set and algorithm, so it cannot be\ndeferred until domain 1 is reached.\n  'no_itt'  — the analysis does NOT account for switches between the compared\n              strategies or other protocol deviations. It targets the effect\n              of assignment. Domain 1 variant A (baseline confounding only).\n  'yes_pp'  — the analysis DOES account for them, by censoring, follow-up\n              partitioning, or a g-method. It targets the effect of sustained\n              receipt. Domain 1 variant B (baseline AND time-varying\n              confounding).\nJudge this on what the ANALYSIS DOES, not on the label the authors give their\nestimand. A paper whose protocol table says 'observational analogue of the\nper-protocol effect' but which never censors at deviation is 'no_itt'. Getting\nthis wrong means answering five questions that do not apply.\n\n`result_assessed` is A1: the estimate with its precision. `outcome` is A3.\n`result_location` (A2) is where it appears and why it was chosen.\n`target_trial` is C1-C3 as a dict of labelled strings — eligible participants,\nintervention strategy, comparator strategy, and any note on the estimand.\n`information_sources` is D1: what you actually read. An NI answer is only\ndefensible relative to what was searched.\n\n`b1`/`b2`/`b3` are the section B screening answers (Y/PY/PN/N). b1: was any\nattempt made to control confounding in this result? b2 (asked only if b1 is\nPN/N): is the potential for confounding great enough that an unadjusted result\nshould not be considered further? b3: is the outcome measurement method\nunsuitable for the outcome it is meant to capture? Y/PY on b2 or b3 sends the\nresult straight to critical and no domain is scored.",
+   "inputSchema": {
+    "properties": {
+     "result_id": {
+      "title": "Result Id",
+      "type": "string"
+     },
+     "text_sha256": {
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "result_assessed": {
+      "title": "Result Assessed",
+      "type": "string"
+     },
+     "outcome": {
+      "title": "Outcome",
+      "type": "string"
+     },
+     "accounts_for_deviations": {
+      "title": "Accounts For Deviations",
+      "type": "string"
+     },
+     "citation": {
+      "default": "",
+      "title": "Citation",
+      "type": "string"
+     },
+     "result_location": {
+      "default": "",
+      "title": "Result Location",
+      "type": "string"
+     },
+     "target_trial": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Target Trial"
+     },
+     "information_sources": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Information Sources"
+     },
+     "review_id": {
+      "default": "default",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "model": {
+      "default": "unspecified",
+      "title": "Model",
+      "type": "string"
+     },
+     "b1": {
+      "default": "",
+      "title": "B1",
+      "type": "string"
+     },
+     "b2": {
+      "default": "",
+      "title": "B2",
+      "type": "string"
+     },
+     "b3": {
+      "default": "",
+      "title": "B3",
+      "type": "string"
+     },
+     "document": {
+      "default": "",
+      "title": "Document",
+      "type": "string"
+     }
+    },
+    "required": [
+     "result_id",
+     "text_sha256",
+     "result_assessed",
+     "outcome",
+     "accounts_for_deviations"
+    ],
+    "title": "specify_resultArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result_id": {
+      "default": null,
+      "title": "Result Id",
+      "type": "string"
+     },
+     "review_id": {
+      "default": null,
+      "title": "Review Id",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "result_assessed": {
+      "default": null,
+      "title": "Result Assessed",
+      "type": "string"
+     },
+     "outcome": {
+      "default": null,
+      "title": "Outcome",
+      "type": "string"
+     },
+     "result_location": {
+      "default": null,
+      "title": "Result Location",
+      "type": "string"
+     },
+     "estimand": {
+      "default": null,
+      "title": "Estimand",
+      "type": "string"
+     },
+     "per_protocol": {
+      "default": null,
+      "title": "Per Protocol",
+      "type": "boolean"
+     },
+     "domain1_variant": {
+      "default": null,
+      "title": "Domain1 Variant",
+      "type": "string"
+     },
+     "domain1_questions": {
+      "default": null,
+      "items": {},
+      "title": "Domain1 Questions",
+      "type": "array"
+     },
+     "target_trial": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Target Trial",
+      "type": "object"
+     },
+     "information_sources": {
+      "default": null,
+      "items": {},
+      "title": "Information Sources",
+      "type": "array"
+     },
+     "screening": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Screening",
+      "type": "object"
+     },
+     "screening_terminated": {
+      "default": null,
+      "title": "Screening Terminated",
+      "type": "boolean"
+     },
+     "prespecified_confounders": {
+      "default": null,
+      "items": {},
+      "title": "Prespecified Confounders",
+      "type": "array"
+     },
+     "warnings": {
+      "default": null,
+      "items": {},
+      "title": "Warnings",
+      "type": "array"
+     },
+     "next_step": {
+      "default": null,
+      "title": "Next Step",
+      "type": "string"
+     }
+    },
+    "title": "ResultSpec",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "assess_result",
+   "description": "Return the assessment scaffold for ONE domain: the questions actually in\nplay, their own-words intent, the response vocabulary each accepts, what\nevidence each answer must carry, and the cue searches already run against\nthis bundle with their hits.\n\nTHE SCAFFOLD IS PER DOMAIN BY DESIGN. Most signalling questions are\nunreachable on any given path — 24 of 41 were never reached on the reference\nassessment — and which of domain 1's two question sets exists at all is\ndecided by C4. There is no flat 41-question rubric to fetch, and asking for\none would mean answering questions the algorithm discards.\n\ndomain=0 (default) returns the overview: the preliminaries, what is settled,\nwhich domains are done, and which are outstanding. domain=1..6 returns that\ndomain's scaffold. Domain 1 is refused until P1 is set.\n\nWork a domain at a time: read the cues to find where the evidence is, answer\nonly the questions the algorithm reaches, then submit_answers. You do not\nstate a judgement — the server computes it from your answers.",
+   "inputSchema": {
+    "properties": {
+     "result_id": {
+      "title": "Result Id",
+      "type": "string"
+     },
+     "domain": {
+      "default": 0,
+      "title": "Domain",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "result_id"
+    ],
+    "title": "assess_resultArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result_id": {
+      "default": null,
+      "title": "Result Id",
+      "type": "string"
+     },
+     "domain": {
+      "default": null,
+      "title": "Domain",
+      "type": "integer"
+     },
+     "domain_label": {
+      "default": null,
+      "title": "Domain Label",
+      "type": "string"
+     },
+     "algorithm": {
+      "default": null,
+      "title": "Algorithm",
+      "type": "string"
+     },
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "variant": {
+      "default": null,
+      "title": "Variant",
+      "type": "string"
+     },
+     "variant_label": {
+      "default": null,
+      "title": "Variant Label",
+      "type": "string"
+     },
+     "applies_if": {
+      "default": null,
+      "title": "Applies If",
+      "type": "string"
+     },
+     "structure": {
+      "default": null,
+      "title": "Structure",
+      "type": "string"
+     },
+     "low_label": {
+      "default": null,
+      "title": "Low Label",
+      "type": "string"
+     },
+     "low_label_note": {
+      "default": null,
+      "title": "Low Label Note",
+      "type": "string"
+     },
+     "max_judgement": {
+      "default": null,
+      "title": "Max Judgement",
+      "type": "string"
+     },
+     "max_judgement_note": {
+      "default": null,
+      "title": "Max Judgement Note",
+      "type": "string"
+     },
+     "depends_on": {
+      "default": null,
+      "items": {},
+      "title": "Depends On",
+      "type": "array"
+     },
+     "questions": {
+      "default": null,
+      "items": {},
+      "title": "Questions",
+      "type": "array"
+     },
+     "cues": {
+      "default": null,
+      "items": {},
+      "title": "Cues",
+      "type": "array"
+     },
+     "evidence_modes": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Evidence Modes",
+      "type": "object"
+     },
+     "prespecified_confounders": {
+      "default": null,
+      "items": {},
+      "title": "Prespecified Confounders",
+      "type": "array"
+     },
+     "confounding_note": {
+      "default": null,
+      "title": "Confounding Note",
+      "type": "string"
+     },
+     "answer_schema": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Answer Schema",
+      "type": "object"
+     },
+     "instructions": {
+      "default": null,
+      "title": "Instructions",
+      "type": "string"
+     },
+     "assessment_unit": {
+      "default": null,
+      "title": "Assessment Unit",
+      "type": "string"
+     },
+     "assessment_unit_note": {
+      "default": null,
+      "title": "Assessment Unit Note",
+      "type": "string"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "preliminaries": {
+      "default": null,
+      "items": {},
+      "title": "Preliminaries",
+      "type": "array"
+     },
+     "domains_outstanding": {
+      "default": null,
+      "items": {},
+      "title": "Domains Outstanding",
+      "type": "array"
+     },
+     "domains_complete": {
+      "default": null,
+      "items": {},
+      "title": "Domains Complete",
+      "type": "array"
+     }
+    },
+    "title": "Scaffold",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "submit_answers",
+   "description": "Submit one domain's signalling-question answers and get back the COMPUTED\ndomain judgement, or (domain=0) finalize the assessment.\n\nEach element of `answers` is one question: `question`, `response`,\n`evidence_mode`, `rationale`, plus the evidence that mode requires —\n`quotes` for manuscript_positive, `search_cue` or `search_terms` for\nmanuscript_absent, `prior_ref` for reviewer_prior. Answer only the questions\nthe algorithm reaches; omit the rest rather than answering NA. `support` is\nyour narrative for the domain as a whole and appears in the report.\n\nThree things are enforced here, and all three are the point of the tool:\nevery quote is resolved to character offsets in the ingested bundle and an\nunresolvable one is REJECTED with the nearest text found; every claim of\nabsence is backed by a search THE SERVER runs, so it is reproducible; and the\njudgement is computed by the published algorithm from your answers, never\nasserted by you. If the traversal reaches a question you did not answer, the\ncall returns status='incomplete' naming it — supply it and call again.\n\n`override_judgement` sets the domain judgement against the algorithm and\nREQUIRES `override_justification`. Overrides cannot hide: the report shows\nboth values and the override enters the ratification queue.\n\ndomain=0 finalizes: it computes the overall judgement (worst of the six\ndomains by default), assembles the stamped assessment and returns the\nrendered report inline. `overall_escalate` applies the tool's permitted\nescalation — several moderates to serious, or several seriouses to critical —\nand requires a justification. The returned `report` is THE ARTIFACT OF\nRECORD: present that, not a table of your own, and repeat its ratification\nqueue if it is non-empty, because an assessment with unratified items is not\nfinal.",
+   "inputSchema": {
+    "properties": {
+     "result_id": {
+      "title": "Result Id",
+      "type": "string"
+     },
+     "domain": {
+      "title": "Domain",
+      "type": "integer"
+     },
+     "answers": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Answers"
+     },
+     "support": {
+      "default": "",
+      "title": "Support",
+      "type": "string"
+     },
+     "direction_of_bias": {
+      "default": "",
+      "title": "Direction Of Bias",
+      "type": "string"
+     },
+     "override_judgement": {
+      "default": "",
+      "title": "Override Judgement",
+      "type": "string"
+     },
+     "override_justification": {
+      "default": "",
+      "title": "Override Justification",
+      "type": "string"
+     },
+     "overall_override": {
+      "default": "",
+      "title": "Overall Override",
+      "type": "string"
+     },
+     "overall_override_justification": {
+      "default": "",
+      "title": "Overall Override Justification",
+      "type": "string"
+     },
+     "overall_escalate": {
+      "default": false,
+      "title": "Overall Escalate",
+      "type": "boolean"
+     },
+     "overall_direction_of_bias": {
+      "default": "",
+      "title": "Overall Direction Of Bias",
+      "type": "string"
+     },
+     "render": {
+      "default": true,
+      "title": "Render",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "result_id",
+     "domain"
+    ],
+    "title": "submit_answersArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result_id": {
+      "default": null,
+      "title": "Result Id",
+      "type": "string"
+     },
+     "status": {
+      "default": null,
+      "title": "Status",
+      "type": "string"
+     },
+     "domain": {
+      "default": null,
+      "title": "Domain",
+      "type": "integer"
+     },
+     "judgement": {
+      "default": null,
+      "title": "Judgement",
+      "type": "string"
+     },
+     "judgement_label": {
+      "default": null,
+      "title": "Judgement Label",
+      "type": "string"
+     },
+     "algorithm_judgement": {
+      "default": null,
+      "title": "Algorithm Judgement",
+      "type": "string"
+     },
+     "overridden": {
+      "default": null,
+      "title": "Overridden",
+      "type": "boolean"
+     },
+     "path": {
+      "default": null,
+      "items": {},
+      "title": "Path",
+      "type": "array"
+     },
+     "not_reached": {
+      "default": null,
+      "items": {},
+      "title": "Not Reached",
+      "type": "array"
+     },
+     "notes": {
+      "default": null,
+      "items": {},
+      "title": "Notes",
+      "type": "array"
+     },
+     "accepted": {
+      "default": null,
+      "items": {},
+      "title": "Accepted",
+      "type": "array"
+     },
+     "needs_answer": {
+      "default": null,
+      "title": "Needs Answer",
+      "type": "string"
+     },
+     "needs_answer_at_node": {
+      "default": null,
+      "title": "Needs Answer At Node",
+      "type": "string"
+     },
+     "evidence_warnings": {
+      "default": null,
+      "items": {},
+      "title": "Evidence Warnings",
+      "type": "array"
+     },
+     "domains_complete": {
+      "default": null,
+      "items": {},
+      "title": "Domains Complete",
+      "type": "array"
+     },
+     "domains_outstanding": {
+      "default": null,
+      "items": {},
+      "title": "Domains Outstanding",
+      "type": "array"
+     },
+     "ratification_queue": {
+      "default": null,
+      "items": {},
+      "title": "Ratification Queue",
+      "type": "array"
+     },
+     "next_step": {
+      "default": null,
+      "title": "Next Step",
+      "type": "string"
+     },
+     "overall": {
+      "default": null,
+      "title": "Overall",
+      "type": "string"
+     },
+     "overall_label": {
+      "default": null,
+      "title": "Overall Label",
+      "type": "string"
+     },
+     "overall_algorithm": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Overall Algorithm"
+     },
+     "domains": {
+      "default": null,
+      "items": {},
+      "title": "Domains",
+      "type": "array"
+     },
+     "provenance": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Provenance"
+     },
+     "evidence": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Evidence"
+     },
+     "report": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Report"
+     },
+     "record": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Record"
+     },
+     "attribution": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Attribution"
+     }
+    },
+    "title": "SubmitResult",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "render_report",
+   "description": "Re-render a finalized assessment as a self-contained HTML page — the\nmeta panel, the six-domain summary strip, the per-domain judgement with its\nalgorithm trail and the evidence behind every answer, styled to the Black Swan\nCausal Labs identity and carrying the provenance stamp.\n\nReturns the HTML in `html` (display it inline or publish it as an artifact)\nand the same bytes base64-encoded in `content_base64` (decode and save as\n.html). This is a pure re-render of the artifact submit_answers already\nstamped — nothing is re-scored. The assessment must have been finalized this\nsession; the cache does not survive a server restart.",
+   "inputSchema": {
+    "properties": {
+     "result_id": {
+      "title": "Result Id",
+      "type": "string"
+     },
+     "title": {
+      "default": "",
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "result_id"
+    ],
+    "title": "render_reportArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result_id": {
+      "default": null,
+      "title": "Result Id",
+      "type": "string"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "overall": {
+      "default": null,
+      "title": "Overall",
+      "type": "string"
+     },
+     "overall_label": {
+      "default": null,
+      "title": "Overall Label",
+      "type": "string"
+     },
+     "domains": {
+      "default": null,
+      "items": {},
+      "title": "Domains",
+      "type": "array"
+     },
+     "provenance": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Provenance",
+      "type": "object"
+     },
+     "ratification_queue": {
+      "default": null,
+      "items": {},
+      "title": "Ratification Queue",
+      "type": "array"
+     },
+     "html": {
+      "default": null,
+      "title": "Html",
+      "type": "string"
+     },
+     "content_base64": {
+      "default": null,
+      "title": "Content Base64",
+      "type": "string"
+     },
+     "content_type": {
+      "default": null,
+      "title": "Content Type",
+      "type": "string"
+     },
+     "filename": {
+      "default": null,
+      "title": "Filename",
+      "type": "string"
+     },
+     "attribution": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Attribution",
+      "type": "object"
+     }
+    },
+    "title": "Report",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "export_robvis",
+   "description": "Combine assessment RECORDS from any number of runs into a CSV for\n**robvis** (McGuinness & Higgins), the standard tool for Cochrane-style\nrisk-of-bias figures.\n\nA review of 200 studies is 200 separate runs — each assessment costs a\nsession, and nothing in this server survives between them. So pass\n`records`: the `record` object each submit_answers(domain=0) returns. They\nare small, flat and JSON-native, so a whole review's worth fits in one\ncontext, and they carry their own provenance so every row stays traceable\nto a document and an algorithm fingerprint. Omit `records` to use only what\nwas assessed in THIS session (convenient, but session-scoped).\n\nREAD THE RETURNED `losses` BEFORE PUBLISHING THE FIGURE. It reports records\nthat are not yet ratified, mixed C4 variants, equal weighting, and records\nbuilt under differing algorithm transcriptions — each of which would make\nthe figure claim more than the assessments support.\n\nThis is not a column dump, because robvis's ROBINS-I template is ROBINS-I\n**V1** and V2 is not drop-in compatible:\n\n  * V1 has SEVEN domains and orders selection of participants BEFORE\n    classification of interventions. V2 has six and swaps that pair. Writing\n    V2's columns out in order loses no data and raises no error — it just\n    prints your classification judgement under the heading \"Bias due to\n    selection of participants\". layout='robins_i' (the default) places each\n    V2 judgement into its correct V1 SLOT and marks the dropped deviations\n    domain NA. Upload it with tool='ROBINS-I'.\n  * layout='generic' writes six columns headed with V2's own domain names,\n    for tool='Generic'. The headings are then right, but robvis relabels the\n    judgements into ROB1's vocabulary — Moderate becomes \"Some concerns\",\n    Serious becomes \"High\". Prefer 'robins_i'.\n\nNeither layout can carry 'Low, except for concerns about uncontrolled\nconfounding': robvis reduces every cell to its first initial over a\nfive-fill palette, so it collapses to Low whatever string is written. Say so\nin the figure caption.",
+   "inputSchema": {
+    "properties": {
+     "records": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Records"
+     },
+     "review_id": {
+      "default": "",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "result_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Result Ids"
+     },
+     "labels": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Labels"
+     },
+     "weights": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Weights"
+     },
+     "layout": {
+      "default": "robins_i",
+      "title": "Layout",
+      "type": "string"
+     }
+    },
+    "title": "export_robvisArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "review_id": {
+      "default": null,
+      "title": "Review Id",
+      "type": "string"
+     },
+     "layout": {
+      "default": null,
+      "title": "Layout",
+      "type": "string"
+     },
+     "robvis_tool": {
+      "default": null,
+      "title": "Robvis Tool",
+      "type": "string"
+     },
+     "header": {
+      "default": null,
+      "items": {},
+      "title": "Header",
+      "type": "array"
+     },
+     "rows": {
+      "default": null,
+      "items": {},
+      "title": "Rows",
+      "type": "array"
+     },
+     "n_results": {
+      "default": null,
+      "title": "N Results",
+      "type": "integer"
+     },
+     "losses": {
+      "default": null,
+      "items": {},
+      "title": "Losses",
+      "type": "array"
+     },
+     "summary": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Summary",
+      "type": "object"
+     },
+     "slot_mapping": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Slot Mapping"
+     },
+     "csv": {
+      "default": null,
+      "title": "Csv",
+      "type": "string"
+     },
+     "content_base64": {
+      "default": null,
+      "title": "Content Base64",
+      "type": "string"
+     },
+     "content_type": {
+      "default": null,
+      "title": "Content Type",
+      "type": "string"
+     },
+     "filename": {
+      "default": null,
+      "title": "Filename",
+      "type": "string"
+     },
+     "usage": {
+      "default": null,
+      "title": "Usage",
+      "type": "string"
+     }
+    },
+    "title": "RobvisExport",
+    "type": "object"
+   },
+   "annotations": null
+  }
+ ],
+ "smoke_calls": [
+  {
+   "tool": "get_spec",
+   "arguments": {
+    "detail": "compact"
+   },
+   "isError": false,
+   "elapsed_ms": 87,
+   "response_chars": 27418,
+   "structured": {
+    "spec_version": "robins-i-v2-cohort-0.1.0",
+    "tool_version": "ROBINS-I V2, 20 November 2025",
+    "source_status": "draft",
+    "source_status_note": "The published tool this encodes is a DRAFT. As of 2026-08-03 riskofbias.info presents the 20 November 2025 release as still a draft, subject to change, with a November 2024 release archived beside it. Two consequences. First, every assessment produced here is provisional against a source that may be revised, and the algorithm fingerprint in the provenance stamp does not detect that — it hashes our transcription, so an upstream revision we have not ingested is invisible to it. Second, a diff of the Nov 2024 against the Nov 2025 release would show which parts of the tool are still moving, and is the cheapest available check on where transcription risk is concentrated. Re-check riskofbias.info for a newer release before relying on any assessment.\n",
+    "variant_scope": "follow_up_cohort",
+    "variant_scope_note": "Follow-up cohort studies — the source's own phrasing, with \"follow-up\" and \"cohort\" as two names for one structural property rather than two criteria. The document never enumerates eligible designs, so read the property (a defined time zero, individuals followed forward under the contrasted strategies) rather than hunting for a design label. Target trial emulations are the central use case and are cohort studies in exactly this sense; both worked examples in examples/ are TTEs.\nThis spec encodes what the source states. It records no scope question the source does not itself raise; our own open questions live in TRANSCRIPTION-NOTES.md, not here.\nAs of 2026-08-03 no variant for other designs is PUBLISHED — riskofbias.info lists the Nov 2025 draft and the archived Nov 2024 release, both the same follow-up document — and separate tools for other designs are reported to be under development. That is a claim about what has shipped, not about what is planned; re-check before relying on it.\nBeware the word \"variant\" when reading the source: inside the tool it means the two forms of DOMAIN 1 selected by C4, never a study design.\n",
+    "guideline_scope": "Non-randomized studies with a FOLLOW-UP structure: individuals are observed forward from a defined start of follow-up under one of the treatment policies being contrasted, and are sorted into those groups by what they were prescribed or took, since nothing was allocated at random.\nIn short: follow-up cohort studies, which is how the source itself puts it. \"Follow-up\" and \"cohort\" name the same structural property here and are written together for that reason, not as alternatives.\nThe criterion is that property, not a design name, and applies to anything with that shape however it is labelled. A design lacking the property is out of scope, because the architecture presumes a time zero and the possibility of time-varying confounding.\nNOTE ON WHAT IS SOURCED. The criterion above is the source's. The source names NO eligible or ineligible designs anywhere in its 49 pages — applying the criterion to any particular design label is inference, not encoding. Worked examples of that inference, and the open questions it raises, are in TRANSCRIPTION-NOTES.md; they are deliberately not here.\n",
+    "assessment_unit": "study_result",
+    "assessment_unit_note": "The unit of assessment is ONE numerical result (one effect estimate), not one manuscript. A paper reporting three outcomes across two analyses yields six independent assessments. Every assessment object is keyed by result_id, and preliminaries A–D are re-specified per result.\n",
+    "judgement_source": "algorithm",
+    "judgement_source_note": "Signalling questions are answered from evidence; the domain-level and overall judgements are COMPUTED by algorithm (algorithms.py), never asserted by the assessor. Algorithm output may be overridden, but an override requires a recorded justification (see override_policy).\n",
+    "judgements": [
+     "low",
+     "low_except_confounding",
+     "moderate",
+     "serious",
+     "critical"
+    ],
+    "response_vocabularies": {
+     "standard": [
+      "Y",
+      "PY",
+      "PN",
+      "N",
+      "NI"
+     ],
+     "standard_na": [
+      "NA",
+      "Y",
+      "PY",
+      "PN",
+      "N",
+      "NI"
+     ],
+     "weak_strong_no": [
+      "Y",
+      "PY",
+      "WN",
+      "SN",
+      "NI"
+     ],
+     "weak_strong_no_na": [
+      "NA",
+      "Y",
+      "PY",
+      "WN",
+      "SN",
+      "NI"
+     ],
+     "weak_strong_yes": [
+      "SY",
+      "WY",
+      "PN",
+      "N",
+      "NI"
+     ],
+     "weak_strong_yes_na": [
+      "NA",
+      "SY",
+      "WY",
+      "PN",
+      "N",
+      "NI"
+     ],
+     "no_ni": [
+      "Y",
+      "PY",
+      "PN",
+      "N"
+     ],
+     "no_ni_na": [
+      "NA",
+      "Y",
+      "PY",
+      "PN",
+      "N"
+     ]
+    },
+    "response_semantics": {
+     "Y": "yes",
+     "PY": "probably yes — same bias implication as Y",
+     "PN": "probably no — same bias implication as N",
+     "N": "no",
+     "NI": "no information on which to answer",
+     "WN": "no, but the resulting bias is probably not substantial",
+     "SN": "no, and the resulting bias is probably substantial",
+     "WY": "yes, but the impact is probably not substantial",
+     "SY": "yes, and the impact is probably substantial",
+     "NA": "question not reached on this path"
+    },
+    "evidence_policy": "Three evidence modes, because ROBINS-I answers are not all closed-book.\n  manuscript_positive — the answer asserts the study DID something. Requires\n    >=1 verbatim quote resolvable to a span in the source bundle.\n  manuscript_absent   — the answer rests on absence (typically NI, and often\n    N/PN). Requires a recorded search_record: the sections searched and the\n    terms used. A quote is not possible and must not be fabricated.\n  reviewer_prior      — the answer is judged against reviewer-supplied\n    context, not the manuscript (see confounding_domain). Requires a\n    reference to the specific prespecified item invoked. These answers MUST\n    be flagged for human ratification before the assessment is finalized.\nEvery answer carries exactly one evidence_mode.\n",
+    "override_policy": "Any departure from the algorithm's output — at domain or overall level — must carry a recorded justification. The tool is explicit that transparency and reasonableness are preferred to mechanistic adherence, so overrides are legitimate; silent overrides are not. Renders must show algorithm output and final judgement side by side whenever they differ.\n",
+    "human_ratification": {
+     "required_before_finalization": true,
+     "minimum": [
+      "P1 and the confounding-factor table",
+      "C4 (selects the domain 1 variant)",
+      "every answer with evidence_mode == reviewer_prior",
+      "every override"
+     ],
+     "rationale": "A ROBINS-I judgement feeds evidence synthesis and certainty ratings. This spec supports an assessor; it does not replace one.\n"
+    },
+    "algorithm_fingerprint": "sha256:da46a69afa13",
+    "preliminaries": [
+     {
+      "id": "P1",
+      "scope": "review",
+      "evidence_mode": "reviewer_prior",
+      "label": "Prespecified important confounding factors",
+      "required": true,
+      "blocking": true
+     },
+     {
+      "id": "A1",
+      "label": "The numerical result being assessed",
+      "evidence_mode": "manuscript_positive",
+      "required": true
+     },
+     {
+      "id": "A2",
+      "label": "Further detail on the result",
+      "evidence_mode": "manuscript_positive",
+      "required": false
+     },
+     {
+      "id": "A3",
+      "label": "The outcome to which the result relates",
+      "evidence_mode": "manuscript_positive",
+      "required": true
+     },
+     {
+      "id": "B1",
+      "label": "Any attempt to control confounding in this result",
+      "response_options": [
+       "Y",
+       "PY",
+       "PN",
+       "N"
+      ],
+      "evidence_mode": "manuscript_positive"
+     },
+     {
+      "id": "B2",
+      "label": "Unadjusted result not worth considering further",
+      "asked_if": "B1 in {PN, N}",
+      "response_options": [
+       "Y",
+       "PY",
+       "PN",
+       "N"
+      ],
+      "evidence_mode": "reviewer_prior",
+      "terminates_assessment_if": "Y, PY -> critical"
+     },
+     {
+      "id": "B3",
+      "label": "Outcome measurement method inappropriate",
+      "response_options": [
+       "Y",
+       "PY",
+       "PN",
+       "N"
+      ],
+      "evidence_mode": "manuscript_positive",
+      "terminates_assessment_if": "Y, PY -> critical"
+     },
+     {
+      "id": "B_gate",
+      "kind": "gate",
+      "rule": "if B2 in {Y,PY} or B3 in {Y,PY}: overall = critical; skip all domains"
+     },
+     {
+      "id": "C1",
+      "label": "Target trial: eligible participants",
+      "evidence_mode": "manuscript_positive",
+      "required": true
+     },
+     {
+      "id": "C2",
+      "label": "Target trial: intervention strategy",
+      "evidence_mode": "manuscript_positive",
+      "required": true
+     },
+     {
+      "id": "C3",
+      "label": "Target trial: comparator strategy",
+      "evidence_mode": "manuscript_positive",
+      "required": true
+     },
+     {
+      "id": "C4",
+      "label": "Analysis accounts for protocol deviations / treatment switching",
+      "response_options": [
+       "no_itt",
+       "yes_pp"
+      ],
+      "evidence_mode": "manuscript_positive",
+      "required": true,
+      "selects_variant": {
+       "no_itt": "domain1_variant_a",
+       "yes_pp": "domain1_variant_b"
+      }
+     },
+     {
+      "id": "D1",
+      "label": "Information sources obtained",
+      "kind": "multi_select",
+      "options": [
+       "journal_article",
+       "study_protocol",
+       "statistical_analysis_plan",
+       "noncommercial_registry_record",
+       "company_registry_record",
+       "grey_literature",
+       "conference_abstract",
+       "regulatory_document",
+       "individual_participant_data",
+       "research_ethics_application",
+       "grant_database_summary",
+       "personal_communication_investigator",
+       "personal_communication_sponsor",
+       "other"
+      ]
+     }
+    ],
+    "domains": [
+     {
+      "domain": 1,
+      "label": "Bias due to confounding",
+      "algorithm": "domain1_variant_a | domain1_variant_b (selected by C4)",
+      "low_label": "low_except_confounding",
+      "low_label_note": "Domain 1 can never reach plain \"low\": uncontrolled confounding cannot be excluded in an observational study, so the best attainable judgement is \"low risk of bias except for concerns about uncontrolled confounding\".\n",
+      "depends_on": [
+       "P1",
+       "confounding_domain",
+       "C4"
+      ],
+      "variants": [
+       {
+        "variant": "A",
+        "label": "Intention-to-treat effect — baseline confounding only",
+        "applies_if": "C4 == no_itt",
+        "questions": [
+         {
+          "id": "1.1",
+          "label": "All important confounding factors controlled for",
+          "response_options": [
+           "Y",
+           "PY",
+           "WN",
+           "SN",
+           "NI"
+          ],
+          "evidence_mode": "reviewer_prior"
+         },
+         {
+          "id": "1.2",
+          "label": "Controlled factors measured validly and reliably",
+          "response_options": [
+           "NA",
+           "Y",
+           "PY",
+           "WN",
+           "SN",
+           "NI"
+          ],
+          "evidence_mode": "manuscript_positive",
+          "asked_if": "1.1 in {Y, PY, WN}"
+         },
+         {
+          "id": "1.3",
+          "label": "Post-intervention variables controlled for",
+          "response_options": [
+           "NA",
+           "Y",
+           "PY",
+           "PN",
+           "N",
+           "NI"
+          ],
+          "evidence_mode": "manuscript_positive",
+          "asked_if": "1.1 in {Y, PY, WN}",
+          "polarity": "yes_is_bad"
+         },
+         {
+          "id": "1.4",
+          "label": "Negative controls or bias analysis suggest serious uncontrolled confounding",
+          "response_options": [
+           "Y",
+           "PY",
+           "PN",
+           "N"
+          ],
+          "evidence_mode": "manuscript_positive",
+          "polarity": "yes_is_bad"
+         }
+        ]
+       },
+       {
+        "variant": "B",
+        "label": "Per-protocol effect — baseline and time-varying confounding",
+        "applies_if": "C4 == yes_pp",
+        "questions": [
+         {
+          "id": "1.1",
+          "label": "Analysis method appropriate for time-varying confounding",
+          "response_options": [
+           "Y",
+           "PY",
+           "PN",
+           "N",
+           "NI"
+          ],
+          "evidence_mode": "manuscript_positive"
+         },
+         {
+          "id": "1.2",
+          "label": "All important confounding factors controlled for",
+          "response_options": [
+           "NA",
+           "Y",
+           "PY",
+           "WN",
+           "SN",
+           "NI"
+          ],
+          "evidence_mode": "reviewer_prior",
+          "asked_if": "1.1 in {Y, PY}"
+         },
+         {
+          "id": "1.3",
+          "label": "Controlled factors measured validly and reliably",
+          "response_options": [
+           "NA",
+           "Y",
+           "PY",
+           "WN",
+           "SN",
+           "NI"
+          ],
+          "evidence_mode": "manuscript_positive",
+          "asked_if": "1.2 in {Y, PY, WN}"
+         },
+         {
+          "id": "1.4",
+          "label": "Post-baseline variables controlled for",
+          "response_options": [
+           "NA",
+           "Y",
+           "PY",
+           "PN",
+           "N",
+           "NI"
+          ],
+          "evidence_mode": "manuscript_positive",
+          "asked_if": "1.1 in {PN, N, NI}",
+          "polarity": "yes_is_bad"
+         },
+         {
+          "id": "1.5",
+          "label": "Negative controls or other considerations suggest serious uncontrolled confounding",
+          "response_options": [
+           "Y",
+           "PY",
+           "PN",
+           "N"
+          ],
+          "evidence_mode": "manuscript_positive",
+          "polarity": "yes_is_bad"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "domain": 2,
+      "label": "Bias in classification of interventions",
+      "algorithm": "domain2",
+      "questions": [
+       {
+        "id": "2.1",
+        "label": "Strategies distinguishable at start of follow-up",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive"
+       },
+       {
+        "id": "2.2",
+        "label": "Almost all outcome events occurred after strategies became distinguishable",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "2.1 in {PN, N, NI}"
+       },
+       {
+        "id": "2.3",
+        "label": "Analysis avoided the indistinguishability problem",
+        "response_options": [
+         "NA",
+         "SY",
+         "WY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "2.2 in {PN, N, NI}"
+       },
+       {
+        "id": "2.4",
+        "label": "Classification influenced by knowledge of the outcome",
+        "response_options": [
+         "SY",
+         "WY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "polarity": "yes_is_bad"
+       },
+       {
+        "id": "2.5",
+        "label": "Further (non-differential) classification errors likely",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "polarity": "yes_is_bad"
+       }
+      ]
+     },
+     {
+      "domain": 3,
+      "label": "Bias in selection of participants into the study (or into the analysis)",
+      "algorithm": "domain3",
+      "structure": "Two independent panels scored separately, combined worst-of, then an escalation ladder (3.6 -> 3.7 -> 3.8) reached only when a panel is serious.\n",
+      "questions": [
+       {
+        "id": "3.1",
+        "label": "Follow-up began at the start of the compared strategies",
+        "response_options": [
+         "Y",
+         "PY",
+         "WN",
+         "SN",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "panel": "A"
+       },
+       {
+        "id": "3.2",
+        "label": "Outcome events in a post-initiation window excluded",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "3.1 in {Y, PY}",
+        "polarity": "yes_is_bad",
+        "panel": "A"
+       },
+       {
+        "id": "3.3",
+        "label": "Selection based on post-initiation participant characteristics",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "polarity": "yes_is_bad",
+        "panel": "B"
+       },
+       {
+        "id": "3.4",
+        "label": "Those selection variables associated with intervention",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "3.3 in {Y, PY}",
+        "polarity": "yes_is_bad",
+        "panel": "B"
+       },
+       {
+        "id": "3.5",
+        "label": "Those selection variables influenced by the outcome",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "3.4 in {Y, PY}",
+        "polarity": "yes_is_bad",
+        "panel": "B"
+       },
+       {
+        "id": "3.6",
+        "label": "Analysis corrected for the selection bias",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "3.1 == SN or 3.5 in {Y, PY}",
+        "panel": "C"
+       },
+       {
+        "id": "3.7",
+        "label": "Sensitivity analyses show minimal impact",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "3.6 in {PN, N, NI}",
+        "panel": "C"
+       },
+       {
+        "id": "3.8",
+        "label": "Selection biases severe",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "3.7 in {PN, N, NI}",
+        "polarity": "yes_is_bad",
+        "panel": "C"
+       }
+      ]
+     },
+     {
+      "domain": 4,
+      "label": "Bias due to missing data",
+      "algorithm": "domain4",
+      "questions": [
+       {
+        "id": "4.1",
+        "label": "Complete data on intervention status",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive"
+       },
+       {
+        "id": "4.2",
+        "label": "Complete outcome data",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive"
+       },
+       {
+        "id": "4.3",
+        "label": "Complete data on important confounding factors",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "reviewer_prior"
+       },
+       {
+        "id": "4.4",
+        "label": "Result based on a complete-case analysis",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "any of 4.1, 4.2, 4.3 in {PN, N, NI}"
+       },
+       {
+        "id": "4.5",
+        "label": "Exclusion from analysis related to the true value of the outcome",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "4.4 in {Y, PY, NI}",
+        "polarity": "yes_is_bad"
+       },
+       {
+        "id": "4.6",
+        "label": "Outcome–missingness relationship explained by variables in the model",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "WN",
+         "SN",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "4.5 in {Y, PY, NI}"
+       },
+       {
+        "id": "4.7",
+        "label": "Analysis based on imputing missing values",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "4.4 in {PN, N}"
+       },
+       {
+        "id": "4.8",
+        "label": "MAR or MCAR a reasonable assumption",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "4.7 in {Y, PY}"
+       },
+       {
+        "id": "4.9",
+        "label": "Imputation performed appropriately",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "WN",
+         "SN",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "4.8 in {Y, PY}"
+       },
+       {
+        "id": "4.10",
+        "label": "Appropriate alternative correction used",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "WN",
+         "SN",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "4.7 in {PN, N, NI}"
+       },
+       {
+        "id": "4.11",
+        "label": "Evidence the result was not biased by missing data",
+        "response_options": [
+         "NA",
+         "Y",
+         "PY",
+         "PN",
+         "N"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "any of 4.1, 4.2, 4.3 in {PN, N, NI} AND (4.5 in {Y,PY,NI} OR 4.9 in {WN,SN,NI} OR 4.10 in {WN,SN,NI})"
+       }
+      ]
+     },
+     {
+      "domain": 5,
+      "label": "Bias in measurement of the outcome",
+      "algorithm": "domain5",
+      "max_judgement": "serious",
+      "max_judgement_note": "This domain has no critical terminal in the algorithm.",
+      "questions": [
+       {
+        "id": "5.1",
+        "label": "Outcome ascertainment differed between groups",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "polarity": "yes_is_bad"
+       },
+       {
+        "id": "5.2",
+        "label": "Outcome assessors aware of the intervention received",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "polarity": "yes_is_bad"
+       },
+       {
+        "id": "5.3",
+        "label": "Assessment could have been influenced by that knowledge",
+        "response_options": [
+         "NA",
+         "SY",
+         "WY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "5.2 in {Y, PY, NI}",
+        "polarity": "yes_is_bad"
+       }
+      ]
+     },
+     {
+      "domain": 6,
+      "label": "Bias in selection of the reported result",
+      "algorithm": "domain6",
+      "questions": [
+       {
+        "id": "6.1",
+        "label": "Result reported in accordance with a prespecified analysis plan",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive"
+       },
+       {
+        "id": "6.2",
+        "label": "Result selected from multiple outcome measurements",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "6.1 in {PN, N, NI}",
+        "polarity": "yes_is_bad"
+       },
+       {
+        "id": "6.3",
+        "label": "Result selected from multiple analyses of the data",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "6.1 in {PN, N, NI}",
+        "polarity": "yes_is_bad"
+       },
+       {
+        "id": "6.4",
+        "label": "Result selected from multiple subgroups",
+        "response_options": [
+         "Y",
+         "PY",
+         "PN",
+         "N",
+         "NI"
+        ],
+        "evidence_mode": "manuscript_positive",
+        "asked_if": "6.1 in {PN, N, NI}",
+        "polarity": "yes_is_bad"
+       }
+      ]
+     }
+    ],
+    "attribution": {
+     "attribution": "Framework: ROBINS-I V2 (follow-up/cohort), Sterne et al. 2025. Implementation: Black Swan Causal Labs.",
+     "non_endorsement": "This is a Black Swan Causal Labs assessment following the ROBINS-I V2 framework. It is not an official ROBINS-I output and is not endorsed by, affiliated with, or certified by the ROBINS-I development group or Cochrane. Signalling questions are identified by their published identifiers; the descriptions shown are this implementation's own wording, not the wording of the published tool. Consult the published tool for the authoritative text."
+    }
+   },
+   "text_head": "{\n  \"spec_version\": \"robins-i-v2-cohort-0.1.0\",\n  \"tool_version\": \"ROBINS-I V2, 20 November 2025\",\n  \"source_status\": \"draft\",\n  \"source_status_note\": \"The published tool this encodes is a DRAFT. As of 2026-08-03 riskofbias.info presents the 20 November 2025 release as still a draft, subject to change, with a November 2024 release archived beside it. Two consequences. First, every assessment produced here is provisional against a source that may be revised, and the algorithm fingerprint in the provenance stamp does not detect that — it hashes our transcription, so an upstream revision we have not ingested is invisible to it. Second, a diff of the Nov 2024 against the Nov 2025 release would show which parts of the tool are still moving, and is the cheapest available check on where transcription risk is concentrated. Re-check riskofbias.info for a newer release before relying on any assessment.\\n\",\n  \"variant_scope\": \"follow_up_cohort\",\n  \"variant_scope_note\": \"Follow-up cohort studies — the source's own phrasing, with \\\"follow-up\\\" and \\\"cohort\\\" as two names for one structural property rather than two criteria. The document never enumerates eligible designs, so read the property (a defined time zero, individuals followed forward under the contrasted strategies) rather than hunting for a design label. Target trial emulations are the central use case and are cohort studies in exactly this sense; both worked examples in examples/ are TTEs.\\nThis spec encodes what the source states. It records no scope question the source does not itself raise; our own open questions live in TRANSCRIPTION-NOTES.md, not here.\\nAs of 2026-08-03 no variant for other designs is PUBLISHED — riskofbias.info lists the Nov 2025 draft and the archived Nov 2024 release, both the same follow-up document — and separate tools for other designs are reported to be under development. That is a claim about what has shipped, not about what is planned; re-check before relying on it.\\nBeware the word \\\"variant\\\" when reading the source: inside the tool it means the two forms of DOMAIN 1 selected by C4, never a study design.\\n\",\n  \"guideline_scope\": \"Non-randomized studies with a FOLLOW-UP structure: individuals are observed forward from a defined start of follow-up under one of the treatment policies being contrasted, and are sorted into those groups by what they were prescribed or took, since nothing was allocated at random.\\nIn short: follow-up cohort studies, which is how the source itself puts it. \\\"Follow-up\\\" and \\\"cohort\\\" name the same structural property here and are written together for that reason, not as alternatives.\\nThe criterion is that property, not a design name, and applies to anything with that shape however it is labelled. A design lacking the property is out of scope, because the architecture presumes a time zero and the possibility of time-varying confounding.\\nNOTE ON WHAT IS SOURCED. The criterion above is the source's. The source names NO eligible or ineligible designs anywhere in its 49 pages — applying the criterion to any particular design label is inference, not encoding. Worked examples of that inference, and the open questions it raises, are in TRANSCRIPTION-NOTES.md; they are deliberately not here.\\n\",\n  \"assessment_unit\": \"study_result\",\n  \"assessment_unit_note\": \"The unit of assessment is ONE numerical result (one effect estimate), not one manuscript. A paper reporting three outcomes across two analyses yields six independent assessments. Every assessment object is keyed by result_id, and preliminaries A–D are re-specified per result.\\n\",\n  \"judgement_source\": \"algorithm\",\n  \"judgement_source_note\": \"Signalling questions are answered from evidence; the domain-level and overall judgements are COMPUTED by algorithm (algorithms.py), never asserted by the assessor. Algorithm output may be overridden, but an override requires a recorded justification (see override_policy).\\n\",\n  \"judgements\": [\n    \"low\",\n    \"low_except_confounding\",\n    \"moderate\",\n    \"serious\",\n    \"critical\"\n  ],\n  \"response_vocabularies\": {\n    \"standard\": [\n      \"Y\",\n      \"PY\",\n      \"PN\",\n      \"N\",\n      \"NI\"\n    ],\n    \"standard_na\": [\n      \"NA\",\n      \"Y\",\n      \"PY\",\n      \"PN\",\n      \"N\",\n      \"NI\"\n    ],\n    \"weak_strong_no\": [\n      \"Y\",\n      \"PY\",\n      \"WN\",\n      \"SN\",\n      \"NI\"\n    ],\n    \"weak_strong_no_na\": [\n      \"NA\",\n      \"Y\",\n      \"PY\",\n      \"WN\",\n      \"SN\",\n      \"NI\"\n    ],\n    \"weak_strong_yes\": [\n      \"SY\",\n      \"WY\",\n      \"PN\",\n      \"N\",\n      \"NI\"\n    ],\n    \"weak_strong_yes_na\": [\n      \"NA\",\n      \"SY\",\n      \"WY\",\n      \"PN\",\n      \"N\",\n      \"NI\"\n    ],\n    \"no_ni\": [\n      \"Y\",\n      \"PY\",\n      \"PN\",\n      \"N\"\n    ],\n    \"no_ni_na\": [\n      \"NA\",\n      \"Y\",\n      \"PY\",\n      \"PN\",\n      \"N\"\n    ]\n  },\n  \"response_semantics\": {\n    \"Y\": \"yes\",\n    \"PY\": \"probably yes — same bias implication as Y\",\n    \"PN\": \"probably no — same bias implication as N\",\n    \"N\": \"no\",\n    \"NI\": \"no information on which to answer\",\n    \"WN\": \"no, but the resulting bias is probably not substantial\",\n    \"SN\": \"no, and the resulting bias is probably substantial\",\n    \"WY\": \"yes, but the impact is probably not substantial\",\n    \"SY\": \"yes, and the impact is probably substantial\",\n    \"NA\": \"question not reached on this path\"\n  },\n  \"evidence_policy\": \"Three evidence modes, because ROBINS-I answers are not all closed-book.\\n  manuscript_positive — the answer asserts the study DID something. Requires\\n    >=1 verbatim quote resolvable to a span in the source bundle.\\n  manuscript_absent   — the answer rests on absence (typically NI, and often\\n    N/PN). Requires a recorded search_record: the sections searched and the\\n    terms used. A quote is not possible and must not be fabricated.\\n  reviewer_prior      — the answer is judged against reviewer-supplied\\n    context, not the manuscript (see confounding_domain). Requires a\\n    reference to the specific prespecified item invoked. These answers MUST\\n    be flagged for human ratification before the assessment is finalized.\\nEvery answer carries exactly one evidence_mode.\\n\",\n  \"override_policy\": \"Any departure from the algorithm's output — at domain or overall level — must carry a recorded justification. The tool is explicit that transparency and reasonableness are preferred to mechanistic adherence, so overrides are legitimate; silent overrides are not. Renders must show algorithm output and final judgement side by side whenever they differ.\\n\",\n  \"human_ratification\": {\n    \"required_before_finalization\": true,\n    \"minimum\": [\n      \"P1 and the confounding-factor table\",\n      \"C4 (selects the domain 1 variant)\",\n      \"every answer with evidence_mode == reviewer_prior\",\n      \"every override\"\n    ],\n    \"rationale\": \"A ROBINS-I judgement feeds evidence synthesis and certainty ratings. This spec supports an assessor; it does not replace one.\\n\"\n  },\n  \"algorithm_fingerprint\": \"sha256:da46a69afa13\",\n  \"preliminaries\": [\n    {\n      \"id\": \"P1\",\n      \"scope\": \"review\",\n      \"evidence_mode\": \"reviewer_prior\",\n      \"label\": \"Prespecified important confounding factors\",\n      \"required\": true,\n      \"blocking\": true\n    },\n    {\n      \"id\": \"A1\",\n      \"label\": \"The numerical result being assessed\",\n      \"evidence_mode\": \"manuscript_positive\",\n      \"required\": true\n    },\n    {\n      \"id\": \"A2\",\n      \"label\": \"Further detail on the result\",\n      \"evidence_mode\": \"manuscript_positive\",\n      \"required\": false\n    },\n    {\n      \"id\": \"A3\",\n      \"label\": \"The outcome to which the result relates\",\n      \"evidence_mode\": \"manuscript_positive\",\n      \"required\": true\n    },\n    {\n      \"id\": \"B1\",\n      \"label\": \"Any attempt to control confounding in this result\",\n      \"response_options\": [\n        \"Y\",\n        \"PY\",\n        \"PN\",\n        \"N\"\n      ],\n      \"evidence_mode\": \"manuscript_positive\"\n    },\n    {\n      \"id\": \"B2\",\n      \"label\": \"Unadjusted result not worth considering further\",\n      \"asked_if\": \"B1 in {PN, N}\",\n      \"response_options\": [\n        \"Y\",\n        \"PY\",\n        \"PN\",\n        \"N\"\n      ],\n      \"evidence_mode\": \"reviewer_prior\",\n      \"terminates_assessment_if\": \"Y, PY -> critical\"\n    },\n    {\n      \"id\": \"B3\",\n      \"label\": \"Outcome measurement method inappropriate\",\n      \"response_options\": [\n        \"Y\",\n        \"PY\",\n        \"PN\",\n        \"N\"\n      ],\n      \"evidence_mode\": \"manuscript_positive\",\n      \"terminates_assessment_if\": \"Y, PY -> critical\"\n    },\n    {\n      \"id\": \"B_gate\",\n      \"kind\": \"gate\",\n      \"rule\": \"if B2 in {Y,PY} or B3 in {Y,PY}: overall = critical; skip all domains\"\n    },\n    {\n      \"id\": \"C1\",\n      \"label\": \"Target trial: eligible participants\",\n      \"evidence_mode\": \"manuscript_positive\",\n      \"required\": true\n    },\n    {\n      \"id\": \"C2\",\n      \"label\": \"Target trial: intervention strategy\",\n      \"evidence_mode\": \"manuscript_positive\",\n      \"required\": true\n    },\n    {\n      \"id\": \"C3\",\n      \"label\": \"Target trial: comparator strategy\",\n      \"evidence_mode\": \"manuscript_positive\",\n      \"required\": true\n    },\n    {\n      \"id\": \"C4\",\n      \"label\": \"Analysis accounts for protocol deviations / treatment switching\",\n      \"response_options\": [\n        \"no_itt\",\n        \"yes_pp\"\n      ],\n      \"evidence_mode\": \"manuscript_positive\",\n      \"required\": true,\n      \"selects_variant\": {\n        \"no_itt\": \"domain1_variant_a\",\n        \"yes_pp\": \"domain1_variant_b\"\n      }\n    },\n    {\n      \"id\": \"D1\",\n      \"label\": \"Information sources obtained\",\n      \"kind\": \"multi_select\",\n      \"options\": [\n        \"journal_article\",\n        \"study_protocol\",\n        \"statistical_analysis_plan\",\n        \"noncommercial_registry_record\",\n        \"company_registry_record\",\n        \"grey_literature\",\n        \"conference_abstract\",\n        \"regulatory_document\",\n        \"individual_participant_data\",\n        \"research_ethics_application\",\n        \"grant_database_summary\",\n        \"personal_communication_investigator\",\n        \"personal_communication_sponsor\",\n        \"other\"\n      ]\n    }\n  ],\n  \"domains\": [\n    {\n      \"domain\": 1,\n      \"label\": \"Bias due to confounding\",\n      \"algorithm\": \"domain1_variant_a | domain1_variant_b (selected by C4)\",\n      \"low_label\": \"low_except_confounding\",\n      \"low_label_note\": \"Domain 1 can never reach plain \\\"low\\\": uncontrolled confounding cannot be excluded in an observational study, so the best attainable judgement is \\\"low risk of bias except for concerns about uncontrolled confounding\\\".\\n\",\n      \"depends_on\": [\n        \"P1\",\n        \"confounding_domain\",\n        \"C4\"\n      ],\n      \"variants\": [\n        {\n          \"variant\": \"A\",\n          \"label\": \"Intention-to-treat effect — baseline confounding only\",\n          \"applies_if\": \"C4 == no_itt\",\n          \"questions\": [\n            {\n              \"id\": \"1.1\",\n              \"label\": \"All important confounding factors controlled for\",\n              \"response_options\": [\n                \"Y\",\n                \"PY\",\n                \"WN\",\n                \"SN\",\n                \"NI\"\n              ],\n              \"evidence_mode\": \"reviewer_prior\"\n            },\n            {\n              \"id\": \"1.2\",\n              \"label\": \"Controlled factors measured validly and reliably\",\n              \"response_options\": [\n                \"NA\",\n                \"Y\",\n                \"PY\",\n                \"WN\",\n                \"SN\",\n                \"NI\"\n              ],\n              \"evidence_mode\": \"manuscript_positive\",\n              \"asked_if\": \"1.1 in {Y, PY, WN}\"\n            },\n            {\n              \"id\": \"1.3\",\n              \"label\": \"Post-intervention variables controlled for\",\n              \"response_options\": [\n                \"NA\",\n                \"Y\",\n                \"PY\",\n                \"PN\",\n                \"N\",\n                \"NI\"\n              ],\n              \"evidence_mode\": \"manuscript_positive\",\n              \"asked_if\": \"1.1 in {Y, PY, WN}\",\n              \"polarity\": \"yes_is_bad\"\n            },\n            {\n              \"id\": \"1.4\",\n              \"label\": \"Negative controls or bias analysis suggest serious uncontrolled confounding\",\n              \"response_options\": [\n                \"Y\",\n                \"PY\",\n                \"PN\",\n                \"N\"\n              ],\n              \"evidence_mode\": \"manuscript_positive\",\n              \"polarity\": \"yes_is_bad\"\n            }\n          ]\n        },\n        {\n          \"variant\": \"B\",\n          \"label\": \"Per-protocol effect — baseline and time-varying confounding\",\n          \"applies_if\": \"C4 == yes_pp\",\n          \"questions\": [\n            {\n              \"id\": \"1.1\",\n              \"label\": \"Analysis method appropriate for time-varying confounding\",\n              \"response_options\": [\n                \"Y\",\n                \"PY\",\n                \"PN\",\n                \"N\",\n                \"NI\"\n              ],\n              \"evidence_mode\": \"manuscript_positive\"\n            },\n            {\n              \"id\": \"1.2\",\n              \"label\": \"All important confounding factors controlled for\",\n              \"response_options\": [\n                \"NA\",\n                \"Y\",\n                \"PY\",\n                \"WN\",\n                \"SN\",\n                \"NI\"\n              ],\n              \"evidence_mode\": \"reviewer_prior\",\n              \"asked_if\": \"1.1 in {Y, PY}\"\n            },\n            {\n              \"id\": \"1.3\",\n              \"label\": \"Controlled factors measured validly and reliably\",\n              \"response_options\": [\n                \"NA\",\n                \"Y\",\n                \"PY\",\n                \"WN\",\n                \"SN\",\n                \"NI\"\n              ],\n              \"evidence_mode\": \"manuscript_positive\",\n              \"asked_if\": \"1.2 in {Y, PY, WN}\"\n            },\n            {\n              \"id\": \"1.4\",\n              \"label\": \"Post-baseline variables controlled for\",\n              \"response_options\": [\n                \"NA\",\n                \"Y\",\n                \"PY\",\n                \"PN\",\n                \"N\",\n                \"NI\"\n              ],\n              \"evidence_mode\": \"manuscript_positive\",\n              \"asked_if\": \"1.1 in {PN, N, NI}\",\n              \"polarity\": \"yes_is_bad\"\n            },\n            {\n              \"id\": \"1.5\",\n              \"label\": \"Negative controls or other considerations suggest serious uncontrolled confounding\",\n              \"response_options\": [\n                \"Y\",\n                \"PY\",\n                \"PN\",\n                \"N\"\n              ],\n              \"evidence_mode\": \"manuscript_positive\",\n              \"polarity\": \"yes_is_bad\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"domain\": 2,\n      \"label\": \"Bias in classification of interventions\",\n      \"algorithm\": \"domain2\",\n      \"questions\": [\n        {\n          \"id\": \"2.1\",\n          \"label\": \"Strategies distinguishable at start of follow-up\",\n          \"response_options\": [\n            \"Y\",\n            \"PY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\"\n        },\n        {\n          \"id\": \"2.2\",\n          \"label\": \"Almost all outcome events occurred after strategies became distinguishable\",\n          \"response_options\": [\n            \"NA\",\n            \"Y\",\n            \"PY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"asked_if\": \"2.1 in {PN, N, NI}\"\n        },\n        {\n          \"id\": \"2.3\",\n          \"label\": \"Analysis avoided the indistinguishability problem\",\n          \"response_options\": [\n            \"NA\",\n            \"SY\",\n            \"WY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"asked_if\": \"2.2 in {PN, N, NI}\"\n        },\n        {\n          \"id\": \"2.4\",\n          \"label\": \"Classification influenced by knowledge of the outcome\",\n          \"response_options\": [\n            \"SY\",\n            \"WY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"polarity\": \"yes_is_bad\"\n        },\n        {\n          \"id\": \"2.5\",\n          \"label\": \"Further (non-differential) classification errors likely\",\n          \"response_options\": [\n            \"Y\",\n            \"PY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"polarity\": \"yes_is_bad\"\n        }\n      ]\n    },\n    {\n      \"domain\": 3,\n      \"label\": \"Bias in selection of participants into the study (or into the analysis)\",\n      \"algorithm\": \"domain3\",\n      \"structure\": \"Two independent panels scored separately, combined worst-of, then an escalation ladder (3.6 -> 3.7 -> 3.8) reached only when a panel is serious.\\n\",\n      \"questions\": [\n        {\n          \"id\": \"3.1\",\n          \"label\": \"Follow-up began at the start of the compared strategies\",\n          \"response_options\": [\n            \"Y\",\n            \"PY\",\n            \"WN\",\n            \"SN\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"panel\": \"A\"\n        },\n        {\n          \"id\": \"3.2\",\n          \"label\": \"Outcome events in a post-initiation window excluded\",\n          \"response_options\": [\n            \"Y\",\n            \"PY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"asked_if\": \"3.1 in {Y, PY}\",\n          \"polarity\": \"yes_is_bad\",\n          \"panel\": \"A\"\n        },\n        {\n          \"id\": \"3.3\",\n          \"label\": \"Selection based on post-initiation participant characteristics\",\n          \"response_options\": [\n            \"Y\",\n            \"PY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"polarity\": \"yes_is_bad\",\n          \"panel\": \"B\"\n        },\n        {\n          \"id\": \"3.4\",\n          \"label\": \"Those selection variables associated with intervention\",\n          \"response_options\": [\n            \"NA\",\n            \"Y\",\n            \"PY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"asked_if\": \"3.3 in {Y, PY}\",\n          \"polarity\": \"yes_is_bad\",\n          \"panel\": \"B\"\n        },\n        {\n          \"id\": \"3.5\",\n          \"label\": \"Those selection variables influenced by the outcome\",\n          \"response_options\": [\n            \"NA\",\n            \"Y\",\n            \"PY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"asked_if\": \"3.4 in {Y, PY}\",\n          \"polarity\": \"yes_is_bad\",\n          \"panel\": \"B\"\n        },\n        {\n          \"id\": \"3.6\",\n          \"label\": \"Analysis corrected for the selection bias\",\n          \"response_options\": [\n            \"NA\",\n            \"Y\",\n            \"PY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"asked_if\": \"3.1 == SN or 3.5 in {Y, PY}\",\n          \"panel\": \"C\"\n        },\n        {\n          \"id\": \"3.7\",\n          \"label\": \"Sensitivity analyses show minimal impact\",\n          \"response_options\": [\n            \"NA\",\n            \"Y\",\n            \"PY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"asked_if\": \"3.6 in {PN, N, NI}\",\n          \"panel\": \"C\"\n        },\n        {\n          \"id\": \"3.8\",\n          \"label\": \"Selection biases severe\",\n          \"response_options\": [\n            \"NA\",\n            \"Y\",\n            \"PY\",\n            \"PN\",\n            \"N\",\n            \"NI\"\n          ],\n          \"evidence_mode\": \"manuscript_positive\",\n          \"asked_if\": \"3.7 in {PN, N, NI}\",\n          \"polarity\": \"yes_is_bad\",\n          \"panel\": \"C\"\n        }\n      ]\n    },\n    {\n      \"domain\": 4,\n      \"label\": \"Bias due to m"
+  }
+ ]
+}

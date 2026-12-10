@@ -1,0 +1,73 @@
+{
+ "domain": 5,
+ "label": "Bias in measurement of the outcome",
+ "algorithm": "domain5",
+ "max_judgement": "serious",
+ "max_judgement_note": "This domain has no critical terminal in the algorithm.",
+ "questions": [
+  {
+   "id": "5.1",
+   "label": "Outcome ascertainment differed between groups",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "polarity": "yes_is_bad",
+   "intent": "Whether the outcome could have been measured or ascertained differently across the compared groups — the same methods, thresholds and timing constitute comparable measurement. Diagnostic detection bias under passive data collection, or an intervention that brings extra clinical contact and so extra chances to detect events, are the usual routes to yes.\n"
+  },
+  {
+   "id": "5.2",
+   "label": "Outcome assessors aware of the intervention received",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "polarity": "yes_is_bad",
+   "intent": "Whether whoever assessed the outcome knew which intervention the participant received. Blinding gives N, and so does incidental unawareness without formal blinding. Where participants report their own outcomes they are the assessors, and in observational settings the answer is then usually Y.\n"
+  },
+  {
+   "id": "5.3",
+   "label": "Assessment could have been influenced by that knowledge",
+   "response_options": [
+    "NA",
+    "SY",
+    "WY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "5.2 in {Y, PY, NI}",
+   "polarity": "yes_is_bad",
+   "intent": "Whether knowing the intervention could have shaped the outcome assessment. Participant-reported outcomes, observer-reported outcomes requiring judgement, and provider-decision outcomes are susceptible; objective observer-reported outcomes such as all-cause mortality or laboratory values generally are not.\n",
+   "assessor_notes": "The distinction is between knowledge that could have influenced assessment with no particular reason to think it did (WY), and knowledge likely to have influenced it (SY) — the latter where strong belief in or preference for a benefit or harm is in play.\n"
+  }
+ ],
+ "available_search_cues": [
+  {
+   "cue": "outcome_ascertainment",
+   "informs": [
+    "5.1"
+   ],
+   "n_hits": 31,
+   "note": ""
+  },
+  {
+   "cue": "blinding",
+   "informs": [
+    "5.2",
+    "5.3"
+   ],
+   "n_hits": 2,
+   "note": "Observational studies rarely blind; 5.2 is usually answered from absence."
+  }
+ ]
+}

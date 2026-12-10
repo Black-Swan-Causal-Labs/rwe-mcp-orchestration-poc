@@ -1,0 +1,35 @@
+[
+ {
+  "id": "6h",
+  "verdict": "partial",
+  "confidence": 0.5,
+  "rationale": "A single analysis plan is given in the Statistical Analyses section (Aalen–Johansen cumulative risks with death as competing risk, RDs/RRs, bootstrap CIs, complete-case handling of missing data, subgroups), but it is the emulation's plan and is not framed as the target trial's specified plan; Table S1 (protocol specification) contents are not present in the supplied text. Only one estimand (ITT) is analyzed, so there is no per-estimand separation to assess.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (23 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (17 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (33 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "7h.i",
+  "verdict": "reported",
+  "confidence": 0.75,
+  "rationale": "The confounding-adjustment machinery is described: logistic-regression propensity scores over the listed covariate set (Tables 1/S2), stabilised IPT weights with formula, SMD balance check, re-estimation in males for phimosis, Aalen–Johansen weighted risk estimation with bootstrap CIs, complete-case handling of missing data, and software (R 4.3). Sequential-trial and cloning clauses do not apply.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (17 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (34 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "All analyses were performed using R, version 4.3."
+  ]
+ },
+ {
+  "id": "7h.ii",
+  "verdict": "partial",
+  "confidence": 0.65,
+  "rationale": "Two sensitivity analyses are described in Methods (on-treatment analysis with censoring and a 180-day grace period; restriction to severe outcome definitions), but the methods-side description gives no rationale for which bias each probes; the exposure-misclassification rationale for the on-treatment analysis appears only in the Discussion, and none is given for the severe-outcome analysis.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (26 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "We then examined more severe cases of each outcome.",
+   "[verbatim excerpt omitted here (29 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ }
+]

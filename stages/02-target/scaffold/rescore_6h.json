@@ -1,0 +1,24 @@
+{
+ "original": {
+  "id": "6h",
+  "verdict": "partial",
+  "confidence": 0.5,
+  "rationale": "A single analysis plan is given in the Statistical Analyses section (Aalen–Johansen cumulative risks with death as competing risk, RDs/RRs, bootstrap CIs, complete-case handling of missing data, subgroups), but it is the emulation's plan and is not framed as the target trial's specified plan; Table S1 (protocol specification) contents are not present in the supplied text. Only one estimand (ITT) is analyzed, so there is no per-estimand separation to assess.",
+  "evidence_quotes": [
+   "IPT‐weighted cause‐specific cumulative risk curves for UTI, GTI and phimosis were estimated using the Aalen–Johansen method, accounting for death as a competing risk.",
+   "We used bootstrapping with 500 samples to obtain 95% confidence intervals (CIs). Complete case analysis was conducted.",
+   "The primary analyses followed an intention‐to‐treat approach, in which participants were considered exposed starting on their index date and continuing throughout follow‐up, without censoring at the time of drug discontinuation or a switch."
+  ]
+ },
+ "replacement": {
+  "id": "6h",
+  "verdict": "partial",
+  "confidence": 0.65,
+  "rationale": "The supplement's Table S1 does give a specification-level analysis plan for the single ITT estimand (Aalen-Johansen risks, RDs and RRs with IPT weighting), so there is a plan and the per-estimand requirement is met trivially. But the specification gives no modeling assumptions, no missing-data or loss-to-follow-up handling, and no subgroup or sensitivity plans. Complete-case analysis is mentioned only in the general methods, not as part of the target-trial specification.",
+  "evidence_quotes": [
+   "Aalen-Johansen estimator to estimate 1-year, 3-year, and 5-year risks, risk differences, and risk ratios using inverse probability of treatment weighting to adjust for covariates unbalanced at baseline.",
+   "Causal estimand\tIntention-to-treat: The effect of being assigned to either treatment strategy.",
+   "We used bootstrapping with 500 samples to obtain 95% confidence intervals (CIs). Complete case analysis was conducted."
+  ]
+ }
+}

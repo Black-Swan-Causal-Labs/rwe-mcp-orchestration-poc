@@ -1,0 +1,19 @@
+{
+ "call": {
+  "index": 4,
+  "tool": "render_checklist",
+  "arguments": {
+   "manuscript_id": "PMC13341337",
+   "view": "official"
+  },
+  "at": "2026-12-10T01:56:43.063524+00:00",
+  "isError": true,
+  "error_text": "Output validation error: None is not of type 'string'",
+  "elapsed_ms": 7
+ },
+ "structured": null,
+ "arguments": {
+  "manuscript_id": "PMC13341337",
+  "view": "official"
+ }
+}

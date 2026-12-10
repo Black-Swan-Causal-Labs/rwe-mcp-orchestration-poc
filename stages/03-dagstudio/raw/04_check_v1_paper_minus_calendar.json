@@ -1,0 +1,80 @@
+{
+ "call": {
+  "index": 4,
+  "label": "check_v1_paper_minus_calendar",
+  "tool": "check_overadjustment",
+  "purpose": "calendar year was not balanced by IPTW: is the set sufficient without it?",
+  "arguments": {
+   "dagitty_string": "<str len=1966; see inputs/>",
+   "adjustment_set": [
+    "Age",
+    "Comedications",
+    "Comorbidities",
+    "DiabetesComplications",
+    "DiabetesDuration",
+    "Frailty_HealthcareUse",
+    "GlucoseLoweringTx",
+    "HbA1c",
+    "Obesity_dx",
+    "PriorUrogenitalInfection",
+    "Sex",
+    "UrogenitalPathology_Surgery",
+    "eGFR"
+   ]
+  },
+  "at": "2026-12-10T02:02:27.276772+00:00",
+  "isError": false,
+  "structured_present": false,
+  "elapsed_ms": 62
+ },
+ "arguments": {
+  "dagitty_string": "dag {\n  SGLT2i_Empa [exposure]\n  UTI_1y [outcome]\n  BMI [latent]\n  Lifestyle [latent]\n  SES [latent]\n  Hygiene [latent]\n  Age -> SGLT2i_Empa\n  Age -> UTI_1y\n  Sex -> SGLT2i_Empa\n  Sex -> UTI_1y\n  CalendarYear -> SGLT2i_Empa\n  CalendarYear -> UTI_1y\n  DiabetesDuration -> SGLT2i_Empa\n  DiabetesDuration -> UTI_1y\n  DiabetesComplications -> SGLT2i_Empa\n  DiabetesComplications -> UTI_1y\n  GlucoseLoweringTx -> SGLT2i_Empa\n  GlucoseLoweringTx -> UTI_1y\n  HbA1c -> SGLT2i_Empa\n  HbA1c -> UTI_1y\n  eGFR -> SGLT2i_Empa\n  eGFR -> UTI_1y\n  PriorUrogenitalInfection -> SGLT2i_Empa\n  PriorUrogenitalInfection -> UTI_1y\n  UrogenitalPathology_Surgery -> SGLT2i_Empa\n  UrogenitalPathology_Surgery -> UTI_1y\n  Comorbidities -> SGLT2i_Empa\n  Comorbidities -> UTI_1y\n  Comedications -> SGLT2i_Empa\n  Comedications -> UTI_1y\n  Frailty_HealthcareUse -> SGLT2i_Empa\n  Frailty_HealthcareUse -> UTI_1y\n  Obesity_dx -> SGLT2i_Empa\n  Obesity_dx -> UTI_1y\n  SGLT2i_Empa -> UTI_1y\n  Age -> DiabetesDuration\n  Age -> Comorbidities\n  Age -> Frailty_HealthcareUse\n  Age -> eGFR\n  Age -> UrogenitalPathology_Surgery\n  Sex -> UrogenitalPathology_Surgery\n  Sex -> PriorUrogenitalInfection\n  DiabetesDuration -> DiabetesComplications\n  DiabetesDuration -> GlucoseLoweringTx\n  DiabetesComplications -> eGFR\n  HbA1c -> GlucoseLoweringTx\n  Comorbidities -> Comedications\n  Comorbidities -> Frailty_HealthcareUse\n  CalendarYear -> GlucoseLoweringTx\n  UrogenitalPathology_Surgery -> PriorUrogenitalInfection\n  BMI -> Obesity_dx\n  BMI -> HbA1c\n  BMI -> Comorbidities\n  BMI -> UTI_1y\n  Lifestyle -> BMI\n  Lifestyle -> Comorbidities\n  Lifestyle -> UTI_1y\n  SES -> Lifestyle\n  SES -> Hygiene\n  SES -> Comorbidities\n  SES -> Frailty_HealthcareUse\n  Hygiene -> UTI_1y\n  SGLT2i_Empa -> Glycosuria\n  Glycosuria -> UTI_1y\n  SGLT2i_Empa -> Discontinuation_Switch\n  Discontinuation_Switch -> UTI_1y\n  SGLT2i_Empa -> Death\n  Death -> UTI_1y\n  Age -> Death\n  Comorbidities -> Death\n  Frailty_HealthcareUse -> Death\n}",
+  "adjustment_set": [
+   "Age",
+   "Comedications",
+   "Comorbidities",
+   "DiabetesComplications",
+   "DiabetesDuration",
+   "Frailty_HealthcareUse",
+   "GlucoseLoweringTx",
+   "HbA1c",
+   "Obesity_dx",
+   "PriorUrogenitalInfection",
+   "Sex",
+   "UrogenitalPathology_Surgery",
+   "eGFR"
+  ]
+ },
+ "response": {
+  "ok": false,
+  "sufficient": false,
+  "open_backdoor_paths": [
+   [
+    "SGLT2i_Empa",
+    "CalendarYear",
+    "UTI_1y"
+   ]
+  ],
+  "problematic_variables": [],
+  "recommendation": "The proposed adjustment set {Age, Comedications, Comorbidities, DiabetesComplications, DiabetesDuration, Frailty_HealthcareUse, GlucoseLoweringTx, HbA1c, Obesity_dx, PriorUrogenitalInfection, Sex, UrogenitalPathology_Surgery, eGFR} leaves at least one backdoor path open (see open_backdoor_paths), so it is not sufficient to control confounding under this DAG. Run analyze_dag for the minimal sufficient adjustment sets.",
+  "diagnostics": {
+   "identifiability": "unidentifiable",
+   "unmeasured_confounding_present": false,
+   "overadjustment_detected": false,
+   "flags": [
+    {
+     "severity": "critical",
+     "code": "ADJ_INSUFFICIENT",
+     "message": "The set {Age, Comedications, Comorbidities, DiabetesComplications, DiabetesDuration, Frailty_HealthcareUse, GlucoseLoweringTx, HbA1c, Obesity_dx, PriorUrogenitalInfection, Sex, UrogenitalPathology_Surgery, eGFR} does not block every backdoor path from 'SGLT2i_Empa' to 'UTI_1y'; still open: SGLT2i_Empa – CalendarYear – UTI_1y. The estimate remains confounded under this DAG."
+    }
+   ]
+  },
+  "engine_version": "0.3.0+ba5488d",
+  "citations": [
+   {
+    "source": "Pearl 2009",
+    "reference": "Theorem 3.3.2 (backdoor criterion); Cambridge University Press, 2nd ed."
+   }
+  ]
+ }
+}

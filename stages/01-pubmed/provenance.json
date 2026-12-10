@@ -1,0 +1,139 @@
+{
+ "schema": "mcp-stack provenance v1",
+ "stage": "01-pubmed",
+ "thread": "Select TTE publication via PubMed",
+ "timing_note": "Timestamps are UTC wall-clock marks taken with `date` in the agent shell immediately before each call batch; the connector reports no server-side duration. Durations are upper bounds including agent round-trip.",
+ "calls": [
+  {
+   "seq": 1,
+   "server": "PubMed connector",
+   "tool": "search_articles",
+   "inputs": {
+    "query": "\"target trial emulation\" AND \"active comparator\" AND \"new user\" AND free full text[sb]",
+    "date_from": "2025",
+    "max_results": 40,
+    "sort": "pub_date"
+   },
+   "started_utc": "2026-12-10T01:47:57.889Z",
+   "ended_utc_upper": "2026-12-10T01:48:00.975Z",
+   "duration_s_upper": 3.1,
+   "status": "ok",
+   "output": "raw/search_articles.json (48 hits, 40 returned)",
+   "errors": null
+  },
+  {
+   "seq": 2,
+   "server": "PubMed connector",
+   "tool": "get_article_metadata",
+   "inputs": {
+    "pmids": "first 20 PMIDs from seq 1"
+   },
+   "started_utc": "2026-12-10T01:48:00.975Z",
+   "ended_utc_upper": "2026-12-10T01:48:13.635Z",
+   "duration_s_upper": 12.7,
+   "status": "ok",
+   "output": "raw/get_article_metadata.screen20.json (92.7 KB; persisted to file by harness because of size)",
+   "errors": null,
+   "note": "Upper bound includes agent screening of abstracts."
+  },
+  {
+   "seq": 3,
+   "server": "PubMed connector",
+   "tool": "get_full_text_article",
+   "inputs": {
+    "pmc_ids": [
+     "PMC13341337"
+    ]
+   },
+   "started_utc": "2026-12-10T01:48:13.635Z",
+   "ended_utc_upper": "2026-12-10T01:48:21.028Z",
+   "duration_s_upper": 7.4,
+   "status": "ok",
+   "output": "raw/get_full_text_article.PMC13341337.json; fulltext.PMC13341337.txt (35,571 chars)",
+   "errors": null,
+   "note": "Figures not included (captions only). Supplement not included (list of items only)."
+  },
+  {
+   "seq": 4,
+   "server": "PubMed connector",
+   "tool": "get_copyright_status",
+   "inputs": {
+    "pmids": [
+     "42236297"
+    ]
+   },
+   "started_utc": "2026-12-10T01:48:21.028Z",
+   "ended_utc_upper": "2026-12-10T01:48:25.687Z",
+   "duration_s_upper": 4.7,
+   "status": "ok_incomplete",
+   "output": "raw/get_copyright_status.42236297.json",
+   "errors": null,
+   "note": "Returned license null / is_open_access false although the article is in PMC under CC BY-NC-ND 4.0; connector checked PubMed only."
+  },
+  {
+   "seq": 5,
+   "server": "PubMed connector",
+   "tool": "convert_article_ids",
+   "inputs": {
+    "ids": [
+     "42236297"
+    ],
+    "id_type": "pmid"
+   },
+   "started_utc": "2026-12-10T01:48:21.028Z",
+   "ended_utc_upper": "2026-12-10T01:48:25.687Z",
+   "duration_s_upper": 4.7,
+   "status": "ok",
+   "output": "raw/convert_article_ids.42236297.json",
+   "errors": null,
+   "note": "Issued in parallel with seq 4 and 6."
+  },
+  {
+   "seq": 6,
+   "server": "PubMed connector",
+   "tool": "get_article_metadata",
+   "inputs": {
+    "pmids": [
+     "42236297"
+    ]
+   },
+   "started_utc": "2026-12-10T01:48:21.028Z",
+   "ended_utc_upper": "2026-12-10T01:48:25.687Z",
+   "duration_s_upper": 4.7,
+   "status": "ok",
+   "output": "used for citation fields in article_record.json",
+   "errors": null
+  }
+ ],
+ "non_mcp_steps": [
+  {
+   "seq": 7,
+   "what": "curl https://pmc.ncbi.nlm.nih.gov/articles/PMC13341337/ to find supplement file names",
+   "started_utc": "2026-12-10T01:48:25.687Z",
+   "status": "failed",
+   "error": "Sandbox agent proxy: CONNECT 403, host not allowed",
+   "retry": "seq 8"
+  },
+  {
+   "seq": 8,
+   "what": "Claude in Chrome (user's browser): opened PMC article page, read supplement links and licence via DOM query; tab closed",
+   "started_utc": "2026-12-10T01:48:25.824Z",
+   "ended_utc_upper": "2026-12-10T01:48:40.748Z",
+   "status": "ok",
+   "output": "supplement URL + CC BY-NC-ND 4.0 licence",
+   "rationale": "No PubMed connector tool returns supplementary material links; used only to produce links for the user, no content extracted."
+  }
+ ],
+ "transformations": [
+  "Full-text JSON was re-serialized by the agent from the tool result (connector has no file output); the legal-notice field was dropped. Plain-text file adds a header and concatenates abstract + full_text unchanged.",
+  "Tables arrive as tab-separated text inside full_text, not structured tables; Figures 1-2 arrive as captions only. Downstream parsers must handle this.",
+  "Structured fields in article_record.json (design summary, outcomes, confounder list, primary estimate) were extracted by the agent from the full text. This is agent extraction, not an MCP output, and is labelled as such; TARGET should re-extract independently from fulltext.PMC13341337.txt.",
+  "Primary estimate selection and contrast orientation are agent interpretations (see article_record.json agent_interpretations_requiring_review)."
+ ],
+ "limitations": [
+  "Supplement (contains the formal target trial specification, Table S1) not retrieved; awaiting user upload.",
+  "PubMed connector exposes no version string.",
+  "Copyright tool under-reports OA status."
+ ],
+ "attribution": "Content retrieved from PubMed/PMC via the PubMed connector; DOI https://doi.org/10.1111/dom.70937"
+}

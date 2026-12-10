@@ -1,0 +1,15 @@
+{
+  "schema": "rwe-mcp-orchestration-poc/agents v1",
+  "model": "claude-opus-5-5 for the coordinator, every stage thread and every scorer subagent (pinned where the server records the model)",
+  "actors": [
+    {"id": "human", "kind": "human", "decisions": ["server list and local-first preference", "paper criteria and exclusion", "supplement upload (01:52)", "stage 4 approval with qualifications A-C (02:10)", "ROBINS 1.1 and 4.3 ratification (PENDING)"]},
+    {"id": "coordinator", "kind": "Claude session (project chat)", "starts": ["stage0", "stage1", "stage2", "stage3", "stage5", "repository"]},
+    {"id": "stage0", "thread": "Verify MCP server connectivity for TTE pipeline", "servers": ["target-mcp", "dagstudio-mcp", "robins-i-mcp"], "outputs": "stages/00-connectivity/", "depends_on": []},
+    {"id": "stage1", "thread": "Select TTE publication via PubMed MCP", "servers": ["PubMed connector"], "outputs": "stages/01-pubmed/", "depends_on": ["stage0"]},
+    {"id": "stage2", "thread": "Assess TTE reporting with TARGET MCP", "servers": ["target-mcp"], "subagents": {"count": 11, "role": "pure scorers, one per checklist batch (repo skill target-checklist-fanout)"}, "outputs": "stages/02-target/", "depends_on": ["stage1", "human: supplement upload"]},
+    {"id": "stage3", "thread": "Build causal DAG with DAG Studio MCP", "servers": ["dagstudio-mcp"], "outputs": "stages/03-dagstudio/", "depends_on": ["stage2"]},
+    {"id": "stage4", "thread": null, "kind": "human checkpoint", "outputs": "stages/04-review/ (written by stage5 from the human's message)", "depends_on": ["stage3"]},
+    {"id": "stage5", "thread": "Assess risk of bias with ROBINS-I V2 MCP", "servers": ["robins-i-mcp"], "subagents": {"count": 6, "role": "pure scorers, one per ROBINS domain (pattern listed as planned in robins-i-mcp docs/STATUS.md)"}, "outputs": "stages/05-robins/", "depends_on": ["stage4"]},
+    {"id": "repository", "thread": "Publish MCP orchestration POC repository", "servers": [], "outputs": "this repository", "depends_on": ["stage5"]}
+  ]
+}

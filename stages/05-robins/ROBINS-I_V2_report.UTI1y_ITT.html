@@ -1,0 +1,293 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>ROBINS-I V2: Ljungberg 2026, 1-year UTI (ITT), empagliflozin vs dapagliflozin</title><style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --paper:#F4F1E8; --surface:#FAF8F1; --ink:#111412; --ink-soft:#4B4E47; --ink-faint:#8A8C81;
+    --line:#111412; --line-soft:rgba(17,20,18,.15); --accent:#15655A; --oxblood:#9B3A2E;
+    --low:#2E6B34; --low-bg:rgba(46,107,52,.12);
+    --mod:#9A6714; --mod-bg:rgba(154,103,20,.13);
+    --ser:#9B3A2E; --ser-bg:rgba(155,58,46,.11);
+    --crit:#111412; --crit-bg:rgba(17,20,18,.12);
+    --font:"Times New Roman", Times, Georgia, serif; --maxw:1120px;
+  }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.5; }
+  .wrap { max-width:var(--maxw); margin:0 auto; padding:clamp(20px,4vw,52px) clamp(16px,4vw,40px) 72px; }
+  .eyebrow { font-size:13px; letter-spacing:.2em; text-transform:uppercase; font-weight:700; margin:0 0 14px; }
+  h1 { font-weight:700; font-size:clamp(1.7rem,3.4vw,2.5rem); line-height:1.12; margin:0 0 8px; letter-spacing:-.01em; }
+  .subtitle { font-weight:700; font-style:italic; font-size:1.3rem; color:var(--accent); margin:0 0 16px; }
+  .attrib { font-size:.95rem; color:var(--ink-soft); margin:0 0 18px; }
+  .rule-bar { height:11px; background:var(--line); margin:22px 0 0; }
+  .rule-bar.foot { margin:0 0 14px; }
+  .meta { display:grid; grid-template-columns:max-content 1fr; gap:6px 18px; padding:14px 16px; background:var(--surface); border:1.5px solid var(--line); margin-top:22px; }
+  .meta dt { font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); font-weight:700; padding-top:2px; }
+  .meta dd { margin:0; font-size:1rem; }
+  .meta dd.cite { font-style:italic; color:var(--ink-soft); line-height:1.45; }
+  h2 { font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); font-weight:700; margin:34px 0 12px; }
+  .verdict { display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:16px 18px; border:2px solid var(--line); background:var(--surface); }
+  .verdict .lbl { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); font-weight:700; }
+  .verdict .val { font-size:1.5rem; font-weight:700; }
+  /* Summary strip: one cell per domain plus overall, spanning the full content
+     width so its edges line up with the bordered blocks above and below. */
+  .lights { display:grid; grid-template-columns:repeat(7,1fr); margin-top:18px; border:2px solid var(--line); background:var(--surface); }
+  .cell { display:flex; flex-direction:column; gap:7px; padding:12px 11px 13px; border-left:1.5px solid var(--line); min-width:0; }
+  .cell:first-child { border-left:none; }
+  .cell.overall { border-left-width:3px; background:var(--paper); }
+  .cell .dnum { font-size:10px; letter-spacing:.11em; text-transform:uppercase; font-weight:700; color:var(--ink-faint); }
+  .cell .dname { font-size:11.5px; line-height:1.28; color:var(--ink-soft); }
+  .band { display:flex; align-items:center; justify-content:center; text-align:center; padding:11px 5px; border:1.5px solid var(--line); font-weight:700; font-size:.9rem; line-height:1.12; color:#fff; }
+  .band.j-low { background:var(--low); }
+  .band.j-lowc { background:var(--low); box-shadow:inset 0 0 0 3px var(--surface); }
+  .band.j-mod { background:var(--mod); }
+  .band.j-ser { background:var(--ser); }
+  .band.j-crit { background:var(--crit); }
+  .ovr-mark { font-size:.72em; margin-left:2px; vertical-align:super; }
+  @media (max-width:820px) { .lights { grid-template-columns:repeat(2,1fr); }
+    .cell { border-left:none; border-top:1.5px solid var(--line); }
+    .cell:nth-child(odd) { border-right:1.5px solid var(--line); }
+    .cell:nth-child(-n+2) { border-top:none; }
+    .cell.overall { border-left:none; } }
+  .table-wrap { margin-top:14px; overflow-x:auto; border:2px solid var(--line); background:var(--surface); }
+  table { border-collapse:collapse; width:100%; min-width:860px; table-layout:fixed; }
+  td .pill { white-space:normal; }
+  th { text-align:left; font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; padding:11px 14px; border-bottom:2px solid var(--line); background:var(--paper); }
+  td { padding:12px 14px; border-bottom:1px solid var(--line-soft); vertical-align:top; font-size:1rem; }
+  td.dom { font-weight:700; white-space:nowrap; }
+  td.dom span { display:block; font-weight:400; font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--accent); }
+  .pill { display:inline-block; font-size:13px; font-weight:700; padding:2px 10px; border:1.5px solid; white-space:nowrap; }
+  .pill.j-low { color:var(--low); background:var(--low-bg); border-color:var(--low); }
+  .pill.j-lowc { color:var(--low); background:var(--low-bg); border-color:var(--low); border-style:dashed; }
+  .pill.j-mod { color:var(--mod); background:var(--mod-bg); border-color:var(--mod); }
+  .pill.j-ser { color:var(--ser); background:var(--ser-bg); border-color:var(--ser); }
+  .pill.j-crit { color:#fff; background:var(--crit); border-color:var(--crit); }
+  .ovr { display:block; margin-top:5px; font-size:12px; font-style:italic; color:var(--oxblood); line-height:1.35; }
+  .same { color:var(--ink-faint); font-size:.92rem; }
+  details { border:1.5px solid var(--line-soft); background:var(--surface); margin-top:9px; }
+  details[open] { border-color:var(--line); }
+  summary { cursor:pointer; padding:9px 14px; font-weight:700; font-size:.95rem; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"▸"; color:var(--accent); font-size:.9rem; }
+  details[open] summary::after { content:"▾"; }
+  summary .n { font-weight:400; color:var(--ink-faint); font-size:.86rem; }
+  .trail { padding:2px 14px 14px; }
+  .step { border-top:1px solid var(--line-soft); padding:11px 0; }
+  .step:first-child { border-top:none; }
+  .step .hd { display:flex; flex-wrap:wrap; gap:9px; align-items:baseline; }
+  .qid { font-weight:700; font-variant-numeric:tabular-nums; }
+  .qlab { color:var(--ink-soft); font-size:.95rem; }
+  .ans { font-weight:700; font-size:.86rem; letter-spacing:.06em; padding:1px 7px; border:1.5px solid var(--line); background:var(--paper); }
+  .mode { font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; font-weight:700; padding:1px 7px; border:1px solid; }
+  .mode.m-pos { color:var(--low); border-color:var(--low); }
+  .mode.m-abs { color:var(--ink-faint); border-color:var(--ink-faint); }
+  .mode.m-prior { color:var(--oxblood); border-color:var(--oxblood); background:rgba(155,58,46,.08); }
+  .step p { margin:7px 0 0; font-size:.95rem; line-height:1.5; }
+  blockquote { margin:7px 0 0 0; padding:5px 0 5px 13px; border-left:3px solid var(--accent); font-size:.93rem; color:var(--ink-soft); font-style:italic; }
+  blockquote cite { display:block; margin-top:4px; font-style:normal; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+  blockquote cite.unbound { color:var(--oxblood); }
+  .note { font-size:.9rem; color:var(--ink-faint); margin:8px 0 0; }
+  .flag { border:2px solid var(--oxblood); background:rgba(155,58,46,.07); padding:15px 18px; margin-top:14px; }
+  .flag h3 { margin:0 0 9px; font-size:13px; letter-spacing:.13em; text-transform:uppercase; color:var(--oxblood); }
+  .flag ul { margin:0; padding-left:20px; } .flag li { margin:4px 0; font-size:.96rem; }
+  .conf { columns:2; column-gap:28px; font-size:.96rem; margin:0; padding-left:20px; }
+  .conf li { margin:3px 0; break-inside:avoid; }
+  footer { margin-top:40px; font-size:.88rem; color:var(--ink-soft); line-height:1.55; }
+  footer .stamp { font-weight:700; color:var(--ink-soft); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.8rem; word-break:break-all; }
+  footer p { margin:0 0 10px; }
+  @media (max-width:640px) { .meta { grid-template-columns:1fr; gap:2px 0; } .meta dt { padding-top:9px; } .conf { columns:1; } }
+</style></head><body><div class='wrap'>
+<p class='eyebrow'>Black Swan Causal Labs</p>
+<h1>Risk of Bias Assessment</h1>
+<p class='subtitle'>ROBINS-I V2 &middot; follow-up (cohort) studies</p>
+<p class='attrib'>Framework: ROBINS-I V2 (follow-up/cohort), Sterne et al. 2025. Implementation: Black Swan Causal Labs.</p>
+<div class='rule-bar'></div>
+<dl class='meta'>
+<dt>Study</dt><dd class='cite'>Ljungberg, C., Bonnesen, K., Schmidt, M., Vandenbroucke-Grauls, C., Dalager-Pedersen, M., Sørensen, H. T., Nørgaard, M., &amp; Thomsen, R. W. (2026). Empagliflozin versus dapagliflozin and urogenital adverse events in type 2 diabetes: A target trial emulation. Diabetes, Obesity and Metabolism, 28(8), 7367-7379. https://doi.org/10.1111/dom.70937</dd>
+<dt>Result assessed</dt><dd>IPT-weighted 1-year risk ratio for UTI, empagliflozin vs dapagliflozin (reference): RR 0.98 (95% CI 0.95 to 1.01); RD -0.2% (95% CI -0.6 to 0.1); risks 10.3% vs 10.6%</dd>
+<dt>Outcome</dt><dd>Urinary tract infection within 1 year (inpatient/outpatient hospital diagnosis, or dispensing of sulfamethizole, trimethoprim, pivmecillinam or nitrofurantoin); death handled as competing event (Aalen-Johansen)</dd>
+<dt>Location in report</dt><dd>Abstract; Results paragraph on UTI; Table 2 row 'Urinary tract infections, 1 year'. Chosen by the pipeline for the demonstration at the stage 4 human checkpoint; NOT author-designated primary (UTI, GTI and phimosis are co-equal outcomes). Note: Table 2 and Tables S4/S5 titles read 'dapagliflozin versus empagliflozin' but reported ratios are empagliflozin/dapagliflozin (verified, see 04-review/ratified_inputs.json).</dd>
+<dt>Estimand (C4)</dt><dd>A — intention-to-treat effect</dd>
+<dt>Information sources</dt><dd>Main article full text (PMC13341337, via PubMed MCP get_full_text_article, plain text rendering), Supplement DOM-28-7367-s001.docx (Tables S1-S6/S7, Figures S1-S7 captions), user-uploaded, Stage 2 TARGET outputs (02-target/tte_spec.json) and stage 3 DAG Studio outputs (03-dagstudio/) as reviewer context, Stage 4 ratified inputs (04-review/ratified_inputs.json)</dd>
+</dl>
+<h2>Target trial specified for this study (C1&ndash;C3)</h2>
+<dl class='meta' style='margin-top:0'>
+<dt>eligible participants</dt><dd>Adults &gt;=18 y with type 2 diabetes treated with metformin in past 365 days, no prior/current SGLT2i, no kidney failure (eGFR&lt;30); emulation adds &gt;=12 months residence in Denmark; enrolment 2015-01-01 to 2022-12-31 (Table S1)</dd>
+<dt>intervention strategy</dt><dd>Initiate once-daily empagliflozin 10 or 25 mg (max 25 mg) and continue for follow-up unless contraindicated</dd>
+<dt>comparator strategy</dt><dd>Initiate once-daily dapagliflozin 5 or 10 mg (max 10 mg) and continue for follow-up unless contraindicated</dd>
+<dt>estimand</dt><dd>Intention-to-treat: effect of being assigned to (initiating) either strategy; no censoring at discontinuation or switch (Methods). On-treatment analysis is a sensitivity analysis only.</dd>
+</dl>
+<h2>Overall risk of bias</h2><div class='verdict'>
+<span class='lbl'>Judgement</span>
+<span class='val'><span class="pill j-mod">Moderate</span></span>
+<span class='same'>worst domain judgement = moderate (domain 1, 5)</span>
+</div>
+<div class='lights'>
+<div class='cell'><span class='dnum'>Domain 1</span><span class='band j-mod'>Moderate</span><span class='dname'>Bias due to confounding</span></div>
+<div class='cell'><span class='dnum'>Domain 2</span><span class='band j-low'>Low</span><span class='dname'>Bias in classification of interventions</span></div>
+<div class='cell'><span class='dnum'>Domain 3</span><span class='band j-low'>Low</span><span class='dname'>Bias in selection of participants</span></div>
+<div class='cell'><span class='dnum'>Domain 4</span><span class='band j-low'>Low</span><span class='dname'>Bias due to missing data</span></div>
+<div class='cell'><span class='dnum'>Domain 5</span><span class='band j-mod'>Moderate</span><span class='dname'>Bias in measurement of the outcome</span></div>
+<div class='cell'><span class='dnum'>Domain 6</span><span class='band j-low'>Low</span><span class='dname'>Bias in selection of the reported result</span></div>
+<div class='cell overall'><span class='dnum'>Overall</span><span class='band j-mod'>Moderate</span><span class='dname'>Worst domain, unless overridden</span></div>
+</div>
+<p class='note'>&ldquo;Low*&rdquo; is the best judgement attainable in domain 1: residual confounding cannot be excluded in a non-randomized study, so that domain never reaches plain low.</p>
+<div class='flag'><h3>Requires human ratification before this is final</h3><ul>
+<li>1.1 — judged against reviewer priors (P1 all 14 nodes (Age, Sex, CalendarYear, DiabetesDuration, DiabetesComplications, GlucoseLoweringTx, HbA1c, eGFR, PriorUrogenitalInfection, UrogenitalPathology_Surgery, Comorbidities, Comedications, Frailty_HealthcareUse, Obesity_dx); deciding item = CalendarYear (residual index-year SMD 0.40 after IPTW))</li>
+<li>4.3 — judged against reviewer priors (P1 items 'HbA1c: HbA1c category (&lt;6.5, 6.5-7.4, &gt;=7.5, missing)' and 'eGFR: eGFR category (&lt;45, 45-59, 60-89, &gt;=90, missing)'; all other P1 items are registry-derived with no reported missingness)</li>
+</ul></div>
+<h2>Domain judgements</h2><div class='table-wrap'><table><thead><tr>
+<th style='width:23%'>Domain</th><th style='width:19%'>Algorithm</th><th style='width:19%'>Final</th><th>Support for judgement</th></tr></thead><tbody>
+<tr><td class='dom'><span>Domain 1</span>Bias due to confounding</td><td><span class="pill j-mod">Moderate</span></td><td><span class='same'>as algorithm</span></td><td>Active-comparator new-user design comparing empagliflozin with dapagliflozin, using stabilised IPTW on 49 baseline registry covariates that map onto all 14 ratified P1 nodes. Weighting balanced every covariate (SMD ≤0.01) except index year (SMD 0.41 crude, 0.40 weighted), which the authors attribute to market-entry timing. Calendar year was not added to the outcome model, but UTI estimates were reported stable across calendar-year strata. Per the reviewer's ruling, no magnitude of residual confounding is inferred from the imbalance itself, so 1.1 is WN with CalendarYear as the deciding item. Covariates are objective pre-baseline registry measures (1.2 PY; Obesity_dx is a low-sensitivity BMI proxy) and no post-baseline variable is adjusted for (1.3 N). Potential unmeasured confounders outside P1 (BMI, lifestyle, SES, hygiene) are acknowledged by the authors, and BMI is partly addressed by an external DD2 comparison. There are no negative controls, E-values or formal bias analysis, and nothing points to serious confounding (1.4 N).<span class='ovr' style='color:var(--ink-faint)'>Predicted direction: Unpredictable (calendar-year residual imbalance and unmeasured BMI/SES/lifestyle/hygiene have no clearly established direction)</span></td></tr>
+<tr><td class='dom'><span>Domain 2</span>Bias in classification of interventions</td><td><span class="pill j-low">Low</span></td><td><span class='same'>as algorithm</span></td><td>The strategies (start empagliflozin vs start dapagliflozin) are distinguishable at time zero: the index date is the first reimbursed SGLT2i dispensing and group membership is set by it, so there is no indistinguishability window (2.2 and 2.3 not reached). Exposure comes from prospectively recorded Danish National Prescription Registry dispensings with drug-specific ATC codes, recorded before and independent of outcomes. Minor non-differential error is possible (hospital-initiated drugs, unreported starting dose, dispensing is not ingestion), but under an ITT estimand defined by initiation almost all participants should be correctly classified.<span class='ovr' style='color:var(--ink-faint)'>Predicted direction: Likely negligible; any residual non-differential misclassification would bias toward the null</span></td></tr>
+<tr><td class='dom'><span>Domain 3</span>Bias in selection of participants</td><td><span class="pill j-low">Low</span></td><td><span class='same'>as algorithm</span></td><td>Active-comparator new-user target trial emulation. Time zero is the first reimbursed empagliflozin or dapagliflozin prescription after all eligibility criteria are met, and all criteria (age, metformin in preceding year, no prior SGLT2i, most recent pre-initiation eGFR, 12 months residence) are assessed at or before it. Assignment, start of follow-up and outcome ascertainment coincide at the index date, and the ITT analysis counts outcomes from day 0, so there is no immortal time or prevalent-user selection (3.1 Y, 3.2 N). Selection does not depend on post-initiation characteristics (3.3 N); 3.4 to 3.8 are not reached.<span class='ovr' style='color:var(--ink-faint)'>Predicted direction: No direction predicted for selection bias</span></td></tr>
+<tr><td class='dom'><span>Domain 4</span>Bias due to missing data</td><td><span class="pill j-low">Low</span></td><td><span class='same'>as algorithm</span></td><td>Treatment assignment comes from the nationwide Prescription Registry and the 1-year UTI outcome from nationwide patient and prescription registries, which the authors say ensured complete follow-up; emigration is censored. Most P1 confounders are registry-derived and complete by construction. HbA1c is missing for 1.9% of empagliflozin and 3.2% of dapagliflozin initiators, and eGFR for 1.5% and 2.5% (crude Table 1); these people were kept with a 'missing' category rather than dropped. With about 97-98% complete data on every P1 confounder, confounder data were judged reasonably complete (PY), so 4.4 onward is not reached.<span class='ovr' style='color:var(--ink-faint)'>Predicted direction: Unpredictable, probably negligible (small, mildly differential missingness in HbA1c and eGFR only)</span></td></tr>
+<tr><td class='dom'><span>Domain 5</span>Bias in measurement of the outcome</td><td><span class="pill j-mod">Moderate</span></td><td><span class='same'>as algorithm</span></td><td>The 1-year UTI outcome came from the Danish National Patient Registry and the National Prescription Registry, with the same definition, sources and timing in both arms; the authors argue misclassification is non-differential. Patients and treating physicians were not blinded (Table S1), and because the outcome depends on clinicians diagnosing or prescribing, knowledge of treatment could in principle affect ascertainment. Both arms are SGLT2 inhibitors with the same class-level warnings, so differential monitoring is unlikely, and culture-before-prescribing guidance and specific antibiotics limit the scope further. Under-capture of milder or primary-care-only episodes affects both arms and would tend toward the null.<span class='ovr' style='color:var(--ink-faint)'>Predicted direction: Unpredictable; any non-differential misclassification would tend toward the null</span></td></tr>
+<tr><td class='dom'><span>Domain 6</span>Bias in selection of the reported result</td><td><span class="pill j-low">Low</span></td><td><span class='same'>as algorithm</span></td><td>No registered protocol or statistical analysis plan is cited; the only registration is an institutional data-protection record, and Table S1 cannot be shown to predate the analysis (6.1 NI). Reporting is full and consistent: UTI, GTI and phimosis are co-equal with single definitions, each reported at 1, 3 and 5 years as RD and RR; ITT is designated primary; on-treatment, severe-outcome and subgroup analyses are reported in full; non-null results are reported alongside null ones. The 1-year ITT UTI result was chosen by the assessment pipeline, not singled out by the authors.<span class='ovr' style='color:var(--ink-faint)'>Predicted direction: Unpredictable (no evidence of selective reporting)</span></td></tr>
+</tbody></table></div>
+<h2>Audit trail</h2>
+<p class='note'>Only the signalling questions the algorithm actually reached are shown, in the order it reached them &mdash; which is not always numerical order, because some questions are only asked on particular branches. The remainder are not applicable on this path. Descriptions are this implementation's own wording; question identifiers are the interoperable part.</p>
+<details><summary><span>Domain 1 &mdash; Bias due to confounding</span><span class='n'>4 reached &middot; 0 not applicable</span></summary><div class='trail'>
+<div class='step'><div class='hd'><span class='qid'>1.1</span><span class='ans'>WN</span><span class='mode m-prior'>Reviewer prior</span><span class='qlab'>All important confounding factors controlled for</span></div>
+<p>Every P1 node is among the authors' PS/IPTW covariates, and weighting balanced all of them (SMD ≤0.01) except CalendarYear, whose index-year SMD stayed at 0.40 after IPTW with no further adjustment in the outcome model. Following the reviewer, the size of the residual confounding is not inferred from that imbalance; the authors report that UTI estimates were stable across calendar-year strata, so the remaining bias is judged probably not substantial. BMI beyond hospital-diagnosed obesity, lifestyle, SES and hygiene are not controlled, but they are potential confounders outside P1 and are not counted here.</p>
+<blockquote>IPT weighting reduced all standardized mean differences to ≤ 0.01, except for initiation year (Figure S2).<cite>results — main text [20101&ndash;20207]</cite></blockquote>
+<blockquote>Because treatment choice evolved over calendar time reflecting changes in clinical practice, complete balance for calendar year was not achieved<cite>supplement — DOM-28-7367-s001.docx [47581&ndash;47725]</cite></blockquote>
+<blockquote>Propensity scores (PSs) were computed using logistic regression models predicting the probability of initiating dapagliflozin versus empagliflozin.<cite>results — main text [15806&ndash;15953]</cite></blockquote>
+<p class='note'>Judged against: P1 all 14 nodes (Age, Sex, CalendarYear, DiabetesDuration, DiabetesComplications, GlucoseLoweringTx, HbA1c, eGFR, PriorUrogenitalInfection, UrogenitalPathology_Surgery, Comorbidities, Comedications, Frailty_HealthcareUse, Obesity_dx); deciding item = CalendarYear (residual index-year SMD 0.40 after IPTW)</p>
+</div>
+<div class='step'><div class='hd'><span class='qid'>1.3</span><span class='ans'>N</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Post-intervention variables controlled for</span></div>
+<p>The PS model uses only baseline covariates measured before the index date. Death is a competing risk, not conditioned on, and ITT does not censor at switch or discontinuation. DAG Studio overadjustment check under V1 was ok.</p>
+<blockquote>Same, except all baseline covariates used to calculate the inverse probability weights<cite>supplement — DOM-28-7367-s001.docx [48633&ndash;48719]</cite></blockquote>
+<blockquote>The eGFR value used was the most recent measurement prior to treatment initiation.<cite>results — main text [6848&ndash;6930]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>1.2</span><span class='ans'>PY</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Controlled factors measured validly and reliably</span></div>
+<p>Covariates are objective records from nationwide Danish registries: hospital diagnoses with a 10-year look-back, dispensed prescriptions with a 1-year look-back, and lab values (HbA1c, eGFR) measured before initiation. The main weak measure is Obesity_dx (hospital obesity diagnoses have low sensitivity for BMI), which the authors acknowledge.</p>
+<blockquote>Data on covariates were obtained from nationwide registries and are listed in Tables 1 and S2.<cite>results — main text [8779&ndash;8873]</cite></blockquote>
+<blockquote>Look-back period is one year for reimbursed prescriptions and ten years for hospital diagnoses.<cite>supplement — DOM-28-7367-s001.docx [39271&ndash;39366]</cite></blockquote>
+<blockquote>only hospital contact diagnoses of obesity, which have a known low sensitivity for BMI in the obese range<cite>supplement — DOM-28-7367-s001.docx [40575&ndash;40680]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>1.4</span><span class='ans'>N</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Negative controls or bias analysis suggest serious uncontrolled confounding</span></div>
+<p>The only bias-related checks are an external BMI comparison in the DD2 cohort (Table S6, cited as S7), which found almost identical median BMI, and calendar-year stratification, which left UTI estimates stable. Neither points to serious uncontrolled confounding. No negative controls, E-values or quantitative bias analysis.</p>
+<blockquote>assessed BMI levels among empagliflozin and dapagliflozin users in an external Danish clinical cohort of patients with Type 2 diabetes<cite>discussion — main text [33523&ndash;33657]</cite></blockquote>
+<blockquote>In stratified analyses, RRs for GTI and phimosis were slightly higher in earlier calendar years and attenuated in later periods, while estimates for UTI remained stable.<cite>discussion — main text [32411&ndash;32580]</cite></blockquote>
+</div>
+</div></details>
+<details><summary><span>Domain 2 &mdash; Bias in classification of interventions</span><span class='n'>3 reached &middot; 2 not applicable</span></summary><div class='trail'>
+<div class='step'><div class='hd'><span class='qid'>2.1</span><span class='ans'>Y</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Strategies distinguishable at start of follow-up</span></div>
+<p>Time zero is the first reimbursed SGLT2i prescription and the strategy is assigned from which drug it was for, so membership is fixed by information available at the start of follow-up.</p>
+<blockquote>The index date was defined as the date of the first reimbursed prescription for either drug.<cite>results — main text [6242&ndash;6334]</cite></blockquote>
+<blockquote>The treatment strategy was defined on the basis of the first SGLT2i prescription redeemed<cite>results — main text [7329&ndash;7418]</cite></blockquote>
+<blockquote>classifying individuals according to their initial treatment on their index date and following them for the entire study period, regardless of subsequent changes in therapy<cite>results — main text [15489&ndash;15661]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>2.4</span><span class='ans'>N</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Classification influenced by knowledge of the outcome</span></div>
+<p>Exposure comes from prospectively recorded pharmacy dispensings in the National Prescription Registry, made at or before time zero and independent of later UTI.</p>
+<blockquote>the Danish National Prescription Registry, which contains data on all reimbursed prescriptions dispensed at community pharmacies since 1995<cite>results — main text [5801&ndash;5940]</cite></blockquote>
+<blockquote>The index date was defined as the date of the first reimbursed prescription for either drug.<cite>results — main text [6242&ndash;6334]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>2.5</span><span class='ans'>PN</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Further (non-differential) classification errors likely</span></div>
+<p>Both drugs are reimbursed and captured nationwide by specific ATC codes including fixed-dose combinations, and prior SGLT2i users are excluded. Residual error (in-hospital initiation, unreported starting dose, dispensing not equal to ingestion) is unlikely to push correct classification below about 95%.</p>
+<blockquote>Empagliflozin	ATC codes: A10BK03, A10BD19, A10BD20, A10BD27	NPR<cite>supplement — DOM-28-7367-s001.docx [48755&ndash;48818]</cite></blockquote>
+<blockquote>Individuals with any prior SGLT2i use were excluded.<cite>results — main text [6335&ndash;6387]</cite></blockquote>
+<blockquote>allowed us to identify all empagliflozin and dapagliflozin initiators in Denmark<cite>discussion — main text [29681&ndash;29761]</cite></blockquote>
+</div>
+</div></details>
+<details><summary><span>Domain 3 &mdash; Bias in selection of participants</span><span class='n'>3 reached &middot; 5 not applicable</span></summary><div class='trail'>
+<div class='step'><div class='hd'><span class='qid'>3.1</span><span class='ans'>Y</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Follow-up began at the start of the compared strategies</span></div>
+<p>Active-comparator new-user design. Time zero is the first reimbursed SGLT2i prescription, at which treatment is assigned; ITT follow-up and outcome counting start on the index date, so no post-initiation follow-up is dropped and prevalent users are excluded.</p>
+<blockquote>The index date was defined as the date of the first reimbursed prescription for either drug.<cite>results — main text [6242&ndash;6334]</cite></blockquote>
+<blockquote>participants were considered exposed starting on their index date and continuing throughout follow‐up, without censoring at the time of drug discontinuation or a switch<cite>results — main text [16646&ndash;16814]</cite></blockquote>
+<blockquote>assigned to receive the defined dose of empagliflozin or dapagliflozin according to the first dispensing after fulfilment of the eligibility criteria<cite>supplement — DOM-28-7367-s001.docx [47229&ndash;47378]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>3.2</span><span class='ans'>N</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Outcome events in a post-initiation window excluded</span></div>
+<p>Outcomes are counted from the index date with no lag, blanking or induction window. The 180-day grace period applies only to the on-treatment sensitivity analysis.</p>
+<blockquote>Follow‐up continued until the occurrence of an outcome, death, emigration, a maximum of 5 years or study end (January 31, 2024), whichever came first.<cite>results — main text [16816&ndash;16966]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>3.3</span><span class='ans'>N</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Selection based on post-initiation participant characteristics</span></div>
+<p>Every eligibility criterion is measured at or before time zero; no entry depends on post-initiation characteristics. Complete-case handling belongs to domain 4.</p>
+<blockquote>The eGFR value used was the most recent measurement prior to treatment initiation.<cite>results — main text [6848&ndash;6930]</cite></blockquote>
+<blockquote>Only individuals with at least 12 months of residence in Denmark before the index date were included to ensure complete baseline data.<cite>results — main text [6931&ndash;7065]</cite></blockquote>
+<blockquote>cohort members were required to have redeemed at least one prescription for metformin with or without other glucose‐lowering therapies in the preceding year<cite>results — main text [6466&ndash;6622]</cite></blockquote>
+</div>
+<p class='note'>panel A (follow-up start / immortal time) = low</p>
+<p class='note'>panel B (other selection) = low</p>
+<p class='note'>escalation ladder 3.6-3.8 not entered</p>
+</div></details>
+<details><summary><span>Domain 4 &mdash; Bias due to missing data</span><span class='n'>3 reached &middot; 8 not applicable</span></summary><div class='trail'>
+<div class='step'><div class='hd'><span class='qid'>4.1</span><span class='ans'>Y</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Complete data on intervention status</span></div>
+<p>Treatment strategy is defined from the first redeemed SGLT2i prescription in the nationwide Prescription Registry, so assignment is known for every eligible initiator.</p>
+<blockquote>The treatment strategy was defined on the basis of the first SGLT2i prescription redeemed<cite>results — main text [7329&ndash;7418]</cite></blockquote>
+<blockquote>the Danish National Prescription Registry, which contains data on all reimbursed prescriptions dispensed at community pharmacies since 1995<cite>results — main text [5801&ndash;5940]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>4.2</span><span class='ans'>Y</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Complete outcome data</span></div>
+<p>UTI is ascertained from nationwide linked registries and the authors state complete follow-up; emigration is the only loss and is censored.</p>
+<blockquote>population‐based registries, which ensured complete follow‐up and allowed us to identify all empagliflozin and dapagliflozin initiators in Denmark<cite>discussion — main text [29615&ndash;29761]</cite></blockquote>
+<blockquote>Follow‐up continued until the occurrence of an outcome, death, emigration, a maximum of 5 years or study end (January 31, 2024), whichever came first.<cite>results — main text [16816&ndash;16966]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>4.3</span><span class='ans'>PY</span><span class='mode m-prior'>Reviewer prior</span><span class='qlab'>Complete data on important confounding factors</span></div>
+<p>12 of 14 P1 nodes are registry diagnoses, prescriptions or demographics, complete by construction. Only HbA1c (1.9% empa vs 3.2% dapa missing) and eGFR (1.5% vs 2.5%) have missing values (crude Table 1), so about 97-98% complete, within the 'nearly all' threshold though mildly differential.</p>
+<p class='note'>Judged against: P1 items 'HbA1c: HbA1c category (&lt;6.5, 6.5-7.4, &gt;=7.5, missing)' and 'eGFR: eGFR category (&lt;45, 45-59, 60-89, &gt;=90, missing)'; all other P1 items are registry-derived with no reported missingness</p>
+</div>
+<p class='note'>data complete on intervention, outcome and important confounders</p>
+</div></details>
+<details><summary><span>Domain 5 &mdash; Bias in measurement of the outcome</span><span class='n'>3 reached &middot; 0 not applicable</span></summary><div class='trail'>
+<div class='step'><div class='hd'><span class='qid'>5.1</span><span class='ans'>PN</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Outcome ascertainment differed between groups</span></div>
+<p>The same registry-based outcome definition and follow-up window were applied to both arms; both are SGLT2 inhibitors with the same class-level warnings, so differential detection is not expected. PN rather than N because data are passively collected.</p>
+<blockquote>UTI was defined as the first occurrence of either a hospital inpatient or outpatient clinic diagnosis of nephritis, renal abscess, cystitis, urethritis or urethral abscess or as redemption of a prescription for a urinary tract‐specific antibiotic.<cite>results — main text [7825&ndash;8072]</cite></blockquote>
+<blockquote>the sources of misclassification are unlikely to differ between initiators of the two drugs and would therefore be expected to be nondifferential<cite>discussion — main text [30689&ndash;30834]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>5.2</span><span class='ans'>Y</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Outcome assessors aware of the intervention received</span></div>
+<p>Assessors are the treating clinicians who diagnose and prescribe; the target trial specification states patients and physicians were unblinded.</p>
+<blockquote>Eligible individuals and treating physicians unblinded to the assigned treatment<cite>supplement — DOM-28-7367-s001.docx [46991&ndash;47071]</cite></blockquote>
+<blockquote>The treatment strategies, including the dose, not blinded to study participants, investigators, or treating physicians<cite>supplement — DOM-28-7367-s001.docx [46734&ndash;46852]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>5.3</span><span class='ans'>WY</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Assessment could have been influenced by that knowledge</span></div>
+<p>The outcome rests on clinician decisions and could be influenced by knowing the drug, but both arms take the same drug class with similar known UTI risk, so no strong preference is expected. Culture-before-prescribing advice and specific first-line antibiotics further limit influence.</p>
+<blockquote>In Danish primary care, urine culture is generally advised before initiating antibiotics for suspected UTI in patients with Type 2 diabetes<cite>discussion — main text [30092&ndash;30231]</cite></blockquote>
+<blockquote>used to treat UTI are very rarely used to treat other infections<cite>results — main text [8203&ndash;8267]</cite></blockquote>
+</div>
+</div></details>
+<details><summary><span>Domain 6 &mdash; Bias in selection of the reported result</span><span class='n'>4 reached &middot; 0 not applicable</span></summary><div class='trail'>
+<div class='step'><div class='hd'><span class='qid'>6.1</span><span class='ans'>NI</span><span class='mode m-abs'>Absence</span><span class='qlab'>Result reported in accordance with a prespecified analysis plan</span></div>
+<p>No registered protocol, SAP or dated prespecification found. The only registration is an institutional data-protection record (Aarhus University repository / FSEID), not a protocol registry. Table S1 cannot be shown to predate the analysis.</p>
+<p class='note'>Absence check: Searched whole bundle for 15 term(s) (protocol; registered; preregistered; pre-registered; ClinicalTrials; ENCePP; EU PAS; statistical analysis plan; analysis plan; a priori; predefined; prespecified; pre-specified; primary outcome; post hoc) — 6 hit(s).</p>
+</div>
+<div class='step'><div class='hd'><span class='qid'>6.2</span><span class='ans'>PN</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Result selected from multiple outcome measurements</span></div>
+<p>UTI has a single definition; all three time points with RD and RR are reported for every outcome, plus severe UTI. The 1-year time point was chosen by the pipeline, not the authors.</p>
+<blockquote>From these curves, we derived 1‐, 3‐ and 5‐year cumulative risks, risk differences (RDs) and risk ratios (RRs) comparing dapagliflozin and empagliflozin users<cite>results — main text [17135&ndash;17293]</cite></blockquote>
+<blockquote>UTI, GTI and phimosis were assessed as separate outcomes<cite>results — main text [7664&ndash;7720]</cite></blockquote>
+<blockquote>We then examined more severe cases of each outcome.<cite>results — main text [18249&ndash;18300]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>6.3</span><span class='ans'>PN</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Result selected from multiple analyses of the data</span></div>
+<p>ITT is stated as primary; on-treatment and severe-outcome analyses are labelled sensitivity analyses and fully reported.</p>
+<blockquote>The primary analyses followed an intention‐to‐treat approach<cite>results — main text [16575&ndash;16635]</cite></blockquote>
+<blockquote>We first conducted an on‐treatment analysis, in which individuals were censored at the time of treatment discontinuation or initiation of a drug from the comparator class.<cite>results — main text [17685&ndash;17856]</cite></blockquote>
+<blockquote>The on‐treatment analyses yielded results consistent with the primary findings across all outcomes.<cite>results — main text [25723&ndash;25822]</cite></blockquote>
+</div>
+<div class='step'><div class='hd'><span class='qid'>6.4</span><span class='ans'>PN</span><span class='mode m-pos'>Manuscript</span><span class='qlab'>Result selected from multiple subgroups</span></div>
+<p>The assessed result is whole-cohort; subgroup analyses by five characteristics are reported for every outcome and time point.</p>
+<blockquote>We repeated all outcome analyses among dapagliflozin and empagliflozin initiators stratified by different baseline characteristics, including sex, age, HbA1c, eGFR and diabetes duration.<cite>results — main text [17420&ndash;17606]</cite></blockquote>
+<blockquote>Across all predefined subgroups, the 1‐year risks of urinary tract infection were largely comparable between empagliflozin and dapagliflozin initiators<cite>results — main text [22929&ndash;23080]</cite></blockquote>
+</div>
+<p class='note'>all of 6.2-6.4 answered N/PN</p>
+</div></details>
+<h2>Prespecified confounding factors (P1)</h2>
+<ul class='conf'>
+<li>Age: age</li>
+<li>Sex: sex (male)</li>
+<li>CalendarYear: index (calendar) year 2015-2022 [residual imbalance after IPTW: index-year SMD 0.40]</li>
+<li>DiabetesDuration: diabetes duration</li>
+<li>DiabetesComplications: retinopathy; neuropathy; nephropathy</li>
+<li>GlucoseLoweringTx: insulin therapy; GLP-1RA; DPP4 inhibitors; sulfonylureas; other diabetes treatment</li>
+<li>HbA1c: HbA1c category (&lt;6.5, 6.5-7.4, &gt;=7.5, missing)</li>
+<li>eGFR: eGFR category (&lt;45, 45-59, 60-89, &gt;=90, missing)</li>
+<li>PriorUrogenitalInfection: UTI 1 year prior; GTI 1 year prior; UTI 10 years prior; GTI 10 years prior</li>
+<li>UrogenitalPathology_Surgery: urogenital cancer; urological surgery; genital surgery; benign prostatic hypertrophy; urinary incontinence; urinary stone/obstruction; lichen planus; lichen sclerosus</li>
+<li>Comorbidities: atherosclerotic cardiovascular disease; heart failure; solid cancer (not urogenital); haematological cancer; COPD; psoriasis; dermatitis and eczema</li>
+<li>Comedications: antihypertensive drugs; thiazide diuretics; loop diuretics; statins; antiplatelet drugs; oral glucocorticoids; topical glucocorticoids; NSAIDs; immunosuppressive drugs; hormone replacement therapy</li>
+<li>Frailty_HealthcareUse: mental disorder; alcoholism; dementia; hospital outpatient contacts 1 year prior (0, 1-2, &gt;=3); hospital admissions 1 year prior (0, 1-4, &gt;=5)</li>
+<li>Obesity_dx: hospital-diagnosed obesity</li>
+</ul>
+<div class='rule-bar foot' style='margin-top:40px'></div><footer>
+<p class='stamp'>Provenance — ROBINS-I V2 (follow-up/cohort), source draft (20 Nov 2025 release, subject to change) · impl Black Swan Causal Labs · spec robins-i-v2-cohort-0.1.0 · algorithms sha256:da46a69afa13 · text sha256:96ec4d427804 · robins-i-mcp-ingest/0.1.0 (pypdf) · supplements user_provided · model claude-opus-5-5 · 2026-12-10 02:19 UTC</p>
+<p>This is a Black Swan Causal Labs assessment following the ROBINS-I V2 framework. It is not an official ROBINS-I output and is not endorsed by, affiliated with, or certified by the ROBINS-I development group or Cochrane. Signalling questions are identified by their published identifiers; the descriptions shown are this implementation's own wording, not the wording of the published tool. Consult the published tool for the authoritative text.</p>
+<p><em>Sterne JAC, Mathur MB, Elbers R, Hróbjartsson A, McAleenan A, Reeves B, Shrier I, Tilling K, et al. The Risk Of Bias In Non-randomized Studies – of Interventions, Version 2 (ROBINS-I V2) assessment tool (for follow-up studies), 20 November 2025. https://www.riskofbias.info/</em></p>
+<p>Domain and overall judgements are computed by algorithm from the signalling-question answers; they are not asserted directly. Where a human overrode the algorithm, both values are shown above. Algorithm transcription is fingerprinted in the stamp above so that a later correction is detectable in reports produced under the earlier version.</p>
+</footer></div></body></html>

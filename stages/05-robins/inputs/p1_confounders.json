@@ -1,0 +1,21 @@
+{
+ "confounders": [
+  "Age: age",
+  "Sex: sex (male)",
+  "CalendarYear: index (calendar) year 2015-2022 [residual imbalance after IPTW: index-year SMD 0.40]",
+  "DiabetesDuration: diabetes duration",
+  "DiabetesComplications: retinopathy; neuropathy; nephropathy",
+  "GlucoseLoweringTx: insulin therapy; GLP-1RA; DPP4 inhibitors; sulfonylureas; other diabetes treatment",
+  "HbA1c: HbA1c category (<6.5, 6.5-7.4, >=7.5, missing)",
+  "eGFR: eGFR category (<45, 45-59, 60-89, >=90, missing)",
+  "PriorUrogenitalInfection: UTI 1 year prior; GTI 1 year prior; UTI 10 years prior; GTI 10 years prior",
+  "UrogenitalPathology_Surgery: urogenital cancer; urological surgery; genital surgery; benign prostatic hypertrophy; urinary incontinence; urinary stone/obstruction; lichen planus; lichen sclerosus",
+  "Comorbidities: atherosclerotic cardiovascular disease; heart failure; solid cancer (not urogenital); haematological cancer; COPD; psoriasis; dermatitis and eczema",
+  "Comedications: antihypertensive drugs; thiazide diuretics; loop diuretics; statins; antiplatelet drugs; oral glucocorticoids; topical glucocorticoids; NSAIDs; immunosuppressive drugs; hormone replacement therapy",
+  "Frailty_HealthcareUse: mental disorder; alcoholism; dementia; hospital outpatient contacts 1 year prior (0, 1-2, >=3); hospital admissions 1 year prior (0, 1-4, >=5)",
+  "Obesity_dx: hospital-diagnosed obesity"
+ ],
+ "review_id": "mcp-stack-poc",
+ "rationale": "Working candidate set approved at the stage 4 human checkpoint (qualification C) for this technical interoperability demonstration only. Derived from the authors' 49 propensity-score covariates, grouped into 14 nodes by the stage 3 DAG (DAG Studio 50-node cap). Inclusion in the PS model does not establish that each is a true confounder (qualification A). BMI (beyond hospital-diagnosed obesity), lifestyle, socioeconomic status and hygiene behaviours are retained as POTENTIAL unmeasured confounders; their importance requires justification and is not asserted here, so they are not listed as P1 items. Calendar year is accepted as a plausible confounder with reported residual imbalance; magnitude of residual confounding is not inferred from imbalance alone.",
+ "ratified_by": "John (project owner), stage 4 human review, 2026-12-10T02:10Z, approved with qualifications A-C"
+}

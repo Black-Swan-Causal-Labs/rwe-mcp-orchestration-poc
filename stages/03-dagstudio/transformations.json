@@ -1,0 +1,44 @@
+{
+ "source": "02-target/tte_spec.json (schema mcp-stack/02-target/tte_spec v1)",
+ "script": "driver/build_inputs.py (deterministic, re-runnable)",
+ "performed_by": "claude-opus-5-5 (agent), not an MCP tool",
+ "transformations": [
+  {
+   "id": "T0",
+   "what": "Format conversion: tte_spec.json is free-form JSON for humans; DAG Studio accepts only a dagitty DSL string or canonical {nodes, edges, exposure, outcome}. No field maps directly; there is no shared schema between TARGET output and DAG Studio input."
+  },
+  {
+   "id": "T1",
+   "what": "Collapsed the 49 author-reported PS covariates into 14 grouped nodes (the TARGET thread's dag_studio_seed names). Forced: the server rejects DAGs over 50 nodes (E1), and 49+exposure+outcome = 51. Full mapping in inputs/covariate_mapping.json.",
+   "reinterpretation": "Judgement calls: urogenital cancer, lichen planus and lichen sclerosus put in UrogenitalPathology_Surgery rather than Comorbidities; psoriasis and dermatitis in Comorbidities; mental disorder, alcoholism, dementia in Frailty_HealthcareUse."
+  },
+  {
+   "id": "T2",
+   "what": "Exposure coded SGLT2i_Empa (empagliflozin vs dapagliflozin reference) to match the reported numbers RR(empa/dapa)=0.98, not the paper's 'dapagliflozin vs empagliflozin' wording (open issue carried from TARGET)."
+  },
+  {
+   "id": "T3",
+   "what": "Each grouped covariate node given edges to both exposure and outcome, because the paper treats every PS variable as a confounder. Source: paper's analytic approach, not stated causal claims."
+  },
+  {
+   "id": "T4",
+   "what": "Added 15 covariate-to-covariate edges (e.g. Age->DiabetesDuration, DiabetesComplications->eGFR). Agent-proposed; the paper states none."
+  },
+  {
+   "id": "T5",
+   "what": "Unmeasured factors named by the paper (BMI, lifestyle, SES, hygiene) added as latent nodes with agent-proposed edges. V1 gives them no direct edge to treatment choice (paper's exchangeability assumption); V2 adds BMI->exposure and SES->exposure."
+  },
+  {
+   "id": "T6",
+   "what": "Post-baseline nodes added: Death (competing event, from analysis section), Discontinuation_Switch (on-treatment sensitivity), Glycosuria (agent-proposed mechanism). Used only to test overadjustment."
+  },
+  {
+   "id": "T7",
+   "what": "'1-year UTI' chosen as the DAG outcome from the provisional specified result; GTI and phimosis not modelled (phimosis would also need a male-only DAG)."
+  },
+  {
+   "id": "T8",
+   "what": "For classify_effect_modification: took parse_dagitty's canonical output, added edge ids (e0..), and attached six modifier annotations (the paper's subgroup variables) to the exposure->outcome edge (inputs/canonical_v1_with_modifiers.json). parse_dagitty output has no edge ids, but modifiers must reference an edge id."
+  }
+ ]
+}

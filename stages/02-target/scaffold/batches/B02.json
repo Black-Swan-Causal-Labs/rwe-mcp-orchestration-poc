@@ -1,0 +1,43 @@
+[
+ {
+  "id": "2",
+  "verdict": "reported",
+  "confidence": 0.92,
+  "rationale": "The introduction summarises prior evidence on SGLT2i urogenital risks and states the gap: there is little direct comparative evidence for empagliflozin versus dapagliflozin, and phimosis has not been evaluated.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (24 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (13 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (18 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "3",
+  "verdict": "partial",
+  "confidence": 0.75,
+  "rationale": "The introduction gives the population (adults with Type 2 diabetes), the strategies (initiating empagliflozin vs dapagliflozin) and the outcomes (UTI, GTI, phimosis). It does not give an end of follow-up or time horizon, so one of the four components is missing.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (31 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "4",
+  "verdict": "partial",
+  "confidence": 0.6,
+  "rationale": "The reasons for using Danish registry data are only implied (empagliflozin and dapagliflozin make up nearly all SGLT2i use in Denmark; earlier studies could not assess phimosis). The paper never argues explicitly why emulating a target trial with these data is the right way to fill the gap. No randomized trial informed the design, so the citation clause does not apply.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (12 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (18 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "5",
+  "verdict": "reported",
+  "confidence": 0.82,
+  "rationale": "Each Danish registry is cited and described by purpose (mandatory routine registration in a tax-funded system), type, geography (nationwide Denmark), setting (hospital inpatient/outpatient/ED, community pharmacies, laboratories) and period covered. Linkage through the unique personal identifier is described.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (21 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (20 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (36 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ }
+]

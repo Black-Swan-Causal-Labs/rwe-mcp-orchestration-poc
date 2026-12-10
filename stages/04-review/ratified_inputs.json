@@ -1,0 +1,216 @@
+{
+ "schema": "mcp-stack/04-review/ratified_inputs v1",
+ "stage": "04-review (human checkpoint)",
+ "approved_by": "John (project owner), in project thread message [conversation-id redacted]",
+ "approved_at_utc": "2026-12-10T02:10:40Z",
+ "decision": "APPROVED WITH QUALIFICATIONS: proceed to ROBINS-I V2 stage (technical proof of concept)",
+ "scope_note": "Technical interoperability POC, not formal scientific validation. No MCP server code to be modified.",
+ "review_packet": "mcp-stack/03-dagstudio/review_packet.md",
+ "qualifications_verbatim": {
+  "A": "Accept the proposed DAGs as illustrative representations for this interoperability experiment, rather than independently validated causal models.\n\nAccept conditional exchangeability as the assumption encoded in V1, not as an established scientific fact. Retain V2 as the alternative unmeasured-confounding scenario.\n\nThe inclusion of variables in the authors' propensity-score model does not establish that all are true confounders. Preserve this limitation, including the grouping of 49 covariates into 14 nodes.\n\nAccept calendar year as a plausible confounder and carry forward its reported residual imbalance. Do not infer the magnitude of residual confounding from imbalance alone.\n\nAccept the ITT framework and competing-risk treatment of death. Retain uncertainty regarding positivity, consistency and non-informative censoring.",
+  "B": "Approve the one-year UTI result, using the ITT estimand and empagliflozin relative to dapagliflozin. Document that this outcome was selected for the demonstration and was not designated as the primary outcome by the authors. Preserve and verify the reported treatment-contrast inconsistency.",
+  "C": "Approve the measured covariate list as the working candidate set for this demonstration. Retain BMI, lifestyle, socioeconomic status and hygiene behaviors as potential unmeasured confounders, with their importance requiring justification."
+ },
+ "qualifications_structured": {
+  "A_causal_assumptions": [
+   {
+    "id": "A-1",
+    "item": "DAGs V1/V2",
+    "status": "accepted_as_illustrative",
+    "note": "Not independently validated causal models."
+   },
+   {
+    "id": "A-2",
+    "item": "Conditional exchangeability (assumption A3)",
+    "status": "accepted_as_encoded_assumption",
+    "note": "Encoded in V1; not an established fact. V2 retained as the unmeasured-confounding alternative."
+   },
+   {
+    "id": "A-3",
+    "item": "PS-model inclusion != confirmed confounding",
+    "status": "limitation_preserved",
+    "note": "Includes the 49-to-14 covariate grouping forced by DAG Studio's 50-node cap."
+   },
+   {
+    "id": "A-4",
+    "item": "Calendar year",
+    "status": "accepted_as_plausible_confounder",
+    "carry_forward": "Reported residual imbalance: Table 1 index-year SMD 0.41 crude, 0.40 after IPTW; text: 'IPT weighting reduced all standardized mean differences to <= 0.01, except for initiation year (Figure S2)'.",
+    "constraint": "Do not infer magnitude of residual confounding from imbalance alone."
+   },
+   {
+    "id": "A-5",
+    "item": "ITT framework; death as competing risk",
+    "status": "accepted",
+    "retain_uncertainty": [
+     "positivity",
+     "consistency",
+     "non-informative censoring"
+    ]
+   }
+  ],
+  "B_specified_result": {
+   "result_id": "UTI1y_ITT_empa_vs_dapa",
+   "outcome": "Urinary tract infection (diagnosis or dispensing of sulfamethizole, trimethoprim, pivmecillinam or nitrofurantoin) within 1 year",
+   "estimand": "Intention-to-treat (effect of assignment to initiation strategy); ROBINS C4 = 'no_itt'",
+   "contrast": "empagliflozin (intervention) relative to dapagliflozin (comparator)",
+   "estimate": "RR 0.98 (95% CI 0.95 to 1.01); RD -0.2% (-0.6 to 0.1); weighted 1-year risk 10.3% empagliflozin vs 10.6% dapagliflozin",
+   "location": "Abstract results; Results text; Table 2 row 'Urinary tract infections, 1 year'",
+   "author_designated_primary": false,
+   "selection_note": "Selected by the pipeline for the demonstration. The authors name no single primary outcome; UTI, GTI and phimosis are co-equal."
+  },
+  "C_confounders": {
+   "status": "approved_as_working_candidate_set (demonstration only)",
+   "measured_nodes": [
+    "Age",
+    "Sex",
+    "CalendarYear",
+    "DiabetesDuration",
+    "DiabetesComplications",
+    "GlucoseLoweringTx",
+    "HbA1c",
+    "eGFR",
+    "PriorUrogenitalInfection",
+    "UrogenitalPathology_Surgery",
+    "Comorbidities",
+    "Comedications",
+    "Frailty_HealthcareUse",
+    "Obesity_dx"
+   ],
+   "node_to_covariates": {
+    "Age": [
+     "age"
+    ],
+    "Sex": [
+     "sex (male)"
+    ],
+    "CalendarYear": [
+     "index (calendar) year 2015-2022"
+    ],
+    "DiabetesDuration": [
+     "diabetes duration"
+    ],
+    "DiabetesComplications": [
+     "retinopathy",
+     "neuropathy",
+     "nephropathy"
+    ],
+    "GlucoseLoweringTx": [
+     "insulin therapy",
+     "GLP-1RA",
+     "DPP4 inhibitors",
+     "sulfonylureas",
+     "other diabetes treatment"
+    ],
+    "HbA1c": [
+     "HbA1c category (<6.5, 6.5-7.4, >=7.5, missing)"
+    ],
+    "eGFR": [
+     "eGFR category (<45, 45-59, 60-89, >=90, missing)"
+    ],
+    "PriorUrogenitalInfection": [
+     "UTI 1 year prior",
+     "GTI 1 year prior",
+     "UTI 10 years prior",
+     "GTI 10 years prior"
+    ],
+    "UrogenitalPathology_Surgery": [
+     "urogenital cancer",
+     "urological surgery",
+     "genital surgery",
+     "benign prostatic hypertrophy",
+     "urinary incontinence",
+     "urinary stone/obstruction",
+     "lichen planus",
+     "lichen sclerosus"
+    ],
+    "Comorbidities": [
+     "atherosclerotic cardiovascular disease",
+     "heart failure",
+     "solid cancer (not urogenital)",
+     "haematological cancer",
+     "COPD",
+     "psoriasis",
+     "dermatitis and eczema"
+    ],
+    "Comedications": [
+     "antihypertensive drugs",
+     "thiazide diuretics",
+     "loop diuretics",
+     "statins",
+     "antiplatelet drugs",
+     "oral glucocorticoids",
+     "topical glucocorticoids",
+     "NSAIDs",
+     "immunosuppressive drugs",
+     "hormone replacement therapy"
+    ],
+    "Frailty_HealthcareUse": [
+     "mental disorder",
+     "alcoholism",
+     "dementia",
+     "hospital outpatient contacts 1 year prior (0, 1-2, >=3)",
+     "hospital admissions 1 year prior (0, 1-4, >=5)"
+    ],
+    "Obesity_dx": [
+     "hospital-diagnosed obesity"
+    ]
+   },
+   "n_covariates": 49,
+   "flags": {
+    "CalendarYear": "residual imbalance after IPTW reported; magnitude of residual confounding not inferred"
+   },
+   "unmeasured_potential_confounders_retained": [
+    "BMI (only hospital-diagnosed obesity measured)",
+    "lifestyle",
+    "socioeconomic status",
+    "hygiene behaviours"
+   ],
+   "unmeasured_note": "Retained as potential confounders; their importance requires justification (not asserted)."
+  }
+ },
+ "treatment_contrast_inconsistency_verification": {
+  "verified_by": "agent (claude-opus-5-5) text check against 01-pubmed/fulltext.PMC13341337.txt and 02-target/supplement.DOM-28-7367-s001.txt; not an MCP operation",
+  "finding": "CONFIRMED. Labels say 'dapagliflozin versus empagliflozin' in places, but every reported ratio is empagliflozin/dapagliflozin.",
+  "evidence": [
+   {
+    "source": "fulltext line 186 (Table 2 title)",
+    "text": "TABLE 2 IPT‐weighted 1‐, 3‐ and 5‐year risks of urogenital infections and phimosis: dapagliflozin versus empagliflozin initiators."
+   },
+   {
+    "source": "fulltext line 188 (Table 2 column order)",
+    "text": "Empagliflozin initiators\t\t\tDapagliflozin initiators\t\t\tRisk difference, % (95% CI)\tRisk ratio (95% CI)"
+   },
+   {
+    "source": "fulltext line 191 (Table 2, UTI 1 year)",
+    "text": "1 year\t5477\t110.9\t10.3 (10.1, 10.6)\t3525\t113.7\t10.6 (10.3, 10.9)\t−0.2 (−0.6, 0.1)\t0.98 (0.95, 1.01)"
+   },
+   {
+    "source": "fulltext line 184 (Results)",
+    "text": "The 1‐year risk of UTI was nearly identical for empagliflozin and dapagliflozin initiators: 10.3% (95% CI, 10.1–10.6) for empagliflozin versus 10.6% (95% CI, 10.3–10.9) for dapagliflozin. The corresponding RD was −0.2% (95% CI, −0.6–0.1) and the RR was 0.98 (95% CI, 0.95–1.01). After up to 5 years of follow‐up, the risks of UTI remained similar at 27.2% (95% CI, 26.7% to 27.6%) for empagliflozin and 27.6% (95% CI, 27.0% to 28.2%) for dapagliflozin initiators (RD: −0.5% [95% CI, −1.2% to 0.2%], RR: 0.98 [95% CI, 0.96–1.01]) (Table 2 and Figure 1)."
+   },
+   {
+    "source": "fulltext line 150 (Methods, PS model)",
+    "text": "To minimise unmeasured confounding between treatment groups in our active comparator design, we used IPT weighting. Propensity scores (PSs) were computed using logistic regression models predicting the probability of initiating dapagliflozin versus empaglifloz"
+   },
+   {
+    "source": "supplement line 156 (Table S4 title)",
+    "text": "Table S4.  IPT-weighted on-treatment 1-, 3-, and 5-year risk of urinary tract infection, genital tract infection, and phimosis in dapagliflozin initiators compared with empagliflozin initiators."
+   },
+   {
+    "source": "supplement line 174 (Table S5 title)",
+    "text": "Table S5.  IPT-weighted intention-to-treat 1-, 3-, and 5-year risk of severe urinary tract infection, genital tract infection, and phimosis in dapagliflozin initiators compared with empagliflozin initiators."
+   },
+   {
+    "source": "supplement line 7 (Table S1 scientific question)",
+    "text": "Scientific question\tAmong individuals with type 2 diabetes, what is the comparative effect of empagliflozin versus dapagliflozin on the risk of urinary tract infections, genital tract infections, and phimosis?\tSame"
+   }
+  ],
+  "arithmetic_check": "10.3 / 10.6 = 0.97 (crude ratio of rounded risks), consistent with reported RR 0.98 as empagliflozin/dapagliflozin; the inverse (dapa/empa) would be ~1.03. RD -0.2% is also empa minus dapa.",
+  "resolution_for_stage_5": "Result assessed as empagliflozin relative to dapagliflozin (per B). The labelling inconsistency is a reporting issue; passed to ROBINS as context, not as a bias judgement."
+ },
+ "derived_robins_inputs": {
+  "P1_confounders_file": "mcp-stack/05-robins/inputs/p1_confounders.json",
+  "specify_result_C4": "no_itt"
+ }
+}

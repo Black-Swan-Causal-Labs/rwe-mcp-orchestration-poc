@@ -1,0 +1,559 @@
+{
+ "call": {
+  "index": 0,
+  "label": "validate_engine",
+  "tool": "validate_engine",
+  "purpose": "engine trust check before relying on results",
+  "arguments": {
+   "suite": "all"
+  },
+  "at": "2026-12-10T02:02:27.187114+00:00",
+  "isError": false,
+  "structured_present": false,
+  "elapsed_ms": 9
+ },
+ "arguments": {
+  "suite": "all"
+ },
+ "response": {
+  "passed": 35,
+  "total": 35,
+  "all_pass": true,
+  "results": [
+   {
+    "id": "T01",
+    "name": "Full Mediation (X → M → Y)",
+    "category": "Mediation",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    },
+    "got": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    }
+   },
+   {
+    "id": "T02",
+    "name": "Classic Confounding",
+    "category": "Confounding",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 1,
+     "adjSets": [
+      [
+       "C"
+      ]
+     ]
+    },
+    "got": {
+     "backdoorCount": 1,
+     "adjSets": [
+      [
+       "C"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "T03",
+    "name": "Pure Fork / Spurious Association",
+    "category": "Confounding",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 1,
+     "adjSets": [
+      [
+       "C"
+      ]
+     ]
+    },
+    "got": {
+     "backdoorCount": 1,
+     "adjSets": [
+      [
+       "C"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "T04",
+    "name": "Simple Collider",
+    "category": "Collider",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    },
+    "got": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    }
+   },
+   {
+    "id": "T05",
+    "name": "M-Bias",
+    "category": "M-Bias",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    },
+    "got": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    }
+   },
+   {
+    "id": "T06",
+    "name": "Instrumental Variable",
+    "category": "Instruments",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 1,
+     "adjSets": [],
+     "noAdjPossible": true
+    },
+    "got": {
+     "backdoorCount": 1,
+     "adjSets": []
+    }
+   },
+   {
+    "id": "T07",
+    "name": "Two Confounders",
+    "category": "Confounding",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 2,
+     "adjSets": [
+      [
+       "C1",
+       "C2"
+      ]
+     ]
+    },
+    "got": {
+     "backdoorCount": 2,
+     "adjSets": [
+      [
+       "C1",
+       "C2"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "T08",
+    "name": "Mediation with Confounder of Mediator",
+    "category": "Mediation",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    },
+    "got": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    }
+   },
+   {
+    "id": "T09",
+    "name": "Selection Bias Structure",
+    "category": "Selection Bias",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    },
+    "got": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    }
+   },
+   {
+    "id": "T10",
+    "name": "Frontdoor Criterion",
+    "category": "Frontdoor",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 1,
+     "adjSets": [],
+     "noAdjPossible": true
+    },
+    "got": {
+     "backdoorCount": 1,
+     "adjSets": []
+    }
+   },
+   {
+    "id": "T11",
+    "name": "Descendant of Exposure (Over-adjustment)",
+    "category": "Over-adjustment",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 1,
+     "adjSets": [
+      [
+       "C"
+      ]
+     ]
+    },
+    "got": {
+     "backdoorCount": 1,
+     "adjSets": [
+      [
+       "C"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "T12",
+    "name": "Competing Adjustment Sets",
+    "category": "Confounding",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 3,
+     "adjSets": [
+      [
+       "C1",
+       "C2"
+      ]
+     ]
+    },
+    "got": {
+     "backdoorCount": 3,
+     "adjSets": [
+      [
+       "C1",
+       "C2"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "T13",
+    "name": "Collider Descendant Opens Path",
+    "category": "Collider",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    },
+    "got": {
+     "backdoorCount": 0,
+     "adjSets": [
+      []
+     ]
+    }
+   },
+   {
+    "id": "T14",
+    "name": "Time-Varying Confounding",
+    "category": "Time-Varying",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 2,
+     "adjSets": [
+      [
+       "L"
+      ]
+     ]
+    },
+    "got": {
+     "backdoorCount": 2,
+     "adjSets": [
+      [
+       "L"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "T15",
+    "name": "Proxy / Surrogate Confounder",
+    "category": "Confounding",
+    "pass": true,
+    "expected": {
+     "backdoorCount": 1,
+     "adjSets": [],
+     "noAdjPossible": true
+    },
+    "got": {
+     "backdoorCount": 1,
+     "adjSets": []
+    }
+   },
+   {
+    "id": "EM01",
+    "name": "Direct (Baseline)",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "direct"
+    ],
+    "got": [
+     "direct"
+    ]
+   },
+   {
+    "id": "EM02",
+    "name": "Direct with Confounder",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "direct"
+    ],
+    "got": [
+     "direct"
+    ]
+   },
+   {
+    "id": "EM03",
+    "name": "Direct with Mediator Chain",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "direct"
+    ],
+    "got": [
+     "direct"
+    ]
+   },
+   {
+    "id": "EM04",
+    "name": "Direct with IV Structure",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "direct"
+    ],
+    "got": [
+     "direct"
+    ]
+   },
+   {
+    "id": "EM05",
+    "name": "Direct with Multiple Confounders",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "direct"
+    ],
+    "got": [
+     "direct"
+    ]
+   },
+   {
+    "id": "EM06",
+    "name": "Indirect via Mediator",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "indirect"
+    ],
+    "got": [
+     "indirect"
+    ]
+   },
+   {
+    "id": "EM07",
+    "name": "Indirect Two-Step to Mediator",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "indirect"
+    ],
+    "got": [
+     "indirect"
+    ]
+   },
+   {
+    "id": "EM08",
+    "name": "Indirect with Multiple Mediators",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "indirect"
+    ],
+    "got": [
+     "indirect"
+    ]
+   },
+   {
+    "id": "EM09",
+    "name": "Indirect via Long Mediation Path",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "indirect"
+    ],
+    "got": [
+     "indirect"
+    ]
+   },
+   {
+    "id": "EM10",
+    "name": "Indirect via Intermediate",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "indirect"
+    ],
+    "got": [
+     "indirect"
+    ]
+   },
+   {
+    "id": "EM11",
+    "name": "Proxy (Simple)",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "proxy"
+    ],
+    "got": [
+     "proxy"
+    ]
+   },
+   {
+    "id": "EM12",
+    "name": "Proxy with Multiple Descendants",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "proxy"
+    ],
+    "got": [
+     "proxy"
+    ]
+   },
+   {
+    "id": "EM13",
+    "name": "Proxy with Confounding",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "proxy"
+    ],
+    "got": [
+     "proxy"
+    ]
+   },
+   {
+    "id": "EM14",
+    "name": "Proxy with IV Structure",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "proxy"
+    ],
+    "got": [
+     "proxy"
+    ]
+   },
+   {
+    "id": "EM15",
+    "name": "Common Cause (Simple)",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "common-cause"
+    ],
+    "got": [
+     "common-cause"
+    ]
+   },
+   {
+    "id": "EM16",
+    "name": "Common Cause with Mediator",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "common-cause"
+    ],
+    "got": [
+     "common-cause"
+    ]
+   },
+   {
+    "id": "EM17",
+    "name": "Common Cause (Two-Step)",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "common-cause"
+    ],
+    "got": [
+     "common-cause"
+    ]
+   },
+   {
+    "id": "EM18",
+    "name": "Pure Interaction (Weinberg)",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "pure-interaction"
+    ],
+    "got": [
+     "pure-interaction"
+    ]
+   },
+   {
+    "id": "EM19",
+    "name": "Pure Interaction with Mediator",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "pure-interaction"
+    ],
+    "got": [
+     "pure-interaction"
+    ]
+   },
+   {
+    "id": "EM20",
+    "name": "Pure Interaction with Confounder",
+    "category": "Effect Modification",
+    "pass": true,
+    "expected": [
+     "pure-interaction"
+    ],
+    "got": [
+     "pure-interaction"
+    ]
+   }
+  ],
+  "engine_version": "0.3.0+ba5488d",
+  "reference_implementations": [
+   "Pearl 2009",
+   "dagitty (Textor et al. 2016)"
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "domain": 4,
+ "answers": [
+  {
+   "question": "4.1",
+   "response": "Y",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Treatment strategy is defined from the first redeemed SGLT2i prescription in the nationwide Prescription Registry, so assignment is known for every eligible initiator.",
+   "quotes": [
+    "[verbatim excerpt omitted here (14 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+    "[verbatim excerpt omitted here (18 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+   ]
+  },
+  {
+   "question": "4.2",
+   "response": "Y",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "UTI is ascertained from nationwide linked registries and the authors state complete follow-up; emigration is the only loss and is censored.",
+   "quotes": [
+    "[verbatim excerpt omitted here (18 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+    "[verbatim excerpt omitted here (24 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+   ]
+  },
+  {
+   "question": "4.3",
+   "response": "PY",
+   "evidence_mode": "reviewer_prior",
+   "rationale": "12 of 14 P1 nodes are registry diagnoses, prescriptions or demographics, complete by construction. Only HbA1c (1.9% empa vs 3.2% dapa missing) and eGFR (1.5% vs 2.5%) have missing values (crude Table 1), so about 97-98% complete, within the 'nearly all' threshold though mildly differential.",
+   "prior_ref": "P1 items 'HbA1c: HbA1c category (<6.5, 6.5-7.4, >=7.5, missing)' and 'eGFR: eGFR category (<45, 45-59, 60-89, >=90, missing)'; all other P1 items are registry-derived with no reported missingness"
+  }
+ ],
+ "support": "Treatment assignment comes from the nationwide Prescription Registry and the 1-year UTI outcome from nationwide patient and prescription registries, which the authors say ensured complete follow-up; emigration is censored. Most P1 confounders are registry-derived and complete by construction. HbA1c is missing for 1.9% of empagliflozin and 3.2% of dapagliflozin initiators, and eGFR for 1.5% and 2.5% (crude Table 1); these people were kept with a 'missing' category rather than dropped. With about 97-98% complete data on every P1 confounder, confounder data were judged reasonably complete (PY), so 4.4 onward is not reached.",
+ "direction_of_bias": "Unpredictable, probably negligible (small, mildly differential missingness in HbA1c and eGFR only)",
+ "scorer_notes": "4.3 is decisive and reviewer_prior; PN is defensible, and then the path would be 4.4 PN, 4.7 N, 4.10 WN, 4.11 PN. Methods say 'Complete case analysis was conducted.' while Table 1 keeps missing categories (reporting inconsistency)."
+}

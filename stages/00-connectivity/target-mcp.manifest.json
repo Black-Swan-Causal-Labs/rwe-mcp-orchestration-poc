@@ -1,0 +1,1104 @@
+{
+ "server": "target-mcp",
+ "checked_at": "2026-12-10T01:40Z",
+ "status": "CONNECTED",
+ "transport": "stdio",
+ "sandbox": "Claude cloud container (linux, python 3.13.18, node 22.23.5)",
+ "repo": "https://github.com/Black-Swan-Causal-Labs/target-mcp",
+ "commit": "88f44bc7dd4475beb015583e94b0ff17fa464611",
+ "commit_date": "2026-08-22",
+ "package_version": "0.2.0 (pyproject + server.json)",
+ "spec_version": "target-0.1.0 (39 leaf subitems from 21 TARGET items; E&E status pending)",
+ "setup": [
+  "git clone https://github.com/Black-Swan-Causal-Labs/target-mcp $MCP_HOME/target-mcp",
+  "git -C $MCP_HOME/target-mcp checkout 88f44bc7dd4475beb015583e94b0ff17fa464611",
+  "cd $MCP_HOME/target-mcp && python3 -m venv .venv && .venv/bin/pip install -e ."
+ ],
+ "launch": {
+  "command": "$MCP_HOME/target-mcp/.venv/bin/python",
+  "args": [
+   "-m",
+   "target_mcp.server"
+  ],
+  "cwd": "$MCP_HOME/target-mcp"
+ },
+ "notes": [
+  "serverInfo.version reports the FastMCP SDK version (1.30.0), not the package version.",
+  "Scaffold mode (default): server returns prompt+schema, the calling agent scores, server validates evidence spans. Judge mode needs ANTHROPIC_API_KEY (not set here).",
+  "parse_pmcid fetches from Europe PMC (www.ebi.ac.uk), which is BLOCKED by this sandbox's network policy. Use parse_manuscript with full text instead.",
+  "State (text_sha256 cache) is in-process: parse -> assess -> submit -> render must run in one server session."
+ ],
+ "protocol_version": "2025-11-25",
+ "server_info": {
+  "name": "target-checklist",
+  "version": "1.30.0"
+ },
+ "initialize_ms": 913,
+ "server_instructions": "Operationalized TARGET reporting guideline (Cashin et al., JAMA/BMJ 2025) for reviewing whether an observational target-trial-emulation study reports what the checklist requires. Primary flow to review a publication: parse_manuscript (pass the manuscript TEXT, or a PMCID via parse_pmcid; file paths must be readable on THIS server's host, not the agent's) -> assess_manuscript (mode='scaffold' default: it returns the assessment prompt for YOU to run) -> submit_scaffold_verdicts (to validate your verdicts; it returns the finished, provenance-STAMPED deliverable inline in `report` — HTML by default; other formats via report_formats or the render tools. That stamped render is the ARTIFACT OF RECORD: present it as the completed checklist. Do NOT hand-build your own checklist document — it lacks the stamp and cannot be verified. render_checklist / render_checklist_docx / render_checklist_html re-render the same stamped artifact on demand.) Supplements matter: TTE methods (estimand, identifying assumptions) often live in supplementary material, so pass the supplement to parse_manuscript when you have it, or those leaves read not_reported when they were merely in an un-ingested appendix. get_checklist introspects the encoded spec but is OPTIONAL in the review flow — assess_manuscript already embeds the rubric, so don't fetch both. render_checklist_docx returns the .docx bytes as base64 for retrieval (its server-side file path is not the caller's filesystem). (parse_pmcid and assess_manuscript mode='judge' exist for headless corpus/batch runs, not the interactive review case.)",
+ "tool_count": 11,
+ "tools": [
+  {
+   "name": "get_checklist",
+   "description": "Return the encoded TARGET checklist spec: 39 scoreable leaf subitems\n(grouped into the 21 published items) with intent, assessor notes,\nsignal terms, pairing links, and applicability rules. Pass a version id to\npin; omit for the current default.\n\nOPTIONAL in the review flow — introspection only. assess_manuscript already\nembeds the full per-leaf rubric (intents + verdict boundaries) in the prompt\nit returns, so calling both get_checklist and assess_manuscript for the same\nreview duplicates the rubric payload. Use this when you want to inspect the\nspec on its own, not as a required step before assessing.",
+   "inputSchema": {
+    "properties": {
+     "version": {
+      "default": "target-0.1.0",
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "title": "get_checklistArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "available_versions": {
+      "default": null,
+      "items": {},
+      "title": "Available Versions",
+      "type": "array"
+     },
+     "guideline_scope": {
+      "default": null,
+      "title": "Guideline Scope",
+      "type": "string"
+     },
+     "e_e_status": {
+      "default": null,
+      "title": "E E Status",
+      "type": "string"
+     },
+     "verdict_vocabulary": {
+      "default": null,
+      "items": {},
+      "title": "Verdict Vocabulary",
+      "type": "array"
+     },
+     "evidence_policy": {
+      "default": null,
+      "title": "Evidence Policy",
+      "type": "string"
+     },
+     "leaf_count": {
+      "default": null,
+      "title": "Leaf Count",
+      "type": "integer"
+     },
+     "items": {
+      "default": null,
+      "items": {},
+      "title": "Items",
+      "type": "array"
+     }
+    },
+    "title": "ChecklistDoc",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "parse_manuscript",
+   "description": "PRIMARY entry point: parse a manuscript into a SectionMap with\ncharacter-offset, source-tagged section spans.\n\nPASS `citation=`: the manuscript's full bibliographic reference in APA style\n(authors, year, title, journal, volume(issue), pages, DOI). It is carried\ninto the assessment and displayed on every rendered checklist so the\nassessed publication is unambiguous — without it, renders can only show the\nshort manuscript_id. You have the paper in hand; format the reference from\nits title page.\n\n`document` is EITHER the raw manuscript text OR a file path — but the path\nmust be readable on the SERVER host. If you are an agent whose uploaded files\nlive on your own filesystem (a mounted upload dir, a sandbox), the server\ncannot see them: paste the manuscript TEXT instead, or use parse_pmcid for an\nopen-access PMCID. Reach for a file path only when the file is on the same\nhost as this server (server-local/batch use). A path-looking string that the\nserver can't find raises rather than being silently ingested as its own text.\n\n`supplements` is a list of server-readable file paths (PDF/docx/text) to\nmerge as supplementary material — PASS IT WHEN YOU HAVE IT: TTE methods\n(estimand, identifying assumptions) frequently live in a supplementary\nprotocol table, and without a supplement the verdicts on those leaves come\nback not_reported when the content was merely in an un-ingested appendix.\nWhen supplements are provided, supplement_status defaults to 'user_provided'.\nPass supplement_status='none_exists' to assert the article has no supplement.\n`section_hints` is a LAST RESORT for a section the detector cannot find:\n{'introduction': 6543} splits whatever section contains that character\noffset. Some journals print no heading for a section (an introduction that\nsimply follows the abstract) and interpose prose — a lay-summary box — that\nno structural rule can tell apart from the section itself; check the\nwarnings for 'may have swallowed an unheaded introduction'. A hint never\nedits the text, so `text_sha256` is unchanged and a hinted parse is the same\ndocument; the hinted section carries an empty heading because the paper\nprints none. Only supply an offset you established by READING the paper, and\nexpect an error rather than silence if the hint cannot be applied.\n\nReturns source-tagged section boundaries, protocol-table and flow-diagram\ndetection over the combined text, supplement_status, and the text hash used\nto key later calls.",
+   "inputSchema": {
+    "properties": {
+     "document": {
+      "title": "Document",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "supplements": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Supplements"
+     },
+     "supplement_status": {
+      "default": "",
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "citation": {
+      "default": "",
+      "title": "Citation",
+      "type": "string"
+     },
+     "section_hints": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "integer"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Section Hints"
+     }
+    },
+    "required": [
+     "document"
+    ],
+    "title": "parse_manuscriptArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "source": {
+      "default": null,
+      "title": "Source",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "extractor_version": {
+      "default": null,
+      "title": "Extractor Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "full_text": {
+      "default": null,
+      "title": "Full Text",
+      "type": "string"
+     },
+     "sections": {
+      "default": null,
+      "items": {},
+      "title": "Sections",
+      "type": "array"
+     },
+     "n_pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "N Pages"
+     },
+     "protocol_table_detected": {
+      "default": null,
+      "title": "Protocol Table Detected",
+      "type": "boolean"
+     },
+     "flow_diagram_detected": {
+      "default": null,
+      "title": "Flow Diagram Detected",
+      "type": "boolean"
+     },
+     "warnings": {
+      "default": null,
+      "items": {},
+      "title": "Warnings",
+      "type": "array"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "documents": {
+      "default": null,
+      "items": {},
+      "title": "Documents",
+      "type": "array"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     }
+    },
+    "title": "SectionMapSummary",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "parse_pmcid",
+   "description": "CONVENIENCE / BATCH entry point: retrieve an open-access article from\nEurope PMC by PMCID and parse it. Reach for this in the corpus/batch case\n(no file in hand) or to auto-fetch an open-access paper's supplement; for a\nsingle manuscript you were given, use parse_manuscript instead. Fetches JATS\nmain text plus (if available) PMC-hosted supplementary files, merged into\none source-tagged SectionMap. supplement_status is 'retrieved' when a\nsupplement was obtained, else 'not_retrieved' (a supplement may still exist\non the publisher site; absence of retrieval is not proof of absence).\nRaises if no open-access full text is available. Returns the same summary\nas parse_manuscript, including the text hash for assess_manuscript.\nAn APA-style `citation` is auto-built from the article's JATS metadata and\ndisplayed on every rendered checklist; pass citation= to override it (e.g.\nwhen the auto-built reference is incomplete).",
+   "inputSchema": {
+    "properties": {
+     "pmcid": {
+      "title": "Pmcid",
+      "type": "string"
+     },
+     "include_supplements": {
+      "default": true,
+      "title": "Include Supplements",
+      "type": "boolean"
+     },
+     "citation": {
+      "default": "",
+      "title": "Citation",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pmcid"
+    ],
+    "title": "parse_pmcidArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "source": {
+      "default": null,
+      "title": "Source",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "extractor_version": {
+      "default": null,
+      "title": "Extractor Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "full_text": {
+      "default": null,
+      "title": "Full Text",
+      "type": "string"
+     },
+     "sections": {
+      "default": null,
+      "items": {},
+      "title": "Sections",
+      "type": "array"
+     },
+     "n_pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "N Pages"
+     },
+     "protocol_table_detected": {
+      "default": null,
+      "title": "Protocol Table Detected",
+      "type": "boolean"
+     },
+     "flow_diagram_detected": {
+      "default": null,
+      "title": "Flow Diagram Detected",
+      "type": "boolean"
+     },
+     "warnings": {
+      "default": null,
+      "items": {},
+      "title": "Warnings",
+      "type": "array"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "documents": {
+      "default": null,
+      "items": {},
+      "title": "Documents",
+      "type": "array"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     }
+    },
+    "title": "SectionMapSummary",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "assess_manuscript",
+   "description": "Assess a manuscript against all applicable TARGET leaves in one batched\npass. `document` is a path, raw text, or a text_sha256 returned by\nparse_manuscript.\n\nmode='scaffold' (default) is the path for reviewing a publication: you are\nthe LLM in the loop, so the server returns the exact assessment prompt, the\ntool schema, and a prompt hash for YOU to execute — read the manuscript\nagainst the rubric, produce the verdicts, then call submit_scaffold_verdicts\nto validate them and get the stamped result (evidence resolved to spans,\nprovenance, ready for render_checklist).\n\nmode='judge' is for the headless/batch case where no LLM is in the loop\n(e.g. a corpus run). The server makes its own pinned-model API call\n(requires ANTHROPIC_API_KEY) so scoring is reproducible and caller-\nindependent, and returns the full verdict matrix directly. Overkill when an\nagent is already reviewing the paper interactively.",
+   "inputSchema": {
+    "properties": {
+     "document": {
+      "title": "Document",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "spec_version": {
+      "default": "target-0.1.0",
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "mode": {
+      "default": "scaffold",
+      "title": "Mode",
+      "type": "string"
+     },
+     "model": {
+      "default": "claude-sonnet-5",
+      "title": "Model",
+      "type": "string"
+     }
+    },
+    "required": [
+     "document"
+    ],
+    "title": "assess_manuscriptArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "additionalProperties": true,
+    "title": "assess_manuscriptDictOutput",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "submit_scaffold_verdicts",
+   "description": "Scaffold-mode completion: validate verdicts produced by the calling\nagent (leaf coverage, verdict vocabulary, mandatory verbatim evidence quotes\nresolved to spans) and return the stamped assessment TOGETHER WITH the\nfinished, rendered deliverable. `items` is the verdict array from the forced\ntool call — one object per leaf with `id`, `verdict`, `confidence`,\n`rationale`, and (for reported/partial) `evidence_quotes`.\n\nTHE ARTIFACT OF RECORD is in the returned `report` (by default the HTML\nform), carrying a provenance `stamp` bound to the ingested text and prompt.\nThat stamped render is the ONLY canonical output — present it as the\ncompleted checklist. Need another format? Do NOT hand-assemble one: call\nrender_checklist (markdown) or render_checklist_docx (.docx bytes) to\nre-render the same stamped artifact, or pass report_formats (any of\n'html', 'markdown', 'docx') to include them here. The default is HTML only\nbecause every extra format flows through your context window. The `items`\nverdicts are an intermediate object; do NOT hand-assemble your own checklist\ndocument and present it as the assessment, because it will lack the stamp\nand cannot be verified. You MAY additionally write an analytic memo\n(prioritized gaps, an estimand-first reading), but label it as commentary\nand cite the stamp — never let it stand in for, or inherit the authority\nof, the stamped form.\n\nSet render=false to skip rendering (verdicts only). The parse cache does not\nsurvive a server restart; if `text_sha256` is no longer cached, pass\n`document` (the same path or text) to re-parse transparently.",
+   "inputSchema": {
+    "properties": {
+     "text_sha256": {
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "items": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "spec_version": {
+      "default": "target-0.1.0",
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "model": {
+      "default": "unspecified",
+      "title": "Model",
+      "type": "string"
+     },
+     "document": {
+      "default": "",
+      "title": "Document",
+      "type": "string"
+     },
+     "render": {
+      "default": true,
+      "title": "Render",
+      "type": "boolean"
+     },
+     "report_formats": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Report Formats"
+     }
+    },
+    "required": [
+     "text_sha256",
+     "items"
+    ],
+    "title": "submit_scaffold_verdictsArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "mode": {
+      "default": null,
+      "title": "Mode",
+      "type": "string"
+     },
+     "model": {
+      "default": null,
+      "title": "Model",
+      "type": "string"
+     },
+     "temperature": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Temperature"
+     },
+     "prompt_hash": {
+      "default": null,
+      "title": "Prompt Hash",
+      "type": "string"
+     },
+     "prompt_template_version": {
+      "default": null,
+      "title": "Prompt Template Version",
+      "type": "string"
+     },
+     "extractor_version": {
+      "default": null,
+      "title": "Extractor Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "assessed_at": {
+      "default": null,
+      "title": "Assessed At",
+      "type": "string"
+     },
+     "full_text_available": {
+      "default": null,
+      "title": "Full Text Available",
+      "type": "boolean"
+     },
+     "excluded_leaves": {
+      "default": null,
+      "items": {},
+      "title": "Excluded Leaves",
+      "type": "array"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "documents": {
+      "default": null,
+      "items": {},
+      "title": "Documents",
+      "type": "array"
+     },
+     "items": {
+      "default": null,
+      "items": {},
+      "title": "Items",
+      "type": "array"
+     },
+     "section_rollups": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Section Rollups",
+      "type": "object"
+     },
+     "unresolved_evidence_leaves": {
+      "default": null,
+      "items": {},
+      "title": "Unresolved Evidence Leaves",
+      "type": "array"
+     },
+     "usage": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Usage"
+     },
+     "report": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Report"
+     }
+    },
+    "title": "AssessmentResult",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "render_checklist",
+   "description": "Render a finalized assessment as the completed TARGET checklist form: the\n21 published items (39 leaf rows, in checklist order) with the published\nitem wording and a Location-reported column derived from the resolved\nevidence spans. The default enriched view adds, per leaf, the instrument's\nverdict and the verbatim evidence quote that justifies the location;\nview='official' strips to the published form's columns (Item / Checklist\nitem / Location reported). Returns structured rows, a completeness tally, and\na ready-to-display Markdown table. Pass either a full `assessment` object or\nthe `manuscript_id` of one assessed earlier this session. This is a pure\nprojection — no re-scoring.",
+   "inputSchema": {
+    "properties": {
+     "assessment": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Assessment"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "view": {
+      "default": "enriched",
+      "title": "View",
+      "type": "string"
+     }
+    },
+    "title": "render_checklistArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "view": {
+      "default": null,
+      "title": "View",
+      "type": "string"
+     },
+     "generated_from": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Generated From",
+      "type": "object"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "provenance": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Provenance",
+      "type": "object"
+     },
+     "completeness": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Completeness",
+      "type": "object"
+     },
+     "rows": {
+      "default": null,
+      "items": {},
+      "title": "Rows",
+      "type": "array"
+     },
+     "markdown": {
+      "default": null,
+      "title": "Markdown",
+      "type": "string"
+     },
+     "html": {
+      "default": null,
+      "title": "Html",
+      "type": "string"
+     },
+     "attribution": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Attribution",
+      "type": "object"
+     }
+    },
+    "title": "ChecklistReport",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "render_checklist_docx",
+   "description": "Write the completed TARGET checklist to a Word (.docx) file and return it.\nSame content as render_checklist (published item wording + a Location-reported\ncolumn from the resolved evidence spans; enriched view adds verdict and\nevidence), serialized as a submission-ready landscape table, one per\nmanuscript section. Pass a full `assessment` object or the `manuscript_id` of\none assessed this session. view='official' strips to the published form's\nthree columns.\n\nRETRIEVING THE FILE: the return carries the document bytes as base64 in\n`content_base64` (with `content_type` and `filename`) — decode and save these\nto get the deliverable. The file is ALSO written to `path` on the server host,\nbut that filesystem is not the caller's: if you are an agent whose files live\nelsewhere, use `content_base64`, not `path`. `path` defaults to a writable\ntemp dir and is only directly useful for server-local/batch runs.\n\nlogo=True heads the document with the published TARGET banner, but ONLY on\nview='official' (the author's self-report form); on the enriched view it is\nignored and the returned `logo_applied` is False, because the official mark on\na machine-generated assessment would imply an endorsement the instrument does\nnot carry. Default off.",
+   "inputSchema": {
+    "properties": {
+     "path": {
+      "default": "",
+      "title": "Path",
+      "type": "string"
+     },
+     "assessment": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Assessment"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "view": {
+      "default": "enriched",
+      "title": "View",
+      "type": "string"
+     },
+     "logo": {
+      "default": false,
+      "title": "Logo",
+      "type": "boolean"
+     }
+    },
+    "title": "render_checklist_docxArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "path": {
+      "default": null,
+      "title": "Path",
+      "type": "string"
+     },
+     "view": {
+      "default": null,
+      "title": "View",
+      "type": "string"
+     },
+     "n_rows": {
+      "default": null,
+      "title": "N Rows",
+      "type": "integer"
+     },
+     "bytes": {
+      "default": null,
+      "title": "Bytes",
+      "type": "integer"
+     },
+     "logo_applied": {
+      "default": null,
+      "title": "Logo Applied",
+      "type": "boolean"
+     },
+     "content_base64": {
+      "default": null,
+      "title": "Content Base64",
+      "type": "string"
+     },
+     "content_type": {
+      "default": null,
+      "title": "Content Type",
+      "type": "string"
+     },
+     "filename": {
+      "default": null,
+      "title": "Filename",
+      "type": "string"
+     }
+    },
+    "title": "ChecklistDocx",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "render_checklist_html",
+   "description": "Render the completed TARGET checklist as a self-contained HTML page —\nsame content as render_checklist, styled to the Black Swan Causal Labs\nidentity (canvas ground, one aligned table, verdict pills), viewable in any\nbrowser on any host. Returns the HTML string in `html` (show it inline or\npublish it as an artifact) and the same bytes as base64 in `content_base64`\n(decode and save as an .html file). Carries the provenance `stamp`. Pass a\nfull `assessment` object or the `manuscript_id` of one assessed this session;\nview='official' strips to the published form's three columns.",
+   "inputSchema": {
+    "properties": {
+     "assessment": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Assessment"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "view": {
+      "default": "enriched",
+      "title": "View",
+      "type": "string"
+     }
+    },
+    "title": "render_checklist_htmlArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "view": {
+      "default": null,
+      "title": "View",
+      "type": "string"
+     },
+     "html": {
+      "default": null,
+      "title": "Html",
+      "type": "string"
+     },
+     "content_base64": {
+      "default": null,
+      "title": "Content Base64",
+      "type": "string"
+     },
+     "content_type": {
+      "default": null,
+      "title": "Content Type",
+      "type": "string"
+     },
+     "filename": {
+      "default": null,
+      "title": "Filename",
+      "type": "string"
+     },
+     "provenance": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Provenance",
+      "type": "object"
+     }
+    },
+    "title": "ChecklistHtml",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "aggregate_corpus",
+   "description": "Roll up many assessments into per-item completeness rates plus coverage\ndenominators (supplement-retrieval status, full-text availability, evidence-\nresolution rate). Pass an array of assessment objects as `assessments`, or\nuse_session=true to aggregate every assessment produced this session. The\ncompleteness rates are only as valid as the sample and are not yet\ngold-standard calibrated.",
+   "inputSchema": {
+    "properties": {
+     "assessments": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Assessments"
+     },
+     "use_session": {
+      "default": false,
+      "title": "Use Session",
+      "type": "boolean"
+     }
+    },
+    "title": "aggregate_corpusArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "n_papers": {
+      "default": null,
+      "title": "N Papers",
+      "type": "integer"
+     },
+     "coverage": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Coverage",
+      "type": "object"
+     },
+     "per_leaf": {
+      "default": null,
+      "items": {},
+      "title": "Per Leaf",
+      "type": "array"
+     },
+     "lowest_reported_leaves": {
+      "default": null,
+      "items": {},
+      "title": "Lowest Reported Leaves",
+      "type": "array"
+     },
+     "note": {
+      "default": null,
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "title": "CorpusSummary",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "build_coding_sheet",
+   "description": "Emit blank per-paper coding sheets for human gold-standard coding: one\nrow per applicable leaf with its intent and verdict boundaries and empty\nverdict/evidence/note fields. blind=true (default) withholds the\ninstrument's verdict so coders are not anchored — use blind coding for the\nprimary reference standard. Pass `assessments` or use_session=true.",
+   "inputSchema": {
+    "properties": {
+     "assessments": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Assessments"
+     },
+     "use_session": {
+      "default": false,
+      "title": "Use Session",
+      "type": "boolean"
+     },
+     "blind": {
+      "default": true,
+      "title": "Blind",
+      "type": "boolean"
+     }
+    },
+    "title": "build_coding_sheetArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Result",
+      "type": "array"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "title": "build_coding_sheetOutput",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "validate_against_gold",
+   "description": "Compute per-leaf agreement between instrument assessments and human\ngold-standard codings: raw agreement, Cohen's kappa, Gwet's AC1, and binary\n(reported-vs-rest) sensitivity/specificity with the human coding as the\nreference standard, plus a span-keyed disagreement list for adjudication.\nAgreement is reported PER LEAF; the pooled figure is orientation only. Both\narguments are arrays of assessment/coding objects sharing manuscript ids and\nspec version.",
+   "inputSchema": {
+    "properties": {
+     "instrument": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Instrument",
+      "type": "array"
+     },
+     "human_codings": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Human Codings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "instrument",
+     "human_codings"
+    ],
+    "title": "validate_against_goldArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "papers_compared": {
+      "default": null,
+      "items": {},
+      "title": "Papers Compared",
+      "type": "array"
+     },
+     "n_papers": {
+      "default": null,
+      "title": "N Papers",
+      "type": "integer"
+     },
+     "leaves_with_data": {
+      "default": null,
+      "title": "Leaves With Data",
+      "type": "integer"
+     },
+     "per_leaf": {
+      "default": null,
+      "items": {},
+      "title": "Per Leaf",
+      "type": "array"
+     },
+     "pooled_binary_reported": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pooled Binary Reported"
+     },
+     "pooled_raw_agreement": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pooled Raw Agreement"
+     },
+     "disagreements": {
+      "default": null,
+      "items": {},
+      "title": "Disagreements",
+      "type": "array"
+     },
+     "n_disagreements": {
+      "default": null,
+      "title": "N Disagreements",
+      "type": "integer"
+     }
+    },
+    "title": "ValidationResult",
+    "type": "object"
+   },
+   "annotations": null
+  }
+ ],
+ "smoke_calls": [
+  {
+   "tool": "get_checklist",
+   "arguments": {},
+   "isError": false,
+   "elapsed_ms": 74,
+   "response_chars": 46415
+  }
+ ],
+ "raw_probe": "raw/target-mcp.probe.json"
+}

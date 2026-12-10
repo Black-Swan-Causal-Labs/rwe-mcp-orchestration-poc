@@ -1,0 +1,23 @@
+{
+ "status": "ok",
+ "response-date": "2026-12-09 20:48:21",
+ "request": {
+  "warnings": [],
+  "format": "json",
+  "idtype": "pmid",
+  "ids": [
+   "42236297"
+  ],
+  "tool": "pubmed-mcp-server",
+  "versions": "no",
+  "showaiid": "no"
+ },
+ "records": [
+  {
+   "pmcid": "PMC13341337",
+   "pmid": "42236297",
+   "doi": "10.1111/dom.70937",
+   "requested-id": "42236297"
+  }
+ ]
+}

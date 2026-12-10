@@ -1,0 +1,51 @@
+dag {
+  SGLT2i_Empa [exposure]
+  UTI_1y [outcome]
+  BMI [latent]
+  Lifestyle [latent]
+  SES [latent]
+  Hygiene [latent]
+  Age -> SGLT2i_Empa
+  Age -> UTI_1y
+  Sex -> SGLT2i_Empa
+  Sex -> UTI_1y
+  CalendarYear -> SGLT2i_Empa
+  CalendarYear -> UTI_1y
+  DiabetesDuration -> SGLT2i_Empa
+  DiabetesDuration -> UTI_1y
+  DiabetesComplications -> SGLT2i_Empa
+  DiabetesComplications -> UTI_1y
+  GlucoseLoweringTx -> SGLT2i_Empa
+  GlucoseLoweringTx -> UTI_1y
+  HbA1c -> SGLT2i_Empa
+  HbA1c -> UTI_1y
+  eGFR -> SGLT2i_Empa
+  eGFR -> UTI_1y
+  PriorUrogenitalInfection -> SGLT2i_Empa
+  PriorUrogenitalInfection -> UTI_1y
+  UrogenitalPathology_Surgery -> SGLT2i_Empa
+  UrogenitalPathology_Surgery -> UTI_1y
+  Comorbidities -> SGLT2i_Empa
+  Comorbidities -> UTI_1y
+  Comedications -> SGLT2i_Empa
+  Comedications -> UTI_1y
+  Frailty_HealthcareUse -> SGLT2i_Empa
+  Frailty_HealthcareUse -> UTI_1y
+  Obesity_dx -> SGLT2i_Empa
+  Obesity_dx -> UTI_1y
+  SGLT2i_Empa -> UTI_1y
+  BMI -> Obesity_dx
+  BMI -> HbA1c
+  BMI -> Comorbidities
+  BMI -> UTI_1y
+  Lifestyle -> BMI
+  Lifestyle -> Comorbidities
+  Lifestyle -> UTI_1y
+  SES -> Lifestyle
+  SES -> Hygiene
+  SES -> Comorbidities
+  SES -> Frailty_HealthcareUse
+  Hygiene -> UTI_1y
+  BMI -> SGLT2i_Empa
+  SES -> SGLT2i_Empa
+}

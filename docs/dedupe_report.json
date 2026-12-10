@@ -1,0 +1,66 @@
+{
+ "removed": [
+  {
+   "file": "02-target/TARGET_checklist.PMC13341337.docx",
+   "bytes": 49112,
+   "sha256": "60c05af7ce4b634ad675eebc3b0b3119c3e14083fe5ee817382a3330990600a7",
+   "why": "same checklist, enriched view (render_checklist_docx); call succeeded, see raw/05"
+  },
+  {
+   "file": "02-target/TARGET_checklist.PMC13341337.md",
+   "bytes": 34053,
+   "sha256": "f55ee3de2b869a46bdb552199b570317844e01b0d4aeaab7aff988ea501a83a9",
+   "why": "same stamped checklist as the .html (server render)"
+  }
+ ],
+ "pointers": 1655,
+ "base64_replaced": [
+  {
+   "file": "02-target/raw/05_render_checklist_docx.json",
+   "chars": 65484,
+   "sha256": "acfdb7d1c73b7fed3c1e02b9a870fcdda442544514eecb42ae6791395fd7cc2b"
+  },
+  {
+   "file": "05-robins/raw/13_render_report.json",
+   "chars": 58312,
+   "sha256": "7aace48f349008fc665a7c323a3097f9641a9010790445b40332956206c86184"
+  }
+ ],
+ "by_file": {
+  "01-pubmed/raw/get_article_metadata.screen20.json": 1,
+  "02-target/provenance.json": 255,
+  "02-target/raw/03_submit_scaffold_verdicts.json": 426,
+  "02-target/raw/session_log.json": 85,
+  "02-target/raw/retry/00_render_checklist.json": 170,
+  "02-target/raw/retry/01_render_checklist.json": 170,
+  "02-target/raw/retry/session_log_retry.json": 170,
+  "02-target/scaffold/submitted_verdicts.json": 85,
+  "02-target/scaffold/batches/B01.json": 8,
+  "02-target/scaffold/batches/B02.json": 9,
+  "02-target/scaffold/batches/B03.json": 10,
+  "02-target/scaffold/batches/B04.json": 9,
+  "02-target/scaffold/batches/B05.json": 11,
+  "02-target/scaffold/batches/B06.json": 6,
+  "02-target/scaffold/batches/B07.json": 7,
+  "02-target/scaffold/batches/B07_6h_rescore.json": 3,
+  "02-target/scaffold/batches/B08.json": 5,
+  "02-target/scaffold/batches/B09.json": 9,
+  "02-target/scaffold/batches/B10.json": 7,
+  "02-target/scaffold/batches/B11.json": 4,
+  "05-robins/raw/02_specify_result.json": 3,
+  "05-robins/raw/06_submit_answers_d1.json": 20,
+  "05-robins/raw/07_submit_answers_d2.json": 14,
+  "05-robins/raw/08_submit_answers_d3.json": 14,
+  "05-robins/raw/09_submit_answers_d4.json": 8,
+  "05-robins/raw/10_submit_answers_d5.json": 12,
+  "05-robins/raw/11_submit_answers_d6.json": 12,
+  "05-robins/raw/13_render_report.json": 41,
+  "05-robins/raw/session_log.json": 41,
+  "05-robins/scoring/answers/domain1.json": 10,
+  "05-robins/scoring/answers/domain2.json": 7,
+  "05-robins/scoring/answers/domain3.json": 7,
+  "05-robins/scoring/answers/domain4.json": 4,
+  "05-robins/scoring/answers/domain5.json": 6,
+  "05-robins/scoring/answers/domain6.json": 6
+ }
+}

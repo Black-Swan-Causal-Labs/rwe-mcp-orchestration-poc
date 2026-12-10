@@ -1,0 +1,38 @@
+{
+ "result_id": "UTI1y_ITT_empa_vs_dapa",
+ "domain": 5,
+ "answers": [
+  {
+   "question": "5.1",
+   "response": "PN",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "The same registry-based outcome definition and follow-up window were applied to both arms; both are SGLT2 inhibitors with the same class-level warnings, so differential detection is not expected. PN rather than N because data are passively collected.",
+   "quotes": [
+    "UTI was defined as the first occurrence of either a hospital inpatient or outpatient clinic diagnosis of nephritis, renal abscess, cystitis, urethritis or urethral abscess or as redemption of a prescription for a urinary tract‐specific antibiotic.",
+    "the sources of misclassification are unlikely to differ between initiators of the two drugs and would therefore be expected to be nondifferential"
+   ]
+  },
+  {
+   "question": "5.2",
+   "response": "Y",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Assessors are the treating clinicians who diagnose and prescribe; the target trial specification states patients and physicians were unblinded.",
+   "quotes": [
+    "Eligible individuals and treating physicians unblinded to the assigned treatment",
+    "The treatment strategies, including the dose, not blinded to study participants, investigators, or treating physicians"
+   ]
+  },
+  {
+   "question": "5.3",
+   "response": "WY",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "The outcome rests on clinician decisions and could be influenced by knowing the drug, but both arms take the same drug class with similar known UTI risk, so no strong preference is expected. Culture-before-prescribing advice and specific first-line antibiotics further limit influence.",
+   "quotes": [
+    "In Danish primary care, urine culture is generally advised before initiating antibiotics for suspected UTI in patients with Type 2 diabetes",
+    "used to treat UTI are very rarely used to treat other infections"
+   ]
+  }
+ ],
+ "support": "The 1-year UTI outcome came from the Danish National Patient Registry and the National Prescription Registry, with the same definition, sources and timing in both arms; the authors argue misclassification is non-differential. Patients and treating physicians were not blinded (Table S1), and because the outcome depends on clinicians diagnosing or prescribing, knowledge of treatment could in principle affect ascertainment. Both arms are SGLT2 inhibitors with the same class-level warnings, so differential monitoring is unlikely, and culture-before-prescribing guidance and specific antibiotics limit the scope further. Under-capture of milder or primary-care-only episodes affects both arms and would tend toward the null.",
+ "direction_of_bias": "Unpredictable; any non-differential misclassification would tend toward the null"
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "tool": "render_checklist",
+  "arguments": {
+   "assessment": "@json:$WORKDIR/assessment.json",
+   "view": "official"
+  }
+ },
+ {
+  "tool": "render_checklist",
+  "arguments": {
+   "assessment": "@json:$WORKDIR/assessment.json",
+   "view": "enriched"
+  }
+ }
+]

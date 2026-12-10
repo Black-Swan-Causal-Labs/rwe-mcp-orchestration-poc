@@ -1,0 +1,128 @@
+{
+ "per_stage": [
+  {
+   "stage": "0 connectivity",
+   "server": "target-mcp",
+   "source": "00-connectivity/raw/target-mcp.probe.json",
+   "calls": 1,
+   "ok": 1,
+   "errors": 0,
+   "server_ms": 74,
+   "tools_listed": 11,
+   "initialize_ms": 913,
+   "protocol": "2025-11-25"
+  },
+  {
+   "stage": "0 connectivity",
+   "server": "dagstudio-mcp",
+   "source": "00-connectivity/raw/dagstudio-mcp.probe.json",
+   "calls": 3,
+   "ok": 3,
+   "errors": 0,
+   "server_ms": 14,
+   "tools_listed": 9,
+   "initialize_ms": 185,
+   "protocol": "2025-11-25"
+  },
+  {
+   "stage": "0 connectivity",
+   "server": "robins-i-mcp",
+   "source": "00-connectivity/raw/robins-i-mcp.probe.json",
+   "calls": 1,
+   "ok": 1,
+   "errors": 0,
+   "server_ms": 87,
+   "tools_listed": 9,
+   "initialize_ms": 939,
+   "protocol": "2025-11-25"
+  },
+  {
+   "stage": "1 PubMed",
+   "server": "PubMed connector (remote)",
+   "source": "01-pubmed/provenance.json",
+   "calls": 6,
+   "ok": 6,
+   "errors": 0,
+   "ok_incomplete": 1,
+   "upper_bound_s": 27.9,
+   "non_mcp_steps": 2,
+   "non_mcp_failed": 1
+  },
+  {
+   "stage": "2 TARGET",
+   "server": "target-mcp 0.2.0",
+   "source": "02-target/provenance.json",
+   "calls": 8,
+   "ok": 5,
+   "errors": 3,
+   "retries": 2,
+   "server_ms": 697,
+   "session_s": 148.9,
+   "leaves": 39,
+   "stamp": "TGT-73592AA95DAD"
+  },
+  {
+   "stage": "3 DAG Studio",
+   "server": "dagstudio-mcp engine 0.3.0+ba5488d",
+   "source": "03-dagstudio/provenance.json",
+   "calls": 23,
+   "ok": 21,
+   "errors": 2,
+   "expected_errors": 2,
+   "server_ms": 891,
+   "sessions": 2
+  },
+  {
+   "stage": "5 ROBINS-I V2",
+   "server": "robins-i-mcp 0.1.0",
+   "source": "05-robins/provenance.json",
+   "calls": 15,
+   "ok": 6,
+   "errors": 9,
+   "errors_state_updated": 7,
+   "errors_no_effect": 2,
+   "server_ms": 1717,
+   "session_s": 435.7
+  }
+ ],
+ "totals": {
+  "pipeline_calls": 52,
+  "pipeline_ok": 38,
+  "pipeline_errors": 14,
+  "local_server_calls": 46,
+  "local_server_ms": 3305,
+  "connectivity_calls": 5
+ },
+ "stage_wall_clock_minutes": [
+  {
+   "stage": "0 connectivity",
+   "minutes": 3.1
+  },
+  {
+   "stage": "1 PubMed",
+   "minutes": 4.2
+  },
+  {
+   "stage": "2 TARGET",
+   "minutes": 6.3
+  },
+  {
+   "stage": "3 DAG Studio",
+   "minutes": 5.7
+  },
+  {
+   "stage": "4 human review (waiting on human)",
+   "minutes": 5.5
+  },
+  {
+   "stage": "5 ROBINS-I V2",
+   "minutes": 10.1
+  }
+ ],
+ "notes": [
+  "Stage 1 upper_bound_s sums seq 1-4 only; seq 4-6 ran in parallel and share one window.",
+  "Stage 2 session_s is the main session, held open while 11 scorer subagents worked outside the server.",
+  "Stage 3: both errors were deliberate tests of the 50-node limit (provenance E1).",
+  "Stage 5: the 7 submit_answers errors updated server state (E2); the 2 assess_result errors returned nothing usable (E1)."
+ ]
+}

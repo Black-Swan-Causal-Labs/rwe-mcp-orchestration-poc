@@ -1,0 +1,1152 @@
+{
+ "driver": "run_stage.py",
+ "server": {
+  "command": "node",
+  "args": [
+   "$MCP_HOME/dagstudio-mcp/dist/index.js"
+  ],
+  "cwd": "$MCP_HOME/dagstudio-mcp"
+ },
+ "started_at": "2026-12-10T02:02:27.041515+00:00",
+ "calls": [
+  {
+   "index": 0,
+   "label": "validate_engine",
+   "tool": "validate_engine",
+   "purpose": "engine trust check before relying on results",
+   "arguments": {
+    "suite": "all"
+   },
+   "at": "2026-12-10T02:02:27.187114+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 9
+  },
+  {
+   "index": 1,
+   "label": "parse_v1",
+   "tool": "parse_dagitty",
+   "purpose": "parse paper-assumption DAG (V1) to canonical form",
+   "arguments": {
+    "dagitty_string": "<str len=1966; see inputs/>"
+   },
+   "at": "2026-12-10T02:02:27.198046+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 3
+  },
+  {
+   "index": 2,
+   "label": "analyze_v1",
+   "tool": "analyze_dag",
+   "purpose": "backdoor paths + minimal sufficient sets, V1",
+   "arguments": {
+    "dagitty_string": "<str len=1966; see inputs/>"
+   },
+   "at": "2026-12-10T02:02:27.202295+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 46
+  },
+  {
+   "index": 3,
+   "label": "check_v1_paper_set",
+   "tool": "check_overadjustment",
+   "purpose": "is the paper's PS covariate set sufficient and free of overadjustment (V1)?",
+   "arguments": {
+    "dagitty_string": "<str len=1966; see inputs/>",
+    "adjustment_set": [
+     "Age",
+     "CalendarYear",
+     "Comedications",
+     "Comorbidities",
+     "DiabetesComplications",
+     "DiabetesDuration",
+     "Frailty_HealthcareUse",
+     "GlucoseLoweringTx",
+     "HbA1c",
+     "Obesity_dx",
+     "PriorUrogenitalInfection",
+     "Sex",
+     "UrogenitalPathology_Surgery",
+     "eGFR"
+    ]
+   },
+   "at": "2026-12-10T02:02:27.250089+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 25
+  },
+  {
+   "index": 4,
+   "label": "check_v1_paper_minus_calendar",
+   "tool": "check_overadjustment",
+   "purpose": "calendar year was not balanced by IPTW: is the set sufficient without it?",
+   "arguments": {
+    "dagitty_string": "<str len=1966; see inputs/>",
+    "adjustment_set": [
+     "Age",
+     "Comedications",
+     "Comorbidities",
+     "DiabetesComplications",
+     "DiabetesDuration",
+     "Frailty_HealthcareUse",
+     "GlucoseLoweringTx",
+     "HbA1c",
+     "Obesity_dx",
+     "PriorUrogenitalInfection",
+     "Sex",
+     "UrogenitalPathology_Surgery",
+     "eGFR"
+    ]
+   },
+   "at": "2026-12-10T02:02:27.276772+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 62
+  },
+  {
+   "index": 5,
+   "label": "check_v1_paper_plus_death",
+   "tool": "check_overadjustment",
+   "purpose": "would conditioning on death (censoring instead of competing risk) overadjust?",
+   "arguments": {
+    "dagitty_string": "<str len=1966; see inputs/>",
+    "adjustment_set": [
+     "Age",
+     "CalendarYear",
+     "Comedications",
+     "Comorbidities",
+     "DiabetesComplications",
+     "DiabetesDuration",
+     "Frailty_HealthcareUse",
+     "GlucoseLoweringTx",
+     "HbA1c",
+     "Obesity_dx",
+     "PriorUrogenitalInfection",
+     "Sex",
+     "UrogenitalPathology_Surgery",
+     "eGFR",
+     "Death"
+    ]
+   },
+   "at": "2026-12-10T02:02:27.340106+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 26
+  },
+  {
+   "index": 6,
+   "label": "check_v1_paper_plus_postbaseline",
+   "tool": "check_overadjustment",
+   "purpose": "would adjusting for post-baseline mediator / switching overadjust?",
+   "arguments": {
+    "dagitty_string": "<str len=1966; see inputs/>",
+    "adjustment_set": [
+     "Age",
+     "CalendarYear",
+     "Comedications",
+     "Comorbidities",
+     "DiabetesComplications",
+     "DiabetesDuration",
+     "Frailty_HealthcareUse",
+     "GlucoseLoweringTx",
+     "HbA1c",
+     "Obesity_dx",
+     "PriorUrogenitalInfection",
+     "Sex",
+     "UrogenitalPathology_Surgery",
+     "eGFR",
+     "Glycosuria",
+     "Discontinuation_Switch"
+    ]
+   },
+   "at": "2026-12-10T02:02:27.367670+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 30
+  },
+  {
+   "index": 7,
+   "label": "parse_v2",
+   "tool": "parse_dagitty",
+   "purpose": "parse sensitivity DAG (V2: BMI, SES -> treatment choice)",
+   "arguments": {
+    "dagitty_string": "<str len=2008; see inputs/>"
+   },
+   "at": "2026-12-10T02:02:27.398711+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 1
+  },
+  {
+   "index": 8,
+   "label": "analyze_v2",
+   "tool": "analyze_dag",
+   "purpose": "identifiability when acknowledged unmeasured factors drive drug choice",
+   "arguments": {
+    "dagitty_string": "<str len=2008; see inputs/>"
+   },
+   "at": "2026-12-10T02:02:27.401141+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 8
+  },
+  {
+   "index": 9,
+   "label": "check_v2_paper_set",
+   "tool": "check_overadjustment",
+   "purpose": "is the paper set sufficient under V2?",
+   "arguments": {
+    "dagitty_string": "<str len=2008; see inputs/>",
+    "adjustment_set": [
+     "Age",
+     "CalendarYear",
+     "Comedications",
+     "Comorbidities",
+     "DiabetesComplications",
+     "DiabetesDuration",
+     "Frailty_HealthcareUse",
+     "GlucoseLoweringTx",
+     "HbA1c",
+     "Obesity_dx",
+     "PriorUrogenitalInfection",
+     "Sex",
+     "UrogenitalPathology_Surgery",
+     "eGFR"
+    ]
+   },
+   "at": "2026-12-10T02:02:27.410428+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 29
+  },
+  {
+   "index": 10,
+   "label": "parse_ungrouped49",
+   "tool": "parse_dagitty",
+   "purpose": "test: can the 49 author covariates be passed ungrouped?",
+   "arguments": {
+    "dagitty_string": "<str len=3628; see inputs/>"
+   },
+   "at": "2026-12-10T02:02:27.440641+00:00",
+   "isError": true,
+   "structured_present": false,
+   "text": "Parsed DAG has 51 nodes, exceeding the 50-node limit. Reduce the graph to the variables relevant to the exposure-outcome question.",
+   "elapsed_ms": 1
+  },
+  {
+   "index": 11,
+   "label": "analyze_ungrouped49",
+   "tool": "analyze_dag",
+   "purpose": "test: 51-node DAG vs server limits",
+   "arguments": {
+    "dagitty_string": "<str len=3628; see inputs/>"
+   },
+   "at": "2026-12-10T02:02:27.442843+00:00",
+   "isError": true,
+   "structured_present": false,
+   "text": "Parsed DAG has 51 nodes, exceeding the 50-node limit. Reduce the graph to the variables relevant to the exposure-outcome question.",
+   "elapsed_ms": 1
+  },
+  {
+   "index": 12,
+   "label": "classify_em_subgroups",
+   "tool": "classify_effect_modification",
+   "purpose": "classify the paper's subgroup variables as effect modifiers of the empa->UTI edge",
+   "arguments": {
+    "dag": {
+     "nodes": [
+      {
+       "id": "SGLT2i_Empa",
+       "label": "SGLT2i_Empa",
+       "type": "exposure"
+      },
+      {
+       "id": "UTI_1y",
+       "label": "UTI_1y",
+       "type": "outcome"
+      },
+      {
+       "id": "BMI",
+       "label": "BMI",
+       "type": "latent"
+      },
+      {
+       "id": "Lifestyle",
+       "label": "Lifestyle",
+       "type": "latent"
+      },
+      {
+       "id": "SES",
+       "label": "SES",
+       "type": "latent"
+      },
+      {
+       "id": "Hygiene",
+       "label": "Hygiene",
+       "type": "latent"
+      },
+      {
+       "id": "Age",
+       "label": "Age",
+       "type": "unclassified"
+      },
+      {
+       "id": "Sex",
+       "label": "Sex",
+       "type": "unclassified"
+      },
+      {
+       "id": "CalendarYear",
+       "label": "CalendarYear",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesDuration",
+       "label": "DiabetesDuration",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesComplications",
+       "label": "DiabetesComplications",
+       "type": "unclassified"
+      },
+      {
+       "id": "GlucoseLoweringTx",
+       "label": "GlucoseLoweringTx",
+       "type": "unclassified"
+      },
+      {
+       "id": "HbA1c",
+       "label": "HbA1c",
+       "type": "unclassified"
+      },
+      {
+       "id": "eGFR",
+       "label": "eGFR",
+       "type": "unclassified"
+      },
+      {
+       "id": "PriorUrogenitalInfection",
+       "label": "PriorUrogenitalInfection",
+       "type": "unclassified"
+      },
+      {
+       "id": "UrogenitalPathology_Surgery",
+       "label": "UrogenitalPathology_Surgery",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comorbidities",
+       "label": "Comorbidities",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comedications",
+       "label": "Comedications",
+       "type": "unclassified"
+      },
+      {
+       "id": "Frailty_HealthcareUse",
+       "label": "Frailty_HealthcareUse",
+       "type": "unclassified"
+      },
+      {
+       "id": "Obesity_dx",
+       "label": "Obesity_dx",
+       "type": "unclassified"
+      },
+      {
+       "id": "Glycosuria",
+       "label": "Glycosuria",
+       "type": "unclassified"
+      },
+      {
+       "id": "Discontinuation_Switch",
+       "label": "Discontinuation_Switch",
+       "type": "unclassified"
+      },
+      {
+       "id": "Death",
+       "label": "Death",
+       "type": "unclassified"
+      }
+     ],
+     "edges": "<list len=65>",
+     "exposure": "SGLT2i_Empa",
+     "outcome": "UTI_1y",
+     "modifiers": [
+      {
+       "id": "m_Sex",
+       "src": "Sex",
+       "tgtEdge": "e28"
+      },
+      {
+       "id": "m_Age",
+       "src": "Age",
+       "tgtEdge": "e28"
+      },
+      {
+       "id": "m_HbA1c",
+       "src": "HbA1c",
+       "tgtEdge": "e28"
+      },
+      {
+       "id": "m_eGFR",
+       "src": "eGFR",
+       "tgtEdge": "e28"
+      },
+      {
+       "id": "m_DiabetesDuration",
+       "src": "DiabetesDuration",
+       "tgtEdge": "e28"
+      },
+      {
+       "id": "m_CalendarYear",
+       "src": "CalendarYear",
+       "tgtEdge": "e28"
+      }
+     ]
+    }
+   },
+   "at": "2026-12-10T02:02:27.445786+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 2
+  },
+  {
+   "index": 13,
+   "label": "generate_code_r",
+   "tool": "generate_code",
+   "purpose": "emit dagitty R code + DAG Studio canvas link",
+   "arguments": {
+    "dag": {
+     "nodes": [
+      {
+       "id": "SGLT2i_Empa",
+       "label": "SGLT2i_Empa",
+       "type": "exposure"
+      },
+      {
+       "id": "UTI_1y",
+       "label": "UTI_1y",
+       "type": "outcome"
+      },
+      {
+       "id": "BMI",
+       "label": "BMI",
+       "type": "latent"
+      },
+      {
+       "id": "Lifestyle",
+       "label": "Lifestyle",
+       "type": "latent"
+      },
+      {
+       "id": "SES",
+       "label": "SES",
+       "type": "latent"
+      },
+      {
+       "id": "Hygiene",
+       "label": "Hygiene",
+       "type": "latent"
+      },
+      {
+       "id": "Age",
+       "label": "Age",
+       "type": "unclassified"
+      },
+      {
+       "id": "Sex",
+       "label": "Sex",
+       "type": "unclassified"
+      },
+      {
+       "id": "CalendarYear",
+       "label": "CalendarYear",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesDuration",
+       "label": "DiabetesDuration",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesComplications",
+       "label": "DiabetesComplications",
+       "type": "unclassified"
+      },
+      {
+       "id": "GlucoseLoweringTx",
+       "label": "GlucoseLoweringTx",
+       "type": "unclassified"
+      },
+      {
+       "id": "HbA1c",
+       "label": "HbA1c",
+       "type": "unclassified"
+      },
+      {
+       "id": "eGFR",
+       "label": "eGFR",
+       "type": "unclassified"
+      },
+      {
+       "id": "PriorUrogenitalInfection",
+       "label": "PriorUrogenitalInfection",
+       "type": "unclassified"
+      },
+      {
+       "id": "UrogenitalPathology_Surgery",
+       "label": "UrogenitalPathology_Surgery",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comorbidities",
+       "label": "Comorbidities",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comedications",
+       "label": "Comedications",
+       "type": "unclassified"
+      },
+      {
+       "id": "Frailty_HealthcareUse",
+       "label": "Frailty_HealthcareUse",
+       "type": "unclassified"
+      },
+      {
+       "id": "Obesity_dx",
+       "label": "Obesity_dx",
+       "type": "unclassified"
+      },
+      {
+       "id": "Glycosuria",
+       "label": "Glycosuria",
+       "type": "unclassified"
+      },
+      {
+       "id": "Discontinuation_Switch",
+       "label": "Discontinuation_Switch",
+       "type": "unclassified"
+      },
+      {
+       "id": "Death",
+       "label": "Death",
+       "type": "unclassified"
+      }
+     ],
+     "edges": "<list len=65>",
+     "exposure": "SGLT2i_Empa",
+     "outcome": "UTI_1y"
+    },
+    "language": "r"
+   },
+   "at": "2026-12-10T02:02:27.449473+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 2
+  },
+  {
+   "index": 14,
+   "label": "generate_code_python",
+   "tool": "generate_code",
+   "purpose": "emit networkx code for downstream pipelines",
+   "arguments": {
+    "dag": {
+     "nodes": [
+      {
+       "id": "SGLT2i_Empa",
+       "label": "SGLT2i_Empa",
+       "type": "exposure"
+      },
+      {
+       "id": "UTI_1y",
+       "label": "UTI_1y",
+       "type": "outcome"
+      },
+      {
+       "id": "BMI",
+       "label": "BMI",
+       "type": "latent"
+      },
+      {
+       "id": "Lifestyle",
+       "label": "Lifestyle",
+       "type": "latent"
+      },
+      {
+       "id": "SES",
+       "label": "SES",
+       "type": "latent"
+      },
+      {
+       "id": "Hygiene",
+       "label": "Hygiene",
+       "type": "latent"
+      },
+      {
+       "id": "Age",
+       "label": "Age",
+       "type": "unclassified"
+      },
+      {
+       "id": "Sex",
+       "label": "Sex",
+       "type": "unclassified"
+      },
+      {
+       "id": "CalendarYear",
+       "label": "CalendarYear",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesDuration",
+       "label": "DiabetesDuration",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesComplications",
+       "label": "DiabetesComplications",
+       "type": "unclassified"
+      },
+      {
+       "id": "GlucoseLoweringTx",
+       "label": "GlucoseLoweringTx",
+       "type": "unclassified"
+      },
+      {
+       "id": "HbA1c",
+       "label": "HbA1c",
+       "type": "unclassified"
+      },
+      {
+       "id": "eGFR",
+       "label": "eGFR",
+       "type": "unclassified"
+      },
+      {
+       "id": "PriorUrogenitalInfection",
+       "label": "PriorUrogenitalInfection",
+       "type": "unclassified"
+      },
+      {
+       "id": "UrogenitalPathology_Surgery",
+       "label": "UrogenitalPathology_Surgery",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comorbidities",
+       "label": "Comorbidities",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comedications",
+       "label": "Comedications",
+       "type": "unclassified"
+      },
+      {
+       "id": "Frailty_HealthcareUse",
+       "label": "Frailty_HealthcareUse",
+       "type": "unclassified"
+      },
+      {
+       "id": "Obesity_dx",
+       "label": "Obesity_dx",
+       "type": "unclassified"
+      },
+      {
+       "id": "Glycosuria",
+       "label": "Glycosuria",
+       "type": "unclassified"
+      },
+      {
+       "id": "Discontinuation_Switch",
+       "label": "Discontinuation_Switch",
+       "type": "unclassified"
+      },
+      {
+       "id": "Death",
+       "label": "Death",
+       "type": "unclassified"
+      }
+     ],
+     "edges": "<list len=65>",
+     "exposure": "SGLT2i_Empa",
+     "outcome": "UTI_1y"
+    },
+    "language": "python"
+   },
+   "at": "2026-12-10T02:02:27.453662+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 2
+  },
+  {
+   "index": 15,
+   "label": "compute_bias_paper_set",
+   "tool": "compute_bias",
+   "purpose": "linear-Gaussian toy demonstration only (not the paper's data)",
+   "arguments": {
+    "dag": {
+     "nodes": [
+      {
+       "id": "SGLT2i_Empa",
+       "label": "SGLT2i_Empa",
+       "type": "exposure"
+      },
+      {
+       "id": "UTI_1y",
+       "label": "UTI_1y",
+       "type": "outcome"
+      },
+      {
+       "id": "BMI",
+       "label": "BMI",
+       "type": "latent"
+      },
+      {
+       "id": "Lifestyle",
+       "label": "Lifestyle",
+       "type": "latent"
+      },
+      {
+       "id": "SES",
+       "label": "SES",
+       "type": "latent"
+      },
+      {
+       "id": "Hygiene",
+       "label": "Hygiene",
+       "type": "latent"
+      },
+      {
+       "id": "Age",
+       "label": "Age",
+       "type": "unclassified"
+      },
+      {
+       "id": "Sex",
+       "label": "Sex",
+       "type": "unclassified"
+      },
+      {
+       "id": "CalendarYear",
+       "label": "CalendarYear",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesDuration",
+       "label": "DiabetesDuration",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesComplications",
+       "label": "DiabetesComplications",
+       "type": "unclassified"
+      },
+      {
+       "id": "GlucoseLoweringTx",
+       "label": "GlucoseLoweringTx",
+       "type": "unclassified"
+      },
+      {
+       "id": "HbA1c",
+       "label": "HbA1c",
+       "type": "unclassified"
+      },
+      {
+       "id": "eGFR",
+       "label": "eGFR",
+       "type": "unclassified"
+      },
+      {
+       "id": "PriorUrogenitalInfection",
+       "label": "PriorUrogenitalInfection",
+       "type": "unclassified"
+      },
+      {
+       "id": "UrogenitalPathology_Surgery",
+       "label": "UrogenitalPathology_Surgery",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comorbidities",
+       "label": "Comorbidities",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comedications",
+       "label": "Comedications",
+       "type": "unclassified"
+      },
+      {
+       "id": "Frailty_HealthcareUse",
+       "label": "Frailty_HealthcareUse",
+       "type": "unclassified"
+      },
+      {
+       "id": "Obesity_dx",
+       "label": "Obesity_dx",
+       "type": "unclassified"
+      },
+      {
+       "id": "Glycosuria",
+       "label": "Glycosuria",
+       "type": "unclassified"
+      },
+      {
+       "id": "Discontinuation_Switch",
+       "label": "Discontinuation_Switch",
+       "type": "unclassified"
+      },
+      {
+       "id": "Death",
+       "label": "Death",
+       "type": "unclassified"
+      }
+     ],
+     "edges": "<list len=65>",
+     "exposure": "SGLT2i_Empa",
+     "outcome": "UTI_1y"
+    },
+    "adjustment_set": [
+     "Age",
+     "CalendarYear",
+     "Comedications",
+     "Comorbidities",
+     "DiabetesComplications",
+     "DiabetesDuration",
+     "Frailty_HealthcareUse",
+     "GlucoseLoweringTx",
+     "HbA1c",
+     "Obesity_dx",
+     "PriorUrogenitalInfection",
+     "Sex",
+     "UrogenitalPathology_Surgery",
+     "eGFR"
+    ],
+    "n": 10000,
+    "seed": 42
+   },
+   "at": "2026-12-10T02:02:27.457908+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 166
+  },
+  {
+   "index": 16,
+   "label": "compute_bias_paper_minus_calendar",
+   "tool": "compute_bias",
+   "purpose": "linear-Gaussian toy demonstration only (not the paper's data)",
+   "arguments": {
+    "dag": {
+     "nodes": [
+      {
+       "id": "SGLT2i_Empa",
+       "label": "SGLT2i_Empa",
+       "type": "exposure"
+      },
+      {
+       "id": "UTI_1y",
+       "label": "UTI_1y",
+       "type": "outcome"
+      },
+      {
+       "id": "BMI",
+       "label": "BMI",
+       "type": "latent"
+      },
+      {
+       "id": "Lifestyle",
+       "label": "Lifestyle",
+       "type": "latent"
+      },
+      {
+       "id": "SES",
+       "label": "SES",
+       "type": "latent"
+      },
+      {
+       "id": "Hygiene",
+       "label": "Hygiene",
+       "type": "latent"
+      },
+      {
+       "id": "Age",
+       "label": "Age",
+       "type": "unclassified"
+      },
+      {
+       "id": "Sex",
+       "label": "Sex",
+       "type": "unclassified"
+      },
+      {
+       "id": "CalendarYear",
+       "label": "CalendarYear",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesDuration",
+       "label": "DiabetesDuration",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesComplications",
+       "label": "DiabetesComplications",
+       "type": "unclassified"
+      },
+      {
+       "id": "GlucoseLoweringTx",
+       "label": "GlucoseLoweringTx",
+       "type": "unclassified"
+      },
+      {
+       "id": "HbA1c",
+       "label": "HbA1c",
+       "type": "unclassified"
+      },
+      {
+       "id": "eGFR",
+       "label": "eGFR",
+       "type": "unclassified"
+      },
+      {
+       "id": "PriorUrogenitalInfection",
+       "label": "PriorUrogenitalInfection",
+       "type": "unclassified"
+      },
+      {
+       "id": "UrogenitalPathology_Surgery",
+       "label": "UrogenitalPathology_Surgery",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comorbidities",
+       "label": "Comorbidities",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comedications",
+       "label": "Comedications",
+       "type": "unclassified"
+      },
+      {
+       "id": "Frailty_HealthcareUse",
+       "label": "Frailty_HealthcareUse",
+       "type": "unclassified"
+      },
+      {
+       "id": "Obesity_dx",
+       "label": "Obesity_dx",
+       "type": "unclassified"
+      },
+      {
+       "id": "Glycosuria",
+       "label": "Glycosuria",
+       "type": "unclassified"
+      },
+      {
+       "id": "Discontinuation_Switch",
+       "label": "Discontinuation_Switch",
+       "type": "unclassified"
+      },
+      {
+       "id": "Death",
+       "label": "Death",
+       "type": "unclassified"
+      }
+     ],
+     "edges": "<list len=65>",
+     "exposure": "SGLT2i_Empa",
+     "outcome": "UTI_1y"
+    },
+    "adjustment_set": [
+     "Age",
+     "Comedications",
+     "Comorbidities",
+     "DiabetesComplications",
+     "DiabetesDuration",
+     "Frailty_HealthcareUse",
+     "GlucoseLoweringTx",
+     "HbA1c",
+     "Obesity_dx",
+     "PriorUrogenitalInfection",
+     "Sex",
+     "UrogenitalPathology_Surgery",
+     "eGFR"
+    ],
+    "n": 10000,
+    "seed": 42
+   },
+   "at": "2026-12-10T02:02:27.626447+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 182
+  },
+  {
+   "index": 17,
+   "label": "compute_bias_paper_plus_death",
+   "tool": "compute_bias",
+   "purpose": "linear-Gaussian toy demonstration only (not the paper's data)",
+   "arguments": {
+    "dag": {
+     "nodes": [
+      {
+       "id": "SGLT2i_Empa",
+       "label": "SGLT2i_Empa",
+       "type": "exposure"
+      },
+      {
+       "id": "UTI_1y",
+       "label": "UTI_1y",
+       "type": "outcome"
+      },
+      {
+       "id": "BMI",
+       "label": "BMI",
+       "type": "latent"
+      },
+      {
+       "id": "Lifestyle",
+       "label": "Lifestyle",
+       "type": "latent"
+      },
+      {
+       "id": "SES",
+       "label": "SES",
+       "type": "latent"
+      },
+      {
+       "id": "Hygiene",
+       "label": "Hygiene",
+       "type": "latent"
+      },
+      {
+       "id": "Age",
+       "label": "Age",
+       "type": "unclassified"
+      },
+      {
+       "id": "Sex",
+       "label": "Sex",
+       "type": "unclassified"
+      },
+      {
+       "id": "CalendarYear",
+       "label": "CalendarYear",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesDuration",
+       "label": "DiabetesDuration",
+       "type": "unclassified"
+      },
+      {
+       "id": "DiabetesComplications",
+       "label": "DiabetesComplications",
+       "type": "unclassified"
+      },
+      {
+       "id": "GlucoseLoweringTx",
+       "label": "GlucoseLoweringTx",
+       "type": "unclassified"
+      },
+      {
+       "id": "HbA1c",
+       "label": "HbA1c",
+       "type": "unclassified"
+      },
+      {
+       "id": "eGFR",
+       "label": "eGFR",
+       "type": "unclassified"
+      },
+      {
+       "id": "PriorUrogenitalInfection",
+       "label": "PriorUrogenitalInfection",
+       "type": "unclassified"
+      },
+      {
+       "id": "UrogenitalPathology_Surgery",
+       "label": "UrogenitalPathology_Surgery",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comorbidities",
+       "label": "Comorbidities",
+       "type": "unclassified"
+      },
+      {
+       "id": "Comedications",
+       "label": "Comedications",
+       "type": "unclassified"
+      },
+      {
+       "id": "Frailty_HealthcareUse",
+       "label": "Frailty_HealthcareUse",
+       "type": "unclassified"
+      },
+      {
+       "id": "Obesity_dx",
+       "label": "Obesity_dx",
+       "type": "unclassified"
+      },
+      {
+       "id": "Glycosuria",
+       "label": "Glycosuria",
+       "type": "unclassified"
+      },
+      {
+       "id": "Discontinuation_Switch",
+       "label": "Discontinuation_Switch",
+       "type": "unclassified"
+      },
+      {
+       "id": "Death",
+       "label": "Death",
+       "type": "unclassified"
+      }
+     ],
+     "edges": "<list len=65>",
+     "exposure": "SGLT2i_Empa",
+     "outcome": "UTI_1y"
+    },
+    "adjustment_set": [
+     "Age",
+     "CalendarYear",
+     "Comedications",
+     "Comorbidities",
+     "DiabetesComplications",
+     "DiabetesDuration",
+     "Frailty_HealthcareUse",
+     "GlucoseLoweringTx",
+     "HbA1c",
+     "Obesity_dx",
+     "PriorUrogenitalInfection",
+     "Sex",
+     "UrogenitalPathology_Surgery",
+     "eGFR",
+     "Death"
+    ],
+    "n": 10000,
+    "seed": 42
+   },
+   "at": "2026-12-10T02:02:27.817282+00:00",
+   "isError": false,
+   "structured_present": false,
+   "elapsed_ms": 179
+  }
+ ],
+ "server_info": {
+  "name": "dag-studio-mcp",
+  "version": "0.1.0"
+ },
+ "protocol_version": "2025-11-25",
+ "initialize_ms": 137,
+ "finished_at": "2026-12-10T02:02:28.012880+00:00"
+}

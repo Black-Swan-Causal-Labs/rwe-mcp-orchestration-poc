@@ -1,0 +1,2563 @@
+{
+ "schema": "mcp-stack/02-target/checklist_results v1",
+ "stamp": "TGT-73592AA95DAD",
+ "provenance": {
+  "instrument": "TARGET MCP (Black Swan Causal Labs)",
+  "spec_version": "target-0.1.0",
+  "text_sha256": "96ec4d427804fc4a166b1d27c17fcdd3a4746d33a3dba664e76730d65356d2fd",
+  "prompt_hash": "sha256:9c52b3b886bb418d255d1a3dda9cc6dcfadff1e8d8a54c771f717d09c1d5c744",
+  "prompt_template_version": "judge-prompt/0.1.0",
+  "extractor_version": "target-mcp-ingest/0.3.0 (pypdf)",
+  "assessed_at": "2026-12-10T01:56:43+00:00",
+  "mode": "scaffold",
+  "model": "claude-opus-5-5",
+  "stamp": "TGT-73592AA95DAD"
+ },
+ "completeness": {
+  "reported": 23,
+  "partial": 14,
+  "not_reported": 2,
+  "not_applicable": 0,
+  "not_assessed": 0,
+  "total_leaves": 39,
+  "scored": 39
+ },
+ "section_rollups": {
+  "abstract": {
+   "reported": 1,
+   "partial": 2,
+   "not_reported": 0,
+   "not_applicable": 0
+  },
+  "introduction": {
+   "reported": 1,
+   "partial": 2,
+   "not_reported": 0,
+   "not_applicable": 0
+  },
+  "methods": {
+   "reported": 13,
+   "partial": 5,
+   "not_reported": 1,
+   "not_applicable": 0
+  },
+  "results": {
+   "reported": 5,
+   "partial": 2,
+   "not_reported": 0,
+   "not_applicable": 0
+  },
+  "discussion": {
+   "reported": 1,
+   "partial": 1,
+   "not_reported": 0,
+   "not_applicable": 0
+  },
+  "other": {
+   "reported": 2,
+   "partial": 2,
+   "not_reported": 1,
+   "not_applicable": 0
+  }
+ },
+ "items": [
+  {
+   "id": "1a",
+   "verdict": "reported",
+   "confidence": 0.8,
+   "rationale": "The abstract explicitly identifies the design as an observational new-user cohort study emulating a target trial, states the objective, and sketches the trial: eligibility (adult metformin users initiating either drug 2015-2022), compared strategies, outcomes (UTI, GTI, phimosis), follow-up horizon (1-year and 5-year risks) and the intention-to-treat contrast.",
+   "evidence": [
+    {
+     "quote": "This population‐based, active‐comparator, new‐user cohort study emulating a target trial included adult metformin users initiating empagliflozin or dapagliflozin during 2015–2022.",
+     "span": [
+      812,
+      991
+     ],
+     "section": "methods",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "We compared the risks of urinary tract infection (UTI), genital tract infection (GTI) and phimosis among adults with Type 2 diabetes who initiated empagliflozin versus dapagliflozin.",
+     "span": [
+      605,
+      787
+     ],
+     "section": "abstract",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "cumulative risks and risk ratios were estimated using an intention‐to‐treat approach",
+     "span": [
+      1269,
+      1353
+     ],
+     "section": "methods",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "1b",
+   "verdict": "partial",
+   "confidence": 0.65,
+   "rationale": "The abstract describes the data only generically as population-based, with pharmacy prescriptions and inpatient/outpatient/hospital diagnoses; no registry or database is named and even the country is not given. The observational, non-randomized nature is conveyed by the cohort-study framing, but source identity is vague.",
+   "evidence": [
+    {
+     "quote": "This population‐based, active‐comparator, new‐user cohort study",
+     "span": [
+      812,
+      875
+     ],
+     "section": "methods",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "We identified UTIs and GTIs through pharmacy antimicrobial prescriptions and inpatient or outpatient diagnoses. Phimosis was identified through hospital diagnoses and procedure codes.",
+     "span": [
+      992,
+      1175
+     ],
+     "section": "methods",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "1c",
+   "verdict": "partial",
+   "confidence": 0.8,
+   "rationale": "The abstract gives the adjustment approach (IPTW, intention-to-treat), quantified findings with 95% CIs, and conclusions, but does not state the key identifying assumptions (e.g., no unmeasured confounding) or other bias sources, which is one of the four required ingredients.",
+   "evidence": [
+    {
+     "quote": "Baseline characteristics were balanced using inverse probability of treatment weighting, and cumulative risks and risk ratios were estimated using an intention‐to‐treat approach.",
+     "span": [
+      1176,
+      1354
+     ],
+     "section": "methods",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "The weighted 1‐year UTI risk was similar between groups (empagliflozin 10.3% vs. dapagliflozin 10.6%, RR 0.98 [95% CI, 0.95–1.01]).",
+     "span": [
+      1522,
+      1653
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Initiation of empagliflozin versus dapagliflozin was associated with comparable absolute risks of urogenital adverse events, and slightly higher relative risks of GTI and phimosis among empagliflozin initiators",
+     "span": [
+      1932,
+      2142
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "verdict": "reported",
+   "confidence": 0.92,
+   "rationale": "The introduction summarises prior evidence on SGLT2i urogenital risks and states the gap: there is little direct comparative evidence for empagliflozin versus dapagliflozin, and phimosis has not been evaluated.",
+   "evidence": [
+    {
+     "quote": "While the increased risk of GTIs with SGLT2i use is well‐established [9, 10, 11, 12], evidence for UTIs in women and men remains inconsistent",
+     "span": [
+      2641,
+      2782
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "However, direct comparative evidence on urogenital safety for empagliflozin and dapagliflozin is limited.",
+     "span": [
+      3749,
+      3854
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Importantly, prior comparative studies have focused on hospitalized urogenital infections and have not been able to evaluate phimosis",
+     "span": [
+      4181,
+      4314
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "verdict": "partial",
+   "confidence": 0.75,
+   "rationale": "The introduction gives the population (adults with Type 2 diabetes), the strategies (initiating empagliflozin vs dapagliflozin) and the outcomes (UTI, GTI, phimosis). It does not give an end of follow-up or time horizon, so one of the four components is missing.",
+   "evidence": [
+    {
+     "quote": "We therefore conducted a large population‐based cohort study, emulating a target trial, to examine comparative risks of UTI, GTI and phimosis among adults with Type 2 diabetes initiating empagliflozin versus dapagliflozin.",
+     "span": [
+      4509,
+      4731
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "verdict": "partial",
+   "confidence": 0.6,
+   "rationale": "The reasons for using Danish registry data are only implied (empagliflozin and dapagliflozin make up nearly all SGLT2i use in Denmark; earlier studies could not assess phimosis). The paper never argues explicitly why emulating a target trial with these data is the right way to fill the gap. No randomized trial informed the design, so the citation clause does not apply.",
+   "evidence": [
+    {
+     "quote": "In Denmark, empagliflozin and dapagliflozin account for nearly all SGLT2i use [21].",
+     "span": [
+      3468,
+      3551
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Importantly, prior comparative studies have focused on hospitalized urogenital infections and have not been able to evaluate phimosis",
+     "span": [
+      4181,
+      4314
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "verdict": "reported",
+   "confidence": 0.82,
+   "rationale": "Each Danish registry is cited and described by purpose (mandatory routine registration in a tax-funded system), type, geography (nationwide Denmark), setting (hospital inpatient/outpatient/ED, community pharmacies, laboratories) and period covered. Linkage through the unique personal identifier is described.",
+   "evidence": [
+    {
+     "quote": "The trial emulation was conducted in Denmark, where the tax‐funded healthcare system requires registration of all healthcare encounters in nationwide databases.",
+     "span": [
+      5127,
+      5287
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Individual‐level linkage across registries is possible using the unique personal identifier assigned to all residents at birth or immigration [29].",
+     "span": [
+      5288,
+      5435
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "the Danish National Prescription Registry, which contains data on all reimbursed prescriptions dispensed at community pharmacies since 1995 [31]; and the Register of Laboratory Results for Research, which contains nationwide biochemical test results since 2015 [32].",
+     "span": [
+      5801,
+      6067
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "6a",
+   "verdict": "reported",
+   "confidence": 0.85,
+   "rationale": "Table S1's target-trial column states the eligibility criteria as protocol conditions: age, type 2 diabetes treated with metformin in the past 365 days, no prior SGLT2i, and no kidney failure defined by an eGFR threshold.",
+   "evidence": [
+    {
+     "quote": "Type 2 diabetes treated with metformin within the past 365 days.\nNo prior or current SGLT2i treatment.\nNo history of kidney failure (defined as an eGFR<30 ml/min/1.73 m2.",
+     "span": [
+      46017,
+      46187
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "7a",
+   "verdict": "reported",
+   "confidence": 0.72,
+   "rationale": "Section 2.2 explains how each criterion was found in the data: the first reimbursed prescription, no prior SGLT2i, metformin redeemed in the past year, the most recent eGFR, and 12 months of residence. Table S2 gives the ATC/NPU codes and registries. The deviation from the protocol (the residence requirement) is acknowledged in Table S1.",
+   "evidence": [
+    {
+     "quote": "cohort members were required to have redeemed at least one prescription for metformin with or without other glucose‐lowering therapies in the preceding year",
+     "span": [
+      6466,
+      6622
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "The eGFR value used was the most recent measurement prior to treatment initiation.",
+     "span": [
+      6848,
+      6930
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Same. In addition, patients were required to have resided in Denmark for at least 12 months before initiating treatment to ensure availability of baseline characteristics.",
+     "span": [
+      46188,
+      46359
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "6b",
+   "verdict": "reported",
+   "confidence": 0.6,
+   "rationale": "The strategies give the agent, once-daily frequency, starting and maximum doses, duration (the whole follow-up), the discontinuation rule (contraindication), dose adjustment by physicians, and the background glucose-lowering therapies allowed. Monitoring is not described, but the strategies are implementable as written for an ITT active-comparator trial.",
+   "evidence": [
+    {
+     "quote": "Once-daily treatment for the duration of follow-up, unless a contraindication (i.e., kidney failure) occurs, with either\nEmpagliflozin starting at 10 mg or 25 mg and escalating to a maximum of 25 mg, or\nDapagliflozin starting at 5 mg or 10 mg and escalating to a maximum of 10 mg",
+     "span": [
+      46454,
+      46733
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "Treating physicians allowed to adjust antihyperglycemic treatment, including SGLT2i, according to clinical guidelines and judgement",
+     "span": [
+      47072,
+      47203
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "All other glucose‐lowering therapies were allowed as background treatment, reflecting routine clinical care.",
+     "span": [
+      7425,
+      7533
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "7b",
+   "verdict": "reported",
+   "confidence": 0.7,
+   "rationale": "Exposure comes from the first redeemed prescription in the National Prescription Registry, and Table S2 gives the ATC codes. Adherence and discontinuation are built from days supplied with a 180-day grace period (used for the on-treatment analysis); the ITT primary contrast does not need adherence information.",
+   "evidence": [
+    {
+     "quote": "The treatment strategy was defined on the basis of the first SGLT2i prescription redeemed [33].",
+     "span": [
+      7329,
+      7424
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Empagliflozin\tATC codes: A10BK03, A10BD19, A10BD20, A10BD27\tNPR",
+     "span": [
+      48755,
+      48818
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "Treatment duration was estimated by summing the number of days supplied for each redeemed prescription, calculated as the number of packages dispensed multiplied by the number of doses per package.",
+     "span": [
+      17857,
+      18054
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "6c",
+   "verdict": "reported",
+   "confidence": 0.9,
+   "rationale": "The protocol table (Table S1) has a target-trial assignment row. It states random 1:1 assignment and that participants and physicians are unblinded, which meets the explicit random-assignment requirement.",
+   "evidence": [
+    {
+     "quote": "Randomly assigned in a 1:1 ratio to receive either the defined dose of empagliflozin or dapagliflozin",
+     "span": [
+      46889,
+      46990
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "Eligible individuals and treating physicians unblinded to the assigned treatment",
+     "span": [
+      46991,
+      47071
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "7c",
+   "verdict": "reported",
+   "confidence": 0.85,
+   "rationale": "Individuals were classified by the first SGLT2i dispensing after they met eligibility, on the index date, which is also the start of follow-up. The two active strategies can be told apart at time zero, so the cloning clause does not apply.",
+   "evidence": [
+    {
+     "quote": "Same, except individuals assigned to receive the defined dose of empagliflozin or dapagliflozin according to the first dispensing after fulfilment of the eligibility criteria.",
+     "span": [
+      47204,
+      47379
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "The treatment strategy was defined on the basis of the first SGLT2i prescription redeemed [33].",
+     "span": [
+      7329,
+      7424
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "classifying individuals according to their initial treatment on their index date and following them for the entire study period, regardless of subsequent changes in therapy",
+     "span": [
+      15489,
+      15661
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "6d",
+   "verdict": "reported",
+   "confidence": 0.85,
+   "rationale": "The target-trial follow-up row states that follow-up starts at treatment assignment. It also lists the end-of-follow-up events: outcome, emigration, 5 years, or administrative censoring on 31 January 2024.",
+   "evidence": [
+    {
+     "quote": "Intention-to-treat: From treatment assignment until an outcome, emigration, five-years of follow-up, or 31 January 2024 (administrative censoring), whichever occurs first",
+     "span": [
+      48117,
+      48287
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "7d",
+   "verdict": "reported",
+   "confidence": 0.75,
+   "rationale": "Data-level time zero is the index date, the date of the first reimbursed prescription, and the end-of-follow-up events are listed. The text names the sources used to ascertain them: the Civil Registration System gives vital status and migration, and the follow-up row lists CPR, DNPR and NPR. The comparator is active, so the which-eligible-time clause does not apply.",
+   "evidence": [
+    {
+     "quote": "The index date was defined as the date of the first reimbursed prescription for either drug.",
+     "span": [
+      6242,
+      6334
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Follow‐up continued until the occurrence of an outcome, death, emigration, a maximum of 5 years or study end (January 31, 2024), whichever came first.",
+     "span": [
+      16816,
+      16966
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "the Danish Civil Registration System, which provides information on residence, migration and vital status since 1968",
+     "span": [
+      5472,
+      5588
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "6e",
+   "verdict": "reported",
+   "confidence": 0.6,
+   "rationale": "The protocol table's target-trial column names the three outcomes (GTI, UTI, phimosis) and says how each would be measured (inpatient/outpatient diagnosis or dispensing of specified agents). Timing comes from the follow-up row and the 1-, 3- and 5-year risk horizons. The three are treated as separate co-equal outcomes rather than one main outcome.",
+   "evidence": [
+    {
+     "quote": "Outcomes\tGTI (defined as receiving a diagnosis in an inpatient or outpatient setting or as a dispensing of clotrimazole).",
+     "span": [
+      47727,
+      47848
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "UTI (defined as receiving a diagnosis in an inpatient or outpatient setting or a dispensing of sulfamethizole, trimethoprim, pivmecillinam, or nitrofurantoin).",
+     "span": [
+      47849,
+      48008
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "Aalen-Johansen estimator to estimate 1-year, 3-year, and 5-year risks, risk differences, and risk ratios",
+     "span": [
+      48430,
+      48534
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "7e",
+   "verdict": "partial",
+   "confidence": 0.55,
+   "rationale": "The ascertainment algorithms are given in the methods, with ICD-10 and ATC code lists in Table S2. Validation of these specific outcome algorithms is not addressed: only general registry quality is cited, and misclassification is discussed qualitatively.",
+   "evidence": [
+    {
+     "quote": "UTI was defined as the first occurrence of either a hospital inpatient or outpatient clinic diagnosis of nephritis, renal abscess, cystitis, urethritis or urethral abscess or as redemption of a prescription for a urinary tract‐specific antibiotic.",
+     "span": [
+      7825,
+      8072
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "UTI\tICD-10 codes: N10, N11, N12, N136, N151, DN30, except N304, N340-341, N390",
+     "span": [
+      49374,
+      49452
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "First, despite the high quality of Danish registries [30, 31, 32], some misclassification of urogenital outcomes is possible.",
+     "span": [
+      29819,
+      29944
+     ],
+     "section": "discussion",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "6f",
+   "verdict": "partial",
+   "confidence": 0.5,
+   "rationale": "The intention-to-treat estimand is named, with risks, risk differences and risk ratios as effect measures. Death is a competing event, but the specification never sets out its role: the target-trial follow-up row leaves death out, and death as a competing risk appears only in the analysis description.",
+   "evidence": [
+    {
+     "quote": "Causal estimand\tIntention-to-treat: The effect of being assigned to either treatment strategy.",
+     "span": [
+      48308,
+      48402
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "Aalen-Johansen estimator to estimate 1-year, 3-year, and 5-year risks, risk differences, and risk ratios",
+     "span": [
+      48430,
+      48534
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "7f",
+   "verdict": "reported",
+   "confidence": 0.65,
+   "rationale": "The intention-to-treat contrast has an explicit observational counterpart: people are classified by the drug they start on the index date and followed regardless of later changes, without censoring at discontinuation or switching. Death is handled as a competing risk via Aalen-Johansen. The additional on-treatment analysis defines its censoring for non-adherence.",
+   "evidence": [
+    {
+     "quote": "We compared initiators of dapagliflozin with initiators of empagliflozin using an intention‐to‐treat approach, classifying individuals according to their initial treatment on their index date and following them for the entire study period, regardless of subsequent changes in therapy.",
+     "span": [
+      15378,
+      15662
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "IPT‐weighted cause‐specific cumulative risk curves for UTI, GTI and phimosis were estimated using the Aalen–Johansen method, accounting for death as a competing risk.",
+     "span": [
+      16968,
+      17134
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "We first conducted an on‐treatment analysis, in which individuals were censored at the time of treatment discontinuation or initiation of a drug from the comparator class.",
+     "span": [
+      17685,
+      17856
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "6g",
+   "verdict": "not_reported",
+   "confidence": 0.65,
+   "rationale": "The target-trial specification (Table S1, target trial column) names the intention-to-treat estimand and random assignment but never articulates the identifying assumptions (e.g. exchangeability under censoring for emigration/competing death) or the variables they involve; assumption language appears only in the emulation column.",
+   "evidence": []
+  },
+  {
+   "id": "7g.i",
+   "verdict": "partial",
+   "confidence": 0.55,
+   "rationale": "The emulation explicitly assumes random assignment conditional on IPT weighting over predefined baseline characteristics, with the confounder set listed and only light justification (e.g. lab values as known risk factors). No assumption is stated for censoring by emigration/administrative end, and the variable choice is not systematically justified.",
+   "evidence": [
+    {
+     "quote": "We assume random assignment after inverse-probability of treatment weighting based on predefined characteristics, to balance the distribution of potential confounders across the two treatment cohorts.",
+     "span": [
+      47380,
+      47580
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "Furthermore, we incorporated key laboratory values, including HbA1c and eGFR, in our IPT weighting, as these are known risk factors [6].",
+     "span": [
+      28395,
+      28531
+     ],
+     "section": "discussion",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Data on covariates were obtained from nationwide registries and are listed in Tables 1 and S2.",
+     "span": [
+      8779,
+      8873
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "7g.ii",
+   "verdict": "reported",
+   "confidence": 0.8,
+   "rationale": "Baseline confounders used in the weighting are defined in a supplement table with ICD-10/ATC/NPU codes, source registries and derivation notes, and lookback windows are stated (1 year for prescriptions, 10 years for hospital diagnoses).",
+   "evidence": [
+    {
+     "quote": "Table S2. Definitions of codes and variables used in the study.",
+     "span": [
+      38534,
+      38597
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "The look‐ back period is 1 year for reimbursed prescriptions and 10 years for hospital diagnoses.",
+     "span": [
+      14775,
+      14872
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Diabetes duration is time since the first occurrence of either 1) HbA1c measurements ≥ 6.5%, 2) hospital diagnosis of diabetes, or 3) reimbursed prescription for GLD.",
+     "span": [
+      51393,
+      51559
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "6h",
+   "verdict": "partial",
+   "confidence": 0.65,
+   "rationale": "The supplement's Table S1 does give a specification-level analysis plan for the single ITT estimand (Aalen-Johansen risks, RDs and RRs with IPT weighting), so there is a plan and the per-estimand requirement is met trivially. But the specification gives no modeling assumptions, no missing-data or loss-to-follow-up handling, and no subgroup or sensitivity plans. Complete-case analysis is mentioned only in the general methods, not as part of the target-trial specification.",
+   "evidence": [
+    {
+     "quote": "Aalen-Johansen estimator to estimate 1-year, 3-year, and 5-year risks, risk differences, and risk ratios using inverse probability of treatment weighting to adjust for covariates unbalanced at baseline.",
+     "span": [
+      48430,
+      48632
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "Causal estimand\tIntention-to-treat: The effect of being assigned to either treatment strategy.",
+     "span": [
+      48308,
+      48402
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    },
+    {
+     "quote": "We used bootstrapping with 500 samples to obtain 95% confidence intervals (CIs). Complete case analysis was conducted.",
+     "span": [
+      17300,
+      17418
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "7h.i",
+   "verdict": "reported",
+   "confidence": 0.75,
+   "rationale": "The confounding-adjustment machinery is described: logistic-regression propensity scores over the listed covariate set (Tables 1/S2), stabilised IPT weights with formula, SMD balance check, re-estimation in males for phimosis, Aalen–Johansen weighted risk estimation with bootstrap CIs, complete-case handling of missing data, and software (R 4.3). Sequential-trial and cloning clauses do not apply.",
+   "evidence": [
+    {
+     "quote": "Propensity scores (PSs) were computed using logistic regression models predicting the probability of initiating dapagliflozin versus empagliflozin.",
+     "span": [
+      15806,
+      15953
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Stabilised IPT weights then were calculated by dividing the overall proportion of dapagliflozin users by each PS for dapagliflozin and the overall proportion of empagliflozin users by one minus the PS for empagliflozin users.",
+     "span": [
+      15954,
+      16179
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "All analyses were performed using R, version 4.3.",
+     "span": [
+      17608,
+      17657
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "7h.ii",
+   "verdict": "partial",
+   "confidence": 0.65,
+   "rationale": "Two sensitivity analyses are described in Methods (on-treatment analysis with censoring and a 180-day grace period; restriction to severe outcome definitions), but the methods-side description gives no rationale for which bias each probes; the exposure-misclassification rationale for the on-treatment analysis appears only in the Discussion, and none is given for the severe-outcome analysis.",
+   "evidence": [
+    {
+     "quote": "We first conducted an on‐treatment analysis, in which individuals were censored at the time of treatment discontinuation or initiation of a drug from the comparator class.",
+     "span": [
+      17685,
+      17856
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "We then examined more severe cases of each outcome.",
+     "span": [
+      18249,
+      18300
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "To accommodate suboptimal adherence and dose adjustments among new users, we added a 180‐day grace period to the last treatment period, applied prospectively from the end of each prescription.",
+     "span": [
+      18055,
+      18247
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "verdict": "partial",
+   "confidence": 0.55,
+   "rationale": "The text gives the number of users assessed (119 406) and the number eligible and classified into each strategy, but the exclusions by reason sit only in an image flowchart (Figure S1) with no counts in the text. So the selection path is not fully recoverable. Sequential trials and cloning were not used.",
+   "evidence": [
+    {
+     "quote": "We identified 119 406 empagliflozin and dapagliflozin users. After applying eligibility criteria, the study population included 53 083 empagliflozin initiators and 33 349 dapagliflozin initiators (Figure S1).",
+     "span": [
+      18929,
+      19137
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "verdict": "reported",
+   "confidence": 0.9,
+   "rationale": "Table 1 shows baseline characteristics by strategy both crude and after IPT weighting, with SMDs. Table S3 does the same for the male subpopulation, and Figure S2 shows balance before and after weighting.",
+   "evidence": [
+    {
+     "quote": "TABLE 1 Baseline characteristics of dapagliflozin and empagliflozin initiators, crude and after IPT weighting, Denmark, 2015–2022.",
+     "span": [
+      9150,
+      9280
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "IPT weighting reduced all standardized mean differences to ≤ 0.01, except for initiation year (Figure S2).",
+     "span": [
+      20101,
+      20207
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "verdict": "partial",
+   "confidence": 0.65,
+   "rationale": "Median follow-up with IQR is reported by strategy for each outcome, and discontinuation and switching proportions (the censoring events for the on-treatment analysis) are given. But the reasons follow-up ended (outcome, death, emigration, administrative end) are not counted by strategy, and the on-treatment analysis has no censoring counts.",
+   "evidence": [
+    {
+     "quote": "The median follow‐up was 3.1 years [IQR, 1.7–5.0 years] among empagliflozin initiators and 2.6 years [IQR, 1.5–4.7 years] among dapagliflozin initiators.",
+     "span": [
+      20653,
+      20806
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "During the five‐year follow‐up period, 47% of empagliflozin initiators and 46% of dapagliflozin initiators discontinued treatment, while 1% of empagliflozin discontinuers and 4% of dapagliflozin users initiated the comparator study drug class (Figure S3).",
+     "span": [
+      20366,
+      20621
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "verdict": "reported",
+   "confidence": 0.55,
+   "rationale": "Table 1 and Table S3 give missing-data frequencies by strategy for the variables with missingness (HbA1c, eGFR), crude and weighted. There is no explicit statement that the other registry-derived variables are complete, which a strict assessor might score as partial.",
+   "evidence": [
+    {
+     "quote": "HbA1c missing\t1017 (1.9)\t1051 (3.2)\t\t1283 (2.4)\t803 (2.4)",
+     "span": [
+      11083,
+      11140
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "eGFR missing\t795 (1.5)\t824 (2.5)\t\t1003 (1.9)\t626 (1.9)",
+     "span": [
+      11431,
+      11485
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "verdict": "reported",
+   "confidence": 0.9,
+   "rationale": "Table 2 reports, for each outcome and strategy, event counts, events per 1000 person-years and IPT-weighted 1-, 3- and 5-year cumulative risks with 95% CIs, and the text repeats the per-strategy risks with CIs.",
+   "evidence": [
+    {
+     "quote": "Events\tEvents per 1000 py\tCumulative risk, % (95% CI)\tEvents\tEvents per 1000 py\tCumulative risk, % (95% CI)",
+     "span": [
+      21598,
+      21705
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "1 year\t5477\t110.9\t10.3 (10.1, 10.6)\t3525\t113.7\t10.6 (10.3, 10.9)",
+     "span": [
+      21741,
+      21805
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "The 1‐year risk of UTI was nearly identical for empagliflozin and dapagliflozin initiators: 10.3% (95% CI, 10.1–10.6) for empagliflozin versus 10.6% (95% CI, 10.3–10.9) for dapagliflozin.",
+     "span": [
+      20808,
+      20995
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "verdict": "reported",
+   "confidence": 0.9,
+   "rationale": "For each outcome (UTI, GTI, phimosis) at 1, 3 and 5 years, both risk differences and risk ratios are reported with bootstrap 95% CIs, covering absolute and relative scales.",
+   "evidence": [
+    {
+     "quote": "The corresponding RD was −0.2% (95% CI, −0.6–0.1) and the RR was 0.98 (95% CI, 0.95–1.01).",
+     "span": [
+      20996,
+      21086
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "(RD: 0.3% [95% CI, 0.1% to 0.5%], RR 1.14 [95% CI, 1.04% to 1.25%])",
+     "span": [
+      23996,
+      24063
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "corresponding to an RD of 0.2% (95% CI, 0.0% to 0.4%) and an RR of 1.23 (95% CI, 1.04–1.52)",
+     "span": [
+      25055,
+      25146
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "verdict": "reported",
+   "confidence": 0.8,
+   "rationale": "Both described sensitivity analyses (on-treatment with 180-day grace period; severe outcome definitions) have numerical RRs with CIs in the text and full risk/RD/RR tables in supplementary Tables S4 and S5; subgroup analyses are reported in figures.",
+   "evidence": [
+    {
+     "quote": "For UTIs, the 1‐year RR was 0.98 (95% CI, 0.95–1.02) and the 5‐year RR was 0.98 (95% CI, 0.95–1.02) for empagliflozin versus dapagliflozin initiators.",
+     "span": [
+      25823,
+      25973
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "For severe UTI, risks were comparable between empagliflozin and dapagliflozin users, with a 1‐year RR of 1.06 (95% CI, 0.92–1.25) and a 5‐year RR of 1.06 (95% CI, 0.97–1.16).",
+     "span": [
+      26220,
+      26394
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "1 year\t5,188\t111.8\t10.2 (10.0, 10.5)\t\t3,293\t113.9\t10.4 (10.1, 10.7)\t-0.2 (-0.5, 0.2)\t0.98 (0.95, 1.02)",
+     "span": [
+      59655,
+      59757
+     ],
+     "section": "supplement",
+     "source_document": "supplement:DOM-28-7367-s001.docx",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "verdict": "partial",
+   "confidence": 0.6,
+   "rationale": "The discussion summarises the key findings against the causal question and adds caution because the absolute risk differences are small. However, the interpretation is not explicitly conditioned on the identifying assumptions (e.g. no unmeasured confounding) or on the confidence intervals; the interpretation paragraphs only say 'observational study design' in general terms.",
+   "evidence": [
+    {
+     "quote": "In this population‐based cohort study emulating a target trial, we observed broadly comparable absolute risks of urogenital adverse events among empagliflozin and dapagliflozin initiators with Type 2 diabetes.",
+     "span": [
+      26748,
+      26957
+     ],
+     "section": "discussion",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "although such interpretations remain speculative given the small absolute risk differences seen in our observational study design",
+     "span": [
+      28681,
+      28810
+     ],
+     "section": "discussion",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Observed differences should be interpreted cautiously, given the small absolute risk differences.",
+     "span": [
+      34210,
+      34307
+     ],
+     "section": "discussion",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "verdict": "reported",
+   "confidence": 0.75,
+   "rationale": "The limitations cover gaps between protocol and data (outcome misclassification from prescription-defined and hospital-only capture, residual calendar-time imbalance). They also discuss whether the no-unmeasured-confounding assumption is plausible (lifestyle and BMI data were unavailable, checked against an external cohort), and they link ITT versus on-treatment differences to the sensitivity analyses.",
+   "evidence": [
+    {
+     "quote": "Our UTI definition may have missed episodes treated with antibiotics that have multiple indications, as these were not included in our definition.",
+     "span": [
+      29945,
+      30091
+     ],
+     "section": "discussion",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "Finally, although we used an active‐comparator design and weighting to balance key clinical and laboratory characteristics, some uncontrolled confounding cannot be excluded. Detailed data on lifestyle factors, socioeconomic status, hygiene‐related behaviours and BMI were not available.",
+     "span": [
+      32815,
+      33101
+     ],
+     "section": "discussion",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "The relative risk estimates for GTI and phimosis were modestly attenuated during longer follow‐up in the intention‐to‐treat analyses, whereas corresponding on‐treatment estimates remained more stable.",
+     "span": [
+      31831,
+      32031
+     ],
+     "section": "discussion",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "verdict": "not_reported",
+   "confidence": 0.7,
+   "rationale": "There is no ethics committee approval or exemption statement anywhere in the text. The only statement is about registration in the university's research repository, which is a data-protection record, not an ethics approval or waiver.",
+   "evidence": []
+  },
+  {
+   "id": "18",
+   "verdict": "reported",
+   "confidence": 0.55,
+   "rationale": "The registration status is stated explicitly, with a named repository and identifier numbers. Note that this is Aarhus University's institutional research repository (likely a data-protection record) rather than a protocol registry, so some assessors may score it lower.",
+   "evidence": [
+    {
+     "quote": "This study was registered at Aarhus University's research repository (No. 2016‐051‐000001/810; FSEID No. 00003734).",
+     "span": [
+      18771,
+      18886
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "verdict": "partial",
+   "confidence": 0.8,
+   "rationale": "Data availability is addressed (raw registry data cannot be shared; access only via the Danish Health Data Authority), but there is no statement about availability of analytic code.",
+   "evidence": [
+    {
+     "quote": "Under Danish law, researchers are not permitted to share raw registry data with third parties. To protect patient privacy, the combined dataset used in this study is accessible only through the National Danish Health Data Authority.",
+     "span": [
+      18538,
+      18770
+     ],
+     "section": "results",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "verdict": "partial",
+   "confidence": 0.8,
+   "rationale": "The funding source (Aarhus University) is disclosed, but no statement on the funder's role (or absence of role) in design, conduct, or reporting is given.",
+   "evidence": [
+    {
+     "quote": "This study was supported by Aarhus University.",
+     "span": [
+      34777,
+      34823
+     ],
+     "section": "other",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  },
+  {
+   "id": "21",
+   "verdict": "reported",
+   "confidence": 0.8,
+   "rationale": "A Conflicts of Interest section gives individual disclosures for each named author, including explicit none-relevant statements for the remaining authors.",
+   "evidence": [
+    {
+     "quote": "R.W.T. has given single presentations and lectures on medical research (with or without financial compensation; no permanent affiliation) for pharmaceutical companies, including AstraZeneca, Bayer, Boehringer Ingelheim, ",
+     "span": [
+      35095,
+      35314
+     ],
+     "section": "other",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "H.T.S. reports no potential conflicts of interest relevant to this article",
+     "span": [
+      35609,
+      35683
+     ],
+     "section": "other",
+     "source_document": "main",
+     "resolved": true
+    },
+    {
+     "quote": "C.L., M.N., Christina Vandenbroucke‐Grauls and M.D. report no potential conflicts of interest relevant to this article.",
+     "span": [
+      35841,
+      35960
+     ],
+     "section": "other",
+     "source_document": "main",
+     "resolved": true
+    }
+   ]
+  }
+ ],
+ "assessment_full": {
+  "manuscript_id": "PMC13341337",
+  "citation": "Ljungberg, C., Bonnesen, K., Schmidt, M., Vandenbroucke-Grauls, C., Dalager-Pedersen, M., Sørensen, H. T., Nørgaard, M., & Thomsen, R. W. (2026). Empagliflozin versus dapagliflozin and urogenital adverse events in type 2 diabetes: A target trial emulation. Diabetes, Obesity and Metabolism, 28(8), 7367–7379. https://doi.org/10.1111/dom.70937",
+  "spec_version": "target-0.1.0",
+  "mode": "scaffold",
+  "model": "external:claude-opus-5-5",
+  "temperature": 0.0,
+  "prompt_hash": "sha256:9c52b3b886bb418d255d1a3dda9cc6dcfadff1e8d8a54c771f717d09c1d5c744",
+  "prompt_template_version": "judge-prompt/0.1.0",
+  "extractor_version": "target-mcp-ingest/0.3.0 (pypdf)",
+  "text_sha256": "96ec4d427804fc4a166b1d27c17fcdd3a4746d33a3dba664e76730d65356d2fd",
+  "assessed_at": "2026-12-10T01:56:43+00:00",
+  "full_text_available": true,
+  "excluded_leaves": [],
+  "supplement_status": "user_provided",
+  "documents": [
+   {
+    "source": "main",
+    "kind": "main",
+    "filename": "<text>",
+    "char_start": 0,
+    "char_end": 37771,
+    "sha256": "aa013cc60311c0f08e432a25df39c8ef6cc49c2e75f94173050f2f4c3241e518",
+    "n_pages": null
+   },
+   {
+    "source": "supplement:DOM-28-7367-s001.docx",
+    "kind": "supplement",
+    "filename": "DOM-28-7367-s001.docx",
+    "char_start": 37832,
+    "char_end": 61793,
+    "sha256": "c1fc3c4c2783375f1578473d179daf7f3121959effe454e88a71c7541b49e55e",
+    "n_pages": null
+   }
+  ],
+  "items": [
+   {
+    "id": "1a",
+    "verdict": "reported",
+    "confidence": 0.8,
+    "rationale": "The abstract explicitly identifies the design as an observational new-user cohort study emulating a target trial, states the objective, and sketches the trial: eligibility (adult metformin users initiating either drug 2015-2022), compared strategies, outcomes (UTI, GTI, phimosis), follow-up horizon (1-year and 5-year risks) and the intention-to-treat contrast.",
+    "evidence": [
+     {
+      "quote": "This population‐based, active‐comparator, new‐user cohort study emulating a target trial included adult metformin users initiating empagliflozin or dapagliflozin during 2015–2022.",
+      "span": [
+       812,
+       991
+      ],
+      "section": "methods",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "We compared the risks of urinary tract infection (UTI), genital tract infection (GTI) and phimosis among adults with Type 2 diabetes who initiated empagliflozin versus dapagliflozin.",
+      "span": [
+       605,
+       787
+      ],
+      "section": "abstract",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "cumulative risks and risk ratios were estimated using an intention‐to‐treat approach",
+      "span": [
+       1269,
+       1353
+      ],
+      "section": "methods",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "1b",
+    "verdict": "partial",
+    "confidence": 0.65,
+    "rationale": "The abstract describes the data only generically as population-based, with pharmacy prescriptions and inpatient/outpatient/hospital diagnoses; no registry or database is named and even the country is not given. The observational, non-randomized nature is conveyed by the cohort-study framing, but source identity is vague.",
+    "evidence": [
+     {
+      "quote": "This population‐based, active‐comparator, new‐user cohort study",
+      "span": [
+       812,
+       875
+      ],
+      "section": "methods",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "We identified UTIs and GTIs through pharmacy antimicrobial prescriptions and inpatient or outpatient diagnoses. Phimosis was identified through hospital diagnoses and procedure codes.",
+      "span": [
+       992,
+       1175
+      ],
+      "section": "methods",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "1c",
+    "verdict": "partial",
+    "confidence": 0.8,
+    "rationale": "The abstract gives the adjustment approach (IPTW, intention-to-treat), quantified findings with 95% CIs, and conclusions, but does not state the key identifying assumptions (e.g., no unmeasured confounding) or other bias sources, which is one of the four required ingredients.",
+    "evidence": [
+     {
+      "quote": "Baseline characteristics were balanced using inverse probability of treatment weighting, and cumulative risks and risk ratios were estimated using an intention‐to‐treat approach.",
+      "span": [
+       1176,
+       1354
+      ],
+      "section": "methods",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "The weighted 1‐year UTI risk was similar between groups (empagliflozin 10.3% vs. dapagliflozin 10.6%, RR 0.98 [95% CI, 0.95–1.01]).",
+      "span": [
+       1522,
+       1653
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Initiation of empagliflozin versus dapagliflozin was associated with comparable absolute risks of urogenital adverse events, and slightly higher relative risks of GTI and phimosis among empagliflozin initiators",
+      "span": [
+       1932,
+       2142
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "verdict": "reported",
+    "confidence": 0.92,
+    "rationale": "The introduction summarises prior evidence on SGLT2i urogenital risks and states the gap: there is little direct comparative evidence for empagliflozin versus dapagliflozin, and phimosis has not been evaluated.",
+    "evidence": [
+     {
+      "quote": "While the increased risk of GTIs with SGLT2i use is well‐established [9, 10, 11, 12], evidence for UTIs in women and men remains inconsistent",
+      "span": [
+       2641,
+       2782
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "However, direct comparative evidence on urogenital safety for empagliflozin and dapagliflozin is limited.",
+      "span": [
+       3749,
+       3854
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Importantly, prior comparative studies have focused on hospitalized urogenital infections and have not been able to evaluate phimosis",
+      "span": [
+       4181,
+       4314
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "verdict": "partial",
+    "confidence": 0.75,
+    "rationale": "The introduction gives the population (adults with Type 2 diabetes), the strategies (initiating empagliflozin vs dapagliflozin) and the outcomes (UTI, GTI, phimosis). It does not give an end of follow-up or time horizon, so one of the four components is missing.",
+    "evidence": [
+     {
+      "quote": "We therefore conducted a large population‐based cohort study, emulating a target trial, to examine comparative risks of UTI, GTI and phimosis among adults with Type 2 diabetes initiating empagliflozin versus dapagliflozin.",
+      "span": [
+       4509,
+       4731
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "4",
+    "verdict": "partial",
+    "confidence": 0.6,
+    "rationale": "The reasons for using Danish registry data are only implied (empagliflozin and dapagliflozin make up nearly all SGLT2i use in Denmark; earlier studies could not assess phimosis). The paper never argues explicitly why emulating a target trial with these data is the right way to fill the gap. No randomized trial informed the design, so the citation clause does not apply.",
+    "evidence": [
+     {
+      "quote": "In Denmark, empagliflozin and dapagliflozin account for nearly all SGLT2i use [21].",
+      "span": [
+       3468,
+       3551
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Importantly, prior comparative studies have focused on hospitalized urogenital infections and have not been able to evaluate phimosis",
+      "span": [
+       4181,
+       4314
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "5",
+    "verdict": "reported",
+    "confidence": 0.82,
+    "rationale": "Each Danish registry is cited and described by purpose (mandatory routine registration in a tax-funded system), type, geography (nationwide Denmark), setting (hospital inpatient/outpatient/ED, community pharmacies, laboratories) and period covered. Linkage through the unique personal identifier is described.",
+    "evidence": [
+     {
+      "quote": "The trial emulation was conducted in Denmark, where the tax‐funded healthcare system requires registration of all healthcare encounters in nationwide databases.",
+      "span": [
+       5127,
+       5287
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Individual‐level linkage across registries is possible using the unique personal identifier assigned to all residents at birth or immigration [29].",
+      "span": [
+       5288,
+       5435
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "the Danish National Prescription Registry, which contains data on all reimbursed prescriptions dispensed at community pharmacies since 1995 [31]; and the Register of Laboratory Results for Research, which contains nationwide biochemical test results since 2015 [32].",
+      "span": [
+       5801,
+       6067
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "6a",
+    "verdict": "reported",
+    "confidence": 0.85,
+    "rationale": "Table S1's target-trial column states the eligibility criteria as protocol conditions: age, type 2 diabetes treated with metformin in the past 365 days, no prior SGLT2i, and no kidney failure defined by an eGFR threshold.",
+    "evidence": [
+     {
+      "quote": "Type 2 diabetes treated with metformin within the past 365 days.\nNo prior or current SGLT2i treatment.\nNo history of kidney failure (defined as an eGFR<30 ml/min/1.73 m2.",
+      "span": [
+       46017,
+       46187
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "7a",
+    "verdict": "reported",
+    "confidence": 0.72,
+    "rationale": "Section 2.2 explains how each criterion was found in the data: the first reimbursed prescription, no prior SGLT2i, metformin redeemed in the past year, the most recent eGFR, and 12 months of residence. Table S2 gives the ATC/NPU codes and registries. The deviation from the protocol (the residence requirement) is acknowledged in Table S1.",
+    "evidence": [
+     {
+      "quote": "cohort members were required to have redeemed at least one prescription for metformin with or without other glucose‐lowering therapies in the preceding year",
+      "span": [
+       6466,
+       6622
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "The eGFR value used was the most recent measurement prior to treatment initiation.",
+      "span": [
+       6848,
+       6930
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Same. In addition, patients were required to have resided in Denmark for at least 12 months before initiating treatment to ensure availability of baseline characteristics.",
+      "span": [
+       46188,
+       46359
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "6b",
+    "verdict": "reported",
+    "confidence": 0.6,
+    "rationale": "The strategies give the agent, once-daily frequency, starting and maximum doses, duration (the whole follow-up), the discontinuation rule (contraindication), dose adjustment by physicians, and the background glucose-lowering therapies allowed. Monitoring is not described, but the strategies are implementable as written for an ITT active-comparator trial.",
+    "evidence": [
+     {
+      "quote": "Once-daily treatment for the duration of follow-up, unless a contraindication (i.e., kidney failure) occurs, with either\nEmpagliflozin starting at 10 mg or 25 mg and escalating to a maximum of 25 mg, or\nDapagliflozin starting at 5 mg or 10 mg and escalating to a maximum of 10 mg",
+      "span": [
+       46454,
+       46733
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "Treating physicians allowed to adjust antihyperglycemic treatment, including SGLT2i, according to clinical guidelines and judgement",
+      "span": [
+       47072,
+       47203
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "All other glucose‐lowering therapies were allowed as background treatment, reflecting routine clinical care.",
+      "span": [
+       7425,
+       7533
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "7b",
+    "verdict": "reported",
+    "confidence": 0.7,
+    "rationale": "Exposure comes from the first redeemed prescription in the National Prescription Registry, and Table S2 gives the ATC codes. Adherence and discontinuation are built from days supplied with a 180-day grace period (used for the on-treatment analysis); the ITT primary contrast does not need adherence information.",
+    "evidence": [
+     {
+      "quote": "The treatment strategy was defined on the basis of the first SGLT2i prescription redeemed [33].",
+      "span": [
+       7329,
+       7424
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Empagliflozin\tATC codes: A10BK03, A10BD19, A10BD20, A10BD27\tNPR",
+      "span": [
+       48755,
+       48818
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "Treatment duration was estimated by summing the number of days supplied for each redeemed prescription, calculated as the number of packages dispensed multiplied by the number of doses per package.",
+      "span": [
+       17857,
+       18054
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "6c",
+    "verdict": "reported",
+    "confidence": 0.9,
+    "rationale": "The protocol table (Table S1) has a target-trial assignment row. It states random 1:1 assignment and that participants and physicians are unblinded, which meets the explicit random-assignment requirement.",
+    "evidence": [
+     {
+      "quote": "Randomly assigned in a 1:1 ratio to receive either the defined dose of empagliflozin or dapagliflozin",
+      "span": [
+       46889,
+       46990
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "Eligible individuals and treating physicians unblinded to the assigned treatment",
+      "span": [
+       46991,
+       47071
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "7c",
+    "verdict": "reported",
+    "confidence": 0.85,
+    "rationale": "Individuals were classified by the first SGLT2i dispensing after they met eligibility, on the index date, which is also the start of follow-up. The two active strategies can be told apart at time zero, so the cloning clause does not apply.",
+    "evidence": [
+     {
+      "quote": "Same, except individuals assigned to receive the defined dose of empagliflozin or dapagliflozin according to the first dispensing after fulfilment of the eligibility criteria.",
+      "span": [
+       47204,
+       47379
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "The treatment strategy was defined on the basis of the first SGLT2i prescription redeemed [33].",
+      "span": [
+       7329,
+       7424
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "classifying individuals according to their initial treatment on their index date and following them for the entire study period, regardless of subsequent changes in therapy",
+      "span": [
+       15489,
+       15661
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "6d",
+    "verdict": "reported",
+    "confidence": 0.85,
+    "rationale": "The target-trial follow-up row states that follow-up starts at treatment assignment. It also lists the end-of-follow-up events: outcome, emigration, 5 years, or administrative censoring on 31 January 2024.",
+    "evidence": [
+     {
+      "quote": "Intention-to-treat: From treatment assignment until an outcome, emigration, five-years of follow-up, or 31 January 2024 (administrative censoring), whichever occurs first",
+      "span": [
+       48117,
+       48287
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "7d",
+    "verdict": "reported",
+    "confidence": 0.75,
+    "rationale": "Data-level time zero is the index date, the date of the first reimbursed prescription, and the end-of-follow-up events are listed. The text names the sources used to ascertain them: the Civil Registration System gives vital status and migration, and the follow-up row lists CPR, DNPR and NPR. The comparator is active, so the which-eligible-time clause does not apply.",
+    "evidence": [
+     {
+      "quote": "The index date was defined as the date of the first reimbursed prescription for either drug.",
+      "span": [
+       6242,
+       6334
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Follow‐up continued until the occurrence of an outcome, death, emigration, a maximum of 5 years or study end (January 31, 2024), whichever came first.",
+      "span": [
+       16816,
+       16966
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "the Danish Civil Registration System, which provides information on residence, migration and vital status since 1968",
+      "span": [
+       5472,
+       5588
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "6e",
+    "verdict": "reported",
+    "confidence": 0.6,
+    "rationale": "The protocol table's target-trial column names the three outcomes (GTI, UTI, phimosis) and says how each would be measured (inpatient/outpatient diagnosis or dispensing of specified agents). Timing comes from the follow-up row and the 1-, 3- and 5-year risk horizons. The three are treated as separate co-equal outcomes rather than one main outcome.",
+    "evidence": [
+     {
+      "quote": "Outcomes\tGTI (defined as receiving a diagnosis in an inpatient or outpatient setting or as a dispensing of clotrimazole).",
+      "span": [
+       47727,
+       47848
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "UTI (defined as receiving a diagnosis in an inpatient or outpatient setting or a dispensing of sulfamethizole, trimethoprim, pivmecillinam, or nitrofurantoin).",
+      "span": [
+       47849,
+       48008
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "Aalen-Johansen estimator to estimate 1-year, 3-year, and 5-year risks, risk differences, and risk ratios",
+      "span": [
+       48430,
+       48534
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "7e",
+    "verdict": "partial",
+    "confidence": 0.55,
+    "rationale": "The ascertainment algorithms are given in the methods, with ICD-10 and ATC code lists in Table S2. Validation of these specific outcome algorithms is not addressed: only general registry quality is cited, and misclassification is discussed qualitatively.",
+    "evidence": [
+     {
+      "quote": "UTI was defined as the first occurrence of either a hospital inpatient or outpatient clinic diagnosis of nephritis, renal abscess, cystitis, urethritis or urethral abscess or as redemption of a prescription for a urinary tract‐specific antibiotic.",
+      "span": [
+       7825,
+       8072
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "UTI\tICD-10 codes: N10, N11, N12, N136, N151, DN30, except N304, N340-341, N390",
+      "span": [
+       49374,
+       49452
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "First, despite the high quality of Danish registries [30, 31, 32], some misclassification of urogenital outcomes is possible.",
+      "span": [
+       29819,
+       29944
+      ],
+      "section": "discussion",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "6f",
+    "verdict": "partial",
+    "confidence": 0.5,
+    "rationale": "The intention-to-treat estimand is named, with risks, risk differences and risk ratios as effect measures. Death is a competing event, but the specification never sets out its role: the target-trial follow-up row leaves death out, and death as a competing risk appears only in the analysis description.",
+    "evidence": [
+     {
+      "quote": "Causal estimand\tIntention-to-treat: The effect of being assigned to either treatment strategy.",
+      "span": [
+       48308,
+       48402
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "Aalen-Johansen estimator to estimate 1-year, 3-year, and 5-year risks, risk differences, and risk ratios",
+      "span": [
+       48430,
+       48534
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "7f",
+    "verdict": "reported",
+    "confidence": 0.65,
+    "rationale": "The intention-to-treat contrast has an explicit observational counterpart: people are classified by the drug they start on the index date and followed regardless of later changes, without censoring at discontinuation or switching. Death is handled as a competing risk via Aalen-Johansen. The additional on-treatment analysis defines its censoring for non-adherence.",
+    "evidence": [
+     {
+      "quote": "We compared initiators of dapagliflozin with initiators of empagliflozin using an intention‐to‐treat approach, classifying individuals according to their initial treatment on their index date and following them for the entire study period, regardless of subsequent changes in therapy.",
+      "span": [
+       15378,
+       15662
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "IPT‐weighted cause‐specific cumulative risk curves for UTI, GTI and phimosis were estimated using the Aalen–Johansen method, accounting for death as a competing risk.",
+      "span": [
+       16968,
+       17134
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "We first conducted an on‐treatment analysis, in which individuals were censored at the time of treatment discontinuation or initiation of a drug from the comparator class.",
+      "span": [
+       17685,
+       17856
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "6g",
+    "verdict": "not_reported",
+    "confidence": 0.65,
+    "rationale": "The target-trial specification (Table S1, target trial column) names the intention-to-treat estimand and random assignment but never articulates the identifying assumptions (e.g. exchangeability under censoring for emigration/competing death) or the variables they involve; assumption language appears only in the emulation column.",
+    "evidence": []
+   },
+   {
+    "id": "7g.i",
+    "verdict": "partial",
+    "confidence": 0.55,
+    "rationale": "The emulation explicitly assumes random assignment conditional on IPT weighting over predefined baseline characteristics, with the confounder set listed and only light justification (e.g. lab values as known risk factors). No assumption is stated for censoring by emigration/administrative end, and the variable choice is not systematically justified.",
+    "evidence": [
+     {
+      "quote": "We assume random assignment after inverse-probability of treatment weighting based on predefined characteristics, to balance the distribution of potential confounders across the two treatment cohorts.",
+      "span": [
+       47380,
+       47580
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "Furthermore, we incorporated key laboratory values, including HbA1c and eGFR, in our IPT weighting, as these are known risk factors [6].",
+      "span": [
+       28395,
+       28531
+      ],
+      "section": "discussion",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Data on covariates were obtained from nationwide registries and are listed in Tables 1 and S2.",
+      "span": [
+       8779,
+       8873
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "7g.ii",
+    "verdict": "reported",
+    "confidence": 0.8,
+    "rationale": "Baseline confounders used in the weighting are defined in a supplement table with ICD-10/ATC/NPU codes, source registries and derivation notes, and lookback windows are stated (1 year for prescriptions, 10 years for hospital diagnoses).",
+    "evidence": [
+     {
+      "quote": "Table S2. Definitions of codes and variables used in the study.",
+      "span": [
+       38534,
+       38597
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "The look‐ back period is 1 year for reimbursed prescriptions and 10 years for hospital diagnoses.",
+      "span": [
+       14775,
+       14872
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Diabetes duration is time since the first occurrence of either 1) HbA1c measurements ≥ 6.5%, 2) hospital diagnosis of diabetes, or 3) reimbursed prescription for GLD.",
+      "span": [
+       51393,
+       51559
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "6h",
+    "verdict": "partial",
+    "confidence": 0.65,
+    "rationale": "The supplement's Table S1 does give a specification-level analysis plan for the single ITT estimand (Aalen-Johansen risks, RDs and RRs with IPT weighting), so there is a plan and the per-estimand requirement is met trivially. But the specification gives no modeling assumptions, no missing-data or loss-to-follow-up handling, and no subgroup or sensitivity plans. Complete-case analysis is mentioned only in the general methods, not as part of the target-trial specification.",
+    "evidence": [
+     {
+      "quote": "Aalen-Johansen estimator to estimate 1-year, 3-year, and 5-year risks, risk differences, and risk ratios using inverse probability of treatment weighting to adjust for covariates unbalanced at baseline.",
+      "span": [
+       48430,
+       48632
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "Causal estimand\tIntention-to-treat: The effect of being assigned to either treatment strategy.",
+      "span": [
+       48308,
+       48402
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     },
+     {
+      "quote": "We used bootstrapping with 500 samples to obtain 95% confidence intervals (CIs). Complete case analysis was conducted.",
+      "span": [
+       17300,
+       17418
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "7h.i",
+    "verdict": "reported",
+    "confidence": 0.75,
+    "rationale": "The confounding-adjustment machinery is described: logistic-regression propensity scores over the listed covariate set (Tables 1/S2), stabilised IPT weights with formula, SMD balance check, re-estimation in males for phimosis, Aalen–Johansen weighted risk estimation with bootstrap CIs, complete-case handling of missing data, and software (R 4.3). Sequential-trial and cloning clauses do not apply.",
+    "evidence": [
+     {
+      "quote": "Propensity scores (PSs) were computed using logistic regression models predicting the probability of initiating dapagliflozin versus empagliflozin.",
+      "span": [
+       15806,
+       15953
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Stabilised IPT weights then were calculated by dividing the overall proportion of dapagliflozin users by each PS for dapagliflozin and the overall proportion of empagliflozin users by one minus the PS for empagliflozin users.",
+      "span": [
+       15954,
+       16179
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "All analyses were performed using R, version 4.3.",
+      "span": [
+       17608,
+       17657
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "7h.ii",
+    "verdict": "partial",
+    "confidence": 0.65,
+    "rationale": "Two sensitivity analyses are described in Methods (on-treatment analysis with censoring and a 180-day grace period; restriction to severe outcome definitions), but the methods-side description gives no rationale for which bias each probes; the exposure-misclassification rationale for the on-treatment analysis appears only in the Discussion, and none is given for the severe-outcome analysis.",
+    "evidence": [
+     {
+      "quote": "We first conducted an on‐treatment analysis, in which individuals were censored at the time of treatment discontinuation or initiation of a drug from the comparator class.",
+      "span": [
+       17685,
+       17856
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "We then examined more severe cases of each outcome.",
+      "span": [
+       18249,
+       18300
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "To accommodate suboptimal adherence and dose adjustments among new users, we added a 180‐day grace period to the last treatment period, applied prospectively from the end of each prescription.",
+      "span": [
+       18055,
+       18247
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "8",
+    "verdict": "partial",
+    "confidence": 0.55,
+    "rationale": "The text gives the number of users assessed (119 406) and the number eligible and classified into each strategy, but the exclusions by reason sit only in an image flowchart (Figure S1) with no counts in the text. So the selection path is not fully recoverable. Sequential trials and cloning were not used.",
+    "evidence": [
+     {
+      "quote": "We identified 119 406 empagliflozin and dapagliflozin users. After applying eligibility criteria, the study population included 53 083 empagliflozin initiators and 33 349 dapagliflozin initiators (Figure S1).",
+      "span": [
+       18929,
+       19137
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "9",
+    "verdict": "reported",
+    "confidence": 0.9,
+    "rationale": "Table 1 shows baseline characteristics by strategy both crude and after IPT weighting, with SMDs. Table S3 does the same for the male subpopulation, and Figure S2 shows balance before and after weighting.",
+    "evidence": [
+     {
+      "quote": "TABLE 1 Baseline characteristics of dapagliflozin and empagliflozin initiators, crude and after IPT weighting, Denmark, 2015–2022.",
+      "span": [
+       9150,
+       9280
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "IPT weighting reduced all standardized mean differences to ≤ 0.01, except for initiation year (Figure S2).",
+      "span": [
+       20101,
+       20207
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "10",
+    "verdict": "partial",
+    "confidence": 0.65,
+    "rationale": "Median follow-up with IQR is reported by strategy for each outcome, and discontinuation and switching proportions (the censoring events for the on-treatment analysis) are given. But the reasons follow-up ended (outcome, death, emigration, administrative end) are not counted by strategy, and the on-treatment analysis has no censoring counts.",
+    "evidence": [
+     {
+      "quote": "The median follow‐up was 3.1 years [IQR, 1.7–5.0 years] among empagliflozin initiators and 2.6 years [IQR, 1.5–4.7 years] among dapagliflozin initiators.",
+      "span": [
+       20653,
+       20806
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "During the five‐year follow‐up period, 47% of empagliflozin initiators and 46% of dapagliflozin initiators discontinued treatment, while 1% of empagliflozin discontinuers and 4% of dapagliflozin users initiated the comparator study drug class (Figure S3).",
+      "span": [
+       20366,
+       20621
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "11",
+    "verdict": "reported",
+    "confidence": 0.55,
+    "rationale": "Table 1 and Table S3 give missing-data frequencies by strategy for the variables with missingness (HbA1c, eGFR), crude and weighted. There is no explicit statement that the other registry-derived variables are complete, which a strict assessor might score as partial.",
+    "evidence": [
+     {
+      "quote": "HbA1c missing\t1017 (1.9)\t1051 (3.2)\t\t1283 (2.4)\t803 (2.4)",
+      "span": [
+       11083,
+       11140
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "eGFR missing\t795 (1.5)\t824 (2.5)\t\t1003 (1.9)\t626 (1.9)",
+      "span": [
+       11431,
+       11485
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "12",
+    "verdict": "reported",
+    "confidence": 0.9,
+    "rationale": "Table 2 reports, for each outcome and strategy, event counts, events per 1000 person-years and IPT-weighted 1-, 3- and 5-year cumulative risks with 95% CIs, and the text repeats the per-strategy risks with CIs.",
+    "evidence": [
+     {
+      "quote": "Events\tEvents per 1000 py\tCumulative risk, % (95% CI)\tEvents\tEvents per 1000 py\tCumulative risk, % (95% CI)",
+      "span": [
+       21598,
+       21705
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "1 year\t5477\t110.9\t10.3 (10.1, 10.6)\t3525\t113.7\t10.6 (10.3, 10.9)",
+      "span": [
+       21741,
+       21805
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "The 1‐year risk of UTI was nearly identical for empagliflozin and dapagliflozin initiators: 10.3% (95% CI, 10.1–10.6) for empagliflozin versus 10.6% (95% CI, 10.3–10.9) for dapagliflozin.",
+      "span": [
+       20808,
+       20995
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "13",
+    "verdict": "reported",
+    "confidence": 0.9,
+    "rationale": "For each outcome (UTI, GTI, phimosis) at 1, 3 and 5 years, both risk differences and risk ratios are reported with bootstrap 95% CIs, covering absolute and relative scales.",
+    "evidence": [
+     {
+      "quote": "The corresponding RD was −0.2% (95% CI, −0.6–0.1) and the RR was 0.98 (95% CI, 0.95–1.01).",
+      "span": [
+       20996,
+       21086
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "(RD: 0.3% [95% CI, 0.1% to 0.5%], RR 1.14 [95% CI, 1.04% to 1.25%])",
+      "span": [
+       23996,
+       24063
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "corresponding to an RD of 0.2% (95% CI, 0.0% to 0.4%) and an RR of 1.23 (95% CI, 1.04–1.52)",
+      "span": [
+       25055,
+       25146
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "14",
+    "verdict": "reported",
+    "confidence": 0.8,
+    "rationale": "Both described sensitivity analyses (on-treatment with 180-day grace period; severe outcome definitions) have numerical RRs with CIs in the text and full risk/RD/RR tables in supplementary Tables S4 and S5; subgroup analyses are reported in figures.",
+    "evidence": [
+     {
+      "quote": "For UTIs, the 1‐year RR was 0.98 (95% CI, 0.95–1.02) and the 5‐year RR was 0.98 (95% CI, 0.95–1.02) for empagliflozin versus dapagliflozin initiators.",
+      "span": [
+       25823,
+       25973
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "For severe UTI, risks were comparable between empagliflozin and dapagliflozin users, with a 1‐year RR of 1.06 (95% CI, 0.92–1.25) and a 5‐year RR of 1.06 (95% CI, 0.97–1.16).",
+      "span": [
+       26220,
+       26394
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "1 year\t5,188\t111.8\t10.2 (10.0, 10.5)\t\t3,293\t113.9\t10.4 (10.1, 10.7)\t-0.2 (-0.5, 0.2)\t0.98 (0.95, 1.02)",
+      "span": [
+       59655,
+       59757
+      ],
+      "section": "supplement",
+      "source_document": "supplement:DOM-28-7367-s001.docx",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "15",
+    "verdict": "partial",
+    "confidence": 0.6,
+    "rationale": "The discussion summarises the key findings against the causal question and adds caution because the absolute risk differences are small. However, the interpretation is not explicitly conditioned on the identifying assumptions (e.g. no unmeasured confounding) or on the confidence intervals; the interpretation paragraphs only say 'observational study design' in general terms.",
+    "evidence": [
+     {
+      "quote": "In this population‐based cohort study emulating a target trial, we observed broadly comparable absolute risks of urogenital adverse events among empagliflozin and dapagliflozin initiators with Type 2 diabetes.",
+      "span": [
+       26748,
+       26957
+      ],
+      "section": "discussion",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "although such interpretations remain speculative given the small absolute risk differences seen in our observational study design",
+      "span": [
+       28681,
+       28810
+      ],
+      "section": "discussion",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Observed differences should be interpreted cautiously, given the small absolute risk differences.",
+      "span": [
+       34210,
+       34307
+      ],
+      "section": "discussion",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "16",
+    "verdict": "reported",
+    "confidence": 0.75,
+    "rationale": "The limitations cover gaps between protocol and data (outcome misclassification from prescription-defined and hospital-only capture, residual calendar-time imbalance). They also discuss whether the no-unmeasured-confounding assumption is plausible (lifestyle and BMI data were unavailable, checked against an external cohort), and they link ITT versus on-treatment differences to the sensitivity analyses.",
+    "evidence": [
+     {
+      "quote": "Our UTI definition may have missed episodes treated with antibiotics that have multiple indications, as these were not included in our definition.",
+      "span": [
+       29945,
+       30091
+      ],
+      "section": "discussion",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "Finally, although we used an active‐comparator design and weighting to balance key clinical and laboratory characteristics, some uncontrolled confounding cannot be excluded. Detailed data on lifestyle factors, socioeconomic status, hygiene‐related behaviours and BMI were not available.",
+      "span": [
+       32815,
+       33101
+      ],
+      "section": "discussion",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "The relative risk estimates for GTI and phimosis were modestly attenuated during longer follow‐up in the intention‐to‐treat analyses, whereas corresponding on‐treatment estimates remained more stable.",
+      "span": [
+       31831,
+       32031
+      ],
+      "section": "discussion",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "17",
+    "verdict": "not_reported",
+    "confidence": 0.7,
+    "rationale": "There is no ethics committee approval or exemption statement anywhere in the text. The only statement is about registration in the university's research repository, which is a data-protection record, not an ethics approval or waiver.",
+    "evidence": []
+   },
+   {
+    "id": "18",
+    "verdict": "reported",
+    "confidence": 0.55,
+    "rationale": "The registration status is stated explicitly, with a named repository and identifier numbers. Note that this is Aarhus University's institutional research repository (likely a data-protection record) rather than a protocol registry, so some assessors may score it lower.",
+    "evidence": [
+     {
+      "quote": "This study was registered at Aarhus University's research repository (No. 2016‐051‐000001/810; FSEID No. 00003734).",
+      "span": [
+       18771,
+       18886
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "19",
+    "verdict": "partial",
+    "confidence": 0.8,
+    "rationale": "Data availability is addressed (raw registry data cannot be shared; access only via the Danish Health Data Authority), but there is no statement about availability of analytic code.",
+    "evidence": [
+     {
+      "quote": "Under Danish law, researchers are not permitted to share raw registry data with third parties. To protect patient privacy, the combined dataset used in this study is accessible only through the National Danish Health Data Authority.",
+      "span": [
+       18538,
+       18770
+      ],
+      "section": "results",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "20",
+    "verdict": "partial",
+    "confidence": 0.8,
+    "rationale": "The funding source (Aarhus University) is disclosed, but no statement on the funder's role (or absence of role) in design, conduct, or reporting is given.",
+    "evidence": [
+     {
+      "quote": "This study was supported by Aarhus University.",
+      "span": [
+       34777,
+       34823
+      ],
+      "section": "other",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   },
+   {
+    "id": "21",
+    "verdict": "reported",
+    "confidence": 0.8,
+    "rationale": "A Conflicts of Interest section gives individual disclosures for each named author, including explicit none-relevant statements for the remaining authors.",
+    "evidence": [
+     {
+      "quote": "R.W.T. has given single presentations and lectures on medical research (with or without financial compensation; no permanent affiliation) for pharmaceutical companies, including AstraZeneca, Bayer, Boehringer Ingelheim, ",
+      "span": [
+       35095,
+       35314
+      ],
+      "section": "other",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "H.T.S. reports no potential conflicts of interest relevant to this article",
+      "span": [
+       35609,
+       35683
+      ],
+      "section": "other",
+      "source_document": "main",
+      "resolved": true
+     },
+     {
+      "quote": "C.L., M.N., Christina Vandenbroucke‐Grauls and M.D. report no potential conflicts of interest relevant to this article.",
+      "span": [
+       35841,
+       35960
+      ],
+      "section": "other",
+      "source_document": "main",
+      "resolved": true
+     }
+    ]
+   }
+  ],
+  "section_rollups": {
+   "abstract": {
+    "reported": 1,
+    "partial": 2,
+    "not_reported": 0,
+    "not_applicable": 0
+   },
+   "introduction": {
+    "reported": 1,
+    "partial": 2,
+    "not_reported": 0,
+    "not_applicable": 0
+   },
+   "methods": {
+    "reported": 13,
+    "partial": 5,
+    "not_reported": 1,
+    "not_applicable": 0
+   },
+   "results": {
+    "reported": 5,
+    "partial": 2,
+    "not_reported": 0,
+    "not_applicable": 0
+   },
+   "discussion": {
+    "reported": 1,
+    "partial": 1,
+    "not_reported": 0,
+    "not_applicable": 0
+   },
+   "other": {
+    "reported": 2,
+    "partial": 2,
+    "not_reported": 1,
+    "not_applicable": 0
+   }
+  },
+  "unresolved_evidence_leaves": [],
+  "usage": null
+ }
+}

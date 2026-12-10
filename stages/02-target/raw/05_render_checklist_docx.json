@@ -1,0 +1,27 @@
+{
+ "call": {
+  "index": 5,
+  "tool": "render_checklist_docx",
+  "arguments": {
+   "manuscript_id": "PMC13341337",
+   "view": "enriched"
+  },
+  "at": "2026-12-10T01:56:43.071942+00:00",
+  "isError": false,
+  "elapsed_ms": 73
+ },
+ "structured": {
+  "path": "$WORKDIR/PMC13341337_TARGET_checklist.docx",
+  "view": "enriched",
+  "n_rows": 39,
+  "bytes": 49112,
+  "logo_applied": false,
+  "content_base64": "[base64 render omitted: 65484 chars, sha256 acfdb7d1c73b7fed3c1e02b9a870fcdda442544514eecb42ae6791395fd7cc2b; see docs/dedupe_report.json]",
+  "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "filename": "PMC13341337_TARGET_checklist.docx"
+ },
+ "arguments": {
+  "manuscript_id": "PMC13341337",
+  "view": "enriched"
+ }
+}

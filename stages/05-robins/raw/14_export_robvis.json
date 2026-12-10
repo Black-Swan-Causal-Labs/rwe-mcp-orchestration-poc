@@ -1,0 +1,113 @@
+{
+ "call": {
+  "request": "14_export_robvis.json",
+  "tool": "export_robvis",
+  "arguments": {
+   "review_id": "mcp-stack-poc",
+   "layout": "robins_i",
+   "labels": {
+    "UTI1y_ITT_empa_vs_dapa": "Ljungberg 2026 (1-y UTI, ITT)"
+   }
+  },
+  "at": "2026-12-10T02:19:32.831168+00:00",
+  "isError": false,
+  "elapsed_ms": 12
+ },
+ "arguments": {
+  "review_id": "mcp-stack-poc",
+  "layout": "robins_i",
+  "labels": {
+   "UTI1y_ITT_empa_vs_dapa": "Ljungberg 2026 (1-y UTI, ITT)"
+  }
+ },
+ "structured": {
+  "review_id": "mcp-stack-poc",
+  "layout": "robins_i",
+  "robvis_tool": "ROBINS-I",
+  "header": [
+   "Study",
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "D7",
+   "Overall",
+   "Weight"
+  ],
+  "rows": [
+   [
+    "Ljungberg 2026 (1-y UTI, ITT)",
+    "Moderate",
+    "Low",
+    "Low",
+    "NA",
+    "Low",
+    "Moderate",
+    "Low",
+    "Moderate",
+    "1"
+   ]
+  ],
+  "n_results": 1,
+  "losses": [
+   "1 of 1 records are NOT final — they carry unratified reviewer-prior answers, overrides, or an unratified P1. A published figure should not present them as settled: ['UTI1y_ITT_empa_vs_dapa']",
+   "Weight is 1 for every row (equal weighting). robvis's weighted bar chart implies precision weighting; do not present it as such without supplying real meta-analysis weights."
+  ],
+  "summary": {
+   "n_results": 1,
+   "n_documents": 1,
+   "n_variant_a": 1,
+   "n_variant_b": 0,
+   "n_not_final": 1,
+   "per_domain": {
+    "1": {
+     "moderate": 1
+    },
+    "2": {
+     "low": 1
+    },
+    "3": {
+     "low": 1
+    },
+    "4": {
+     "low": 1
+    },
+    "5": {
+     "moderate": 1
+    },
+    "6": {
+     "low": 1
+    }
+   },
+   "overall": {
+    "moderate": 1
+   },
+   "spec_versions": [
+    "robins-i-v2-cohort-0.1.0"
+   ],
+   "algorithm_fingerprints": [
+    "sha256:da46a69afa13"
+   ],
+   "source_status": [
+    "draft (20 Nov 2025 release, subject to change)"
+   ]
+  },
+  "slot_mapping": {
+   "V1 D1": "V2 domain 1 — Bias due to confounding",
+   "V1 D2": "V2 domain 3 — Bias in selection of participants",
+   "V1 D3": "V2 domain 2 — Bias in classification of interventions",
+   "V1 D4": "no V2 counterpart (deviations domain dropped in V2) — written NA",
+   "V1 D5": "V2 domain 4 — Bias due to missing data",
+   "V1 D6": "V2 domain 5 — Bias in measurement of the outcome",
+   "V1 D7": "V2 domain 6 — Bias in selection of the reported result"
+  },
+  "csv": "Study,D1,D2,D3,D4,D5,D6,D7,Overall,Weight\n\"Ljungberg 2026 (1-y UTI, ITT)\",Moderate,Low,Low,NA,Low,Moderate,Low,Moderate,1\n",
+  "content_base64": "U3R1ZHksRDEsRDIsRDMsRDQsRDUsRDYsRDcsT3ZlcmFsbCxXZWlnaHQKIkxqdW5nYmVyZyAyMDI2ICgxLXkgVVRJLCBJVFQpIixNb2RlcmF0ZSxMb3csTG93LE5BLExvdyxNb2RlcmF0ZSxMb3csTW9kZXJhdGUsMQo=",
+  "content_type": "text/csv; charset=utf-8",
+  "filename": "mcp-stack-poc_robvis_robins_i.csv",
+  "usage": "Upload to https://mcguinlu.shinyapps.io/robvis/ and select tool = 'ROBINS-I'. Cite robvis: McGuinness LA, Higgins JPT. Risk-of-bias VISualization (robvis). Res Synth Methods 2021;12:55-61."
+ },
+ "text": null
+}

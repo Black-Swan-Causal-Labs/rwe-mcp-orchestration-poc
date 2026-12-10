@@ -1,0 +1,10 @@
+{
+  "schema": "rwe-mcp-orchestration-poc/launch v1",
+  "note": "$MCP_HOME is any scratch directory (the experiment used a temporary directory in each thread's cloud container). Clone and build per docs/reproduction.md.",
+  "servers": {
+    "target-mcp": {"command": "$MCP_HOME/target-mcp/.venv/bin/python", "args": ["-m", "target_mcp.server"], "cwd": "$MCP_HOME/target-mcp", "pin": "88f44bc7dd4475beb015583e94b0ff17fa464611"},
+    "dagstudio-mcp": {"command": "node", "args": ["$MCP_HOME/dagstudio-mcp/dist/index.js"], "cwd": "$MCP_HOME/dagstudio-mcp", "pin": "ba5488dad3a416ca2baaedfd79a20cb7527af1aa", "requires": "Node >= 20"},
+    "robins-i-mcp": {"command": "uvx", "args": ["robins-i-mcp==0.1.0"]}
+  },
+  "client": {"python_package": "mcp>=1.9,<2", "why_pinned": "mcp 2.x renamed InitializeResult.serverInfo, which breaks the drivers (see technical report, W1)"}
+}

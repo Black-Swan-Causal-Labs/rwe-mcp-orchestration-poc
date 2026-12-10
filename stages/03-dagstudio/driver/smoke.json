@@ -1,0 +1,8 @@
+[
+ {
+  "tool": "parse_dagitty",
+  "arguments": {
+   "dagitty_string": "dag { L -> A; L -> Y; A -> Y; A [exposure]; Y [outcome] }"
+  }
+ }
+]

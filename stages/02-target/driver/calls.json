@@ -1,0 +1,52 @@
+[
+ {
+  "tool": "get_checklist",
+  "arguments": {}
+ },
+ {
+  "tool": "parse_manuscript",
+  "arguments": {
+   "document": "@file:$WORKDIR/fulltext.PMC13341337.txt",
+   "manuscript_id": "PMC13341337",
+   "supplements": [
+    "$WORKDIR/DOM-28-7367-s001.docx"
+   ],
+   "citation": "Ljungberg, C., Bonnesen, K., Schmidt, M., Vandenbroucke-Grauls, C., Dalager-Pedersen, M., Sørensen, H. T., Nørgaard, M., & Thomsen, R. W. (2026). Empagliflozin versus dapagliflozin and urogenital adverse events in type 2 diabetes: A target trial emulation. Diabetes, Obesity and Metabolism, 28(8), 7367–7379. https://doi.org/10.1111/dom.70937"
+  }
+ },
+ {
+  "tool": "assess_manuscript",
+  "arguments": {
+   "document": "$call[1].text_sha256",
+   "manuscript_id": "PMC13341337",
+   "mode": "scaffold"
+  }
+ },
+ {
+  "tool": "submit_scaffold_verdicts",
+  "wait_for": "$WORKDIR/verdicts.ready",
+  "arguments": {
+   "text_sha256": "$call[1].text_sha256",
+   "items": "@json:$WORKDIR/verdicts.json",
+   "model": "claude-opus-5-5",
+   "report_formats": [
+    "html",
+    "markdown"
+   ]
+  }
+ },
+ {
+  "tool": "render_checklist",
+  "arguments": {
+   "manuscript_id": "PMC13341337",
+   "view": "official"
+  }
+ },
+ {
+  "tool": "render_checklist_docx",
+  "arguments": {
+   "manuscript_id": "PMC13341337",
+   "view": "enriched"
+  }
+ }
+]

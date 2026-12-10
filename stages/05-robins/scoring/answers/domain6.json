@@ -1,0 +1,63 @@
+{
+ "domain": 6,
+ "answers": [
+  {
+   "question": "6.1",
+   "response": "NI",
+   "evidence_mode": "manuscript_absent",
+   "rationale": "No registered protocol, SAP or dated prespecification found. The only registration is an institutional data-protection record (Aarhus University repository / FSEID), not a protocol registry. Table S1 cannot be shown to predate the analysis.",
+   "search_terms": [
+    "protocol",
+    "registered",
+    "preregistered",
+    "pre-registered",
+    "ClinicalTrials",
+    "ENCePP",
+    "EU PAS",
+    "statistical analysis plan",
+    "analysis plan",
+    "a priori",
+    "predefined",
+    "prespecified",
+    "pre-specified",
+    "primary outcome",
+    "post hoc"
+   ]
+  },
+  {
+   "question": "6.2",
+   "response": "PN",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "UTI has a single definition; all three time points with RD and RR are reported for every outcome, plus severe UTI. The 1-year time point was chosen by the pipeline, not the authors.",
+   "quotes": [
+    "[verbatim excerpt omitted here (23 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+    "UTI, GTI and phimosis were assessed as separate outcomes",
+    "We then examined more severe cases of each outcome."
+   ]
+  },
+  {
+   "question": "6.3",
+   "response": "PN",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "ITT is stated as primary; on-treatment and severe-outcome analyses are labelled sensitivity analyses and fully reported.",
+   "quotes": [
+    "[verbatim excerpt omitted here (7 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+    "[verbatim excerpt omitted here (26 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+    "[verbatim excerpt omitted here (13 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+   ]
+  },
+  {
+   "question": "6.4",
+   "response": "PN",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "The assessed result is whole-cohort; subgroup analyses by five characteristics are reported for every outcome and time point.",
+   "quotes": [
+    "[verbatim excerpt omitted here (23 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+    "[verbatim excerpt omitted here (19 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+   ]
+  }
+ ],
+ "support": "No registered protocol or statistical analysis plan is cited; the only registration is an institutional data-protection record, and Table S1 cannot be shown to predate the analysis (6.1 NI). Reporting is full and consistent: UTI, GTI and phimosis are co-equal with single definitions, each reported at 1, 3 and 5 years as RD and RR; ITT is designated primary; on-treatment, severe-outcome and subgroup analyses are reported in full; non-null results are reported alongside null ones. The 1-year ITT UTI result was chosen by the assessment pipeline, not singled out by the authors.",
+ "direction_of_bias": "Unpredictable (no evidence of selective reporting)",
+ "scorer_notes": "Server absence search on 'registered' will hit the FSEID data-protection registration; human should confirm it is not a protocol registration. Pipeline selection of the result (qualification B) is not author selective reporting but is recorded."
+}

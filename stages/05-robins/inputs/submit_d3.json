@@ -1,0 +1,39 @@
+{
+ "result_id": "UTI1y_ITT_empa_vs_dapa",
+ "domain": 3,
+ "answers": [
+  {
+   "question": "3.1",
+   "response": "Y",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Active-comparator new-user design. Time zero is the first reimbursed SGLT2i prescription, at which treatment is assigned; ITT follow-up and outcome counting start on the index date, so no post-initiation follow-up is dropped and prevalent users are excluded.",
+   "quotes": [
+    "The index date was defined as the date of the first reimbursed prescription for either drug.",
+    "participants were considered exposed starting on their index date and continuing throughout follow‐up, without censoring at the time of drug discontinuation or a switch",
+    "assigned to receive the defined dose of empagliflozin or dapagliflozin according to the first dispensing after fulfilment of the eligibility criteria"
+   ]
+  },
+  {
+   "question": "3.2",
+   "response": "N",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Outcomes are counted from the index date with no lag, blanking or induction window. The 180-day grace period applies only to the on-treatment sensitivity analysis.",
+   "quotes": [
+    "Follow‐up continued until the occurrence of an outcome, death, emigration, a maximum of 5 years or study end (January 31, 2024), whichever came first."
+   ]
+  },
+  {
+   "question": "3.3",
+   "response": "N",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Every eligibility criterion is measured at or before time zero; no entry depends on post-initiation characteristics. Complete-case handling belongs to domain 4.",
+   "quotes": [
+    "The eGFR value used was the most recent measurement prior to treatment initiation.",
+    "Only individuals with at least 12 months of residence in Denmark before the index date were included to ensure complete baseline data.",
+    "cohort members were required to have redeemed at least one prescription for metformin with or without other glucose‐lowering therapies in the preceding year"
+   ]
+  }
+ ],
+ "support": "Active-comparator new-user target trial emulation. Time zero is the first reimbursed empagliflozin or dapagliflozin prescription after all eligibility criteria are met, and all criteria (age, metformin in preceding year, no prior SGLT2i, most recent pre-initiation eGFR, 12 months residence) are assessed at or before it. Assignment, start of follow-up and outcome ascertainment coincide at the index date, and the ITT analysis counts outcomes from day 0, so there is no immortal time or prevalent-user selection (3.1 Y, 3.2 N). Selection does not depend on post-initiation characteristics (3.3 N); 3.4 to 3.8 are not reached.",
+ "direction_of_bias": "No direction predicted for selection bias"
+}

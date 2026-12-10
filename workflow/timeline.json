@@ -1,0 +1,30 @@
+{
+  "schema": "rwe-mcp-orchestration-poc/timeline v1",
+  "source": "Claude Projects (Beta) thread metadata and message timestamps, read from the project on 2026-12-10. All times UTC. Thread wall-clock spans include agent reasoning, scripting, subagent fan-out and file writing, not only MCP server time.",
+  "events": [
+    {"t": "2026-12-10T01:32:24Z", "actor": "human", "what": "Initial conversational request describing the MCP stack (prompts/00)"},
+    {"t": "2026-12-10T01:36:33Z", "actor": "human", "what": "Server list, local-first preference, six-step workflow (prompts/01)"},
+    {"t": "2026-12-10T01:36:43Z", "actor": "coordinator", "what": "Thread started: Stage 0 connectivity"},
+    {"t": "2026-12-10T01:39:52Z", "actor": "stage-0 thread", "what": "Connectivity report; thread resolved 01:39:53Z"},
+    {"t": "2026-12-10T01:47:38Z", "actor": "human", "what": "POC objectives, paper criteria, exclusion of one named publication [name redacted] (prompts/02)"},
+    {"t": "2026-12-10T01:47:47Z", "actor": "coordinator", "what": "Thread started: Stage 1 PubMed selection"},
+    {"t": "2026-12-10T01:51:59Z", "actor": "stage-1 thread", "what": "Paper selected; supplement upload requested (dependency on human)"},
+    {"t": "2026-12-10T01:52:46Z", "actor": "human", "what": "Uploaded supplement DOM-28-7367-s001.docx"},
+    {"t": "2026-12-10T01:52:57Z", "actor": "coordinator", "what": "Thread started: Stage 2 TARGET"},
+    {"t": "2026-12-10T01:59:14Z", "actor": "stage-2 thread", "what": "TARGET report (39/39 leaves, stamp TGT-73592AA95DAD)"},
+    {"t": "2026-12-10T01:59:27Z", "actor": "coordinator", "what": "Thread started: Stage 3 DAG Studio"},
+    {"t": "2026-12-10T02:05:09Z", "actor": "stage-3 thread", "what": "DAG Studio report; review packet issued; pipeline paused for human review"},
+    {"t": "2026-12-10T02:10:40Z", "actor": "human", "what": "Stage 4 approval with qualifications A-C (prompts/03)"},
+    {"t": "2026-12-10T02:10:50Z", "actor": "coordinator", "what": "Thread started: Stage 5 ROBINS-I V2"},
+    {"t": "2026-12-10T02:20:53Z", "actor": "stage-5 thread", "what": "ROBINS-I V2 report (overall Moderate, provisional; 1.1 and 4.3 await ratification)"},
+    {"t": "2026-12-10T03:07:08Z", "actor": "human", "what": "Request to document the experiment as this repository (prompts/04)"}
+  ],
+  "stage_wall_clock": [
+    {"stage": "0 connectivity", "start": "2026-12-10T01:36:43Z", "end": "2026-12-10T01:39:52Z"},
+    {"stage": "1 PubMed", "start": "2026-12-10T01:47:47Z", "end": "2026-12-10T01:51:59Z"},
+    {"stage": "2 TARGET", "start": "2026-12-10T01:52:57Z", "end": "2026-12-10T01:59:14Z"},
+    {"stage": "3 DAG Studio", "start": "2026-12-10T01:59:27Z", "end": "2026-12-10T02:05:09Z"},
+    {"stage": "4 human review (waiting on human)", "start": "2026-12-10T02:05:09Z", "end": "2026-12-10T02:10:40Z"},
+    {"stage": "5 ROBINS-I V2", "start": "2026-12-10T02:10:50Z", "end": "2026-12-10T02:20:53Z"}
+  ]
+}

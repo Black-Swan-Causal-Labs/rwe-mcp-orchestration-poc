@@ -1,0 +1,516 @@
+{
+ "exposure": "SGLT2i_Empa",
+ "outcome": "UTI_1y",
+ "measured_nodes": [
+  "Age",
+  "Sex",
+  "CalendarYear",
+  "DiabetesDuration",
+  "DiabetesComplications",
+  "GlucoseLoweringTx",
+  "HbA1c",
+  "eGFR",
+  "PriorUrogenitalInfection",
+  "UrogenitalPathology_Surgery",
+  "Comorbidities",
+  "Comedications",
+  "Frailty_HealthcareUse",
+  "Obesity_dx"
+ ],
+ "latent_nodes": [
+  "BMI",
+  "Lifestyle",
+  "SES",
+  "Hygiene"
+ ],
+ "post_baseline_nodes": [
+  "Glycosuria",
+  "Discontinuation_Switch",
+  "Death"
+ ],
+ "paper_adjustment_set": [
+  "Age",
+  "CalendarYear",
+  "Comedications",
+  "Comorbidities",
+  "DiabetesComplications",
+  "DiabetesDuration",
+  "Frailty_HealthcareUse",
+  "GlucoseLoweringTx",
+  "HbA1c",
+  "Obesity_dx",
+  "PriorUrogenitalInfection",
+  "Sex",
+  "UrogenitalPathology_Surgery",
+  "eGFR"
+ ],
+ "covariate_to_node": {
+  "age": "Age",
+  "sex (male)": "Sex",
+  "index (calendar) year 2015-2022": "CalendarYear",
+  "diabetes duration": "DiabetesDuration",
+  "retinopathy": "DiabetesComplications",
+  "neuropathy": "DiabetesComplications",
+  "nephropathy": "DiabetesComplications",
+  "insulin therapy": "GlucoseLoweringTx",
+  "GLP-1RA": "GlucoseLoweringTx",
+  "DPP4 inhibitors": "GlucoseLoweringTx",
+  "sulfonylureas": "GlucoseLoweringTx",
+  "other diabetes treatment": "GlucoseLoweringTx",
+  "HbA1c category (<6.5, 6.5-7.4, >=7.5, missing)": "HbA1c",
+  "eGFR category (<45, 45-59, 60-89, >=90, missing)": "eGFR",
+  "atherosclerotic cardiovascular disease": "Comorbidities",
+  "heart failure": "Comorbidities",
+  "solid cancer (not urogenital)": "Comorbidities",
+  "urogenital cancer": "UrogenitalPathology_Surgery",
+  "haematological cancer": "Comorbidities",
+  "COPD": "Comorbidities",
+  "hospital-diagnosed obesity": "Obesity_dx",
+  "urological surgery": "UrogenitalPathology_Surgery",
+  "genital surgery": "UrogenitalPathology_Surgery",
+  "UTI 1 year prior": "PriorUrogenitalInfection",
+  "GTI 1 year prior": "PriorUrogenitalInfection",
+  "UTI 10 years prior": "PriorUrogenitalInfection",
+  "GTI 10 years prior": "PriorUrogenitalInfection",
+  "benign prostatic hypertrophy": "UrogenitalPathology_Surgery",
+  "urinary incontinence": "UrogenitalPathology_Surgery",
+  "urinary stone/obstruction": "UrogenitalPathology_Surgery",
+  "psoriasis": "Comorbidities",
+  "lichen planus": "UrogenitalPathology_Surgery",
+  "lichen sclerosus": "UrogenitalPathology_Surgery",
+  "dermatitis and eczema": "Comorbidities",
+  "antihypertensive drugs": "Comedications",
+  "thiazide diuretics": "Comedications",
+  "loop diuretics": "Comedications",
+  "statins": "Comedications",
+  "antiplatelet drugs": "Comedications",
+  "oral glucocorticoids": "Comedications",
+  "topical glucocorticoids": "Comedications",
+  "NSAIDs": "Comedications",
+  "immunosuppressive drugs": "Comedications",
+  "hormone replacement therapy": "Comedications",
+  "mental disorder": "Frailty_HealthcareUse",
+  "alcoholism": "Frailty_HealthcareUse",
+  "dementia": "Frailty_HealthcareUse",
+  "hospital outpatient contacts 1 year prior (0, 1-2, >=3)": "Frailty_HealthcareUse",
+  "hospital admissions 1 year prior (0, 1-4, >=5)": "Frailty_HealthcareUse"
+ },
+ "node_to_covariates": {
+  "Age": [
+   "age"
+  ],
+  "Sex": [
+   "sex (male)"
+  ],
+  "CalendarYear": [
+   "index (calendar) year 2015-2022"
+  ],
+  "DiabetesDuration": [
+   "diabetes duration"
+  ],
+  "DiabetesComplications": [
+   "retinopathy",
+   "neuropathy",
+   "nephropathy"
+  ],
+  "GlucoseLoweringTx": [
+   "insulin therapy",
+   "GLP-1RA",
+   "DPP4 inhibitors",
+   "sulfonylureas",
+   "other diabetes treatment"
+  ],
+  "HbA1c": [
+   "HbA1c category (<6.5, 6.5-7.4, >=7.5, missing)"
+  ],
+  "eGFR": [
+   "eGFR category (<45, 45-59, 60-89, >=90, missing)"
+  ],
+  "PriorUrogenitalInfection": [
+   "UTI 1 year prior",
+   "GTI 1 year prior",
+   "UTI 10 years prior",
+   "GTI 10 years prior"
+  ],
+  "UrogenitalPathology_Surgery": [
+   "urogenital cancer",
+   "urological surgery",
+   "genital surgery",
+   "benign prostatic hypertrophy",
+   "urinary incontinence",
+   "urinary stone/obstruction",
+   "lichen planus",
+   "lichen sclerosus"
+  ],
+  "Comorbidities": [
+   "atherosclerotic cardiovascular disease",
+   "heart failure",
+   "solid cancer (not urogenital)",
+   "haematological cancer",
+   "COPD",
+   "psoriasis",
+   "dermatitis and eczema"
+  ],
+  "Comedications": [
+   "antihypertensive drugs",
+   "thiazide diuretics",
+   "loop diuretics",
+   "statins",
+   "antiplatelet drugs",
+   "oral glucocorticoids",
+   "topical glucocorticoids",
+   "NSAIDs",
+   "immunosuppressive drugs",
+   "hormone replacement therapy"
+  ],
+  "Frailty_HealthcareUse": [
+   "mental disorder",
+   "alcoholism",
+   "dementia",
+   "hospital outpatient contacts 1 year prior (0, 1-2, >=3)",
+   "hospital admissions 1 year prior (0, 1-4, >=5)"
+  ],
+  "Obesity_dx": [
+   "hospital-diagnosed obesity"
+  ]
+ },
+ "edges_v1": [
+  {
+   "src": "Age",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "Age",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "Sex",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "Sex",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "CalendarYear",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "CalendarYear",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "DiabetesDuration",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "DiabetesDuration",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "DiabetesComplications",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "DiabetesComplications",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "GlucoseLoweringTx",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "GlucoseLoweringTx",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "HbA1c",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "HbA1c",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "eGFR",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "eGFR",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "PriorUrogenitalInfection",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "PriorUrogenitalInfection",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "UrogenitalPathology_Surgery",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "UrogenitalPathology_Surgery",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "Comorbidities",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "Comorbidities",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "Comedications",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "Comedications",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "Frailty_HealthcareUse",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "Frailty_HealthcareUse",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "Obesity_dx",
+   "tgt": "SGLT2i_Empa",
+   "basis": "paper: covariate in PS model (predicts initiation)"
+  },
+  {
+   "src": "Obesity_dx",
+   "tgt": "UTI_1y",
+   "basis": "paper: covariate in PS model (confounder)"
+  },
+  {
+   "src": "SGLT2i_Empa",
+   "tgt": "UTI_1y",
+   "basis": "effect of interest (ITT)"
+  },
+  {
+   "src": "Age",
+   "tgt": "DiabetesDuration",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "Age",
+   "tgt": "Comorbidities",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "Age",
+   "tgt": "Frailty_HealthcareUse",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "Age",
+   "tgt": "eGFR",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "Age",
+   "tgt": "UrogenitalPathology_Surgery",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "Sex",
+   "tgt": "UrogenitalPathology_Surgery",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "Sex",
+   "tgt": "PriorUrogenitalInfection",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "DiabetesDuration",
+   "tgt": "DiabetesComplications",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "DiabetesDuration",
+   "tgt": "GlucoseLoweringTx",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "DiabetesComplications",
+   "tgt": "eGFR",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "HbA1c",
+   "tgt": "GlucoseLoweringTx",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "Comorbidities",
+   "tgt": "Comedications",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "Comorbidities",
+   "tgt": "Frailty_HealthcareUse",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "CalendarYear",
+   "tgt": "GlucoseLoweringTx",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "UrogenitalPathology_Surgery",
+   "tgt": "PriorUrogenitalInfection",
+   "basis": "agent-proposed covariate-covariate edge (not from paper)"
+  },
+  {
+   "src": "BMI",
+   "tgt": "Obesity_dx",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "BMI",
+   "tgt": "HbA1c",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "BMI",
+   "tgt": "Comorbidities",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "BMI",
+   "tgt": "UTI_1y",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "Lifestyle",
+   "tgt": "BMI",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "Lifestyle",
+   "tgt": "Comorbidities",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "Lifestyle",
+   "tgt": "UTI_1y",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "SES",
+   "tgt": "Lifestyle",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "SES",
+   "tgt": "Hygiene",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "SES",
+   "tgt": "Comorbidities",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "SES",
+   "tgt": "Frailty_HealthcareUse",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "Hygiene",
+   "tgt": "UTI_1y",
+   "basis": "paper names factor as unmeasured; agent-proposed edge"
+  },
+  {
+   "src": "SGLT2i_Empa",
+   "tgt": "Glycosuria",
+   "basis": "agent-proposed mediator (SGLT2i mechanism); post-baseline"
+  },
+  {
+   "src": "Glycosuria",
+   "tgt": "UTI_1y",
+   "basis": "agent-proposed mediator"
+  },
+  {
+   "src": "SGLT2i_Empa",
+   "tgt": "Discontinuation_Switch",
+   "basis": "post-baseline; defines on-treatment censoring"
+  },
+  {
+   "src": "Discontinuation_Switch",
+   "tgt": "UTI_1y",
+   "basis": "post-baseline"
+  },
+  {
+   "src": "SGLT2i_Empa",
+   "tgt": "Death",
+   "basis": "post-baseline competing event (paper: Aalen-Johansen)"
+  },
+  {
+   "src": "Death",
+   "tgt": "UTI_1y",
+   "basis": "competing event prevents outcome"
+  },
+  {
+   "src": "Age",
+   "tgt": "Death",
+   "basis": "agent-proposed"
+  },
+  {
+   "src": "Comorbidities",
+   "tgt": "Death",
+   "basis": "agent-proposed"
+  },
+  {
+   "src": "Frailty_HealthcareUse",
+   "tgt": "Death",
+   "basis": "agent-proposed"
+  }
+ ],
+ "edges_v2_extra": [
+  {
+   "src": "BMI",
+   "tgt": "SGLT2i_Empa",
+   "basis": "sensitivity: prescriber choice depends on body weight beyond hospital-diagnosed obesity"
+  },
+  {
+   "src": "SES",
+   "tgt": "SGLT2i_Empa",
+   "basis": "sensitivity: practice/region/SES-related prescribing preference"
+  }
+ ]
+}

@@ -1,0 +1,1448 @@
+{
+ "server": "robins-i-mcp",
+ "checked_at": "2026-12-10T01:40Z",
+ "status": "CONNECTED",
+ "transport": "stdio",
+ "sandbox": "Claude cloud container (linux, python 3.13.18, node 22.23.5)",
+ "repo": "https://github.com/Black-Swan-Causal-Labs/robins-i-mcp",
+ "commit": "aee5a0b0306c64216200e2f5556fed01c86b170e (repo, for reading docs); server itself run from PyPI",
+ "commit_date": "2026-08-05",
+ "package_version": "0.1.0 (PyPI robins-i-mcp via uvx; matches repo pyproject)",
+ "spec_version": "robins-i-v2-cohort-0.1.0; source ROBINS-I V2 20 Nov 2025 (DRAFT); algorithm_fingerprint sha256:da46a69afa13",
+ "setup": [
+  "uv 0.11.32 present; no install step"
+ ],
+ "launch": {
+  "command": "uvx",
+  "args": [
+   "robins-i-mcp==0.1.0"
+  ],
+  "cwd": "/tmp"
+ },
+ "notes": [
+  "serverInfo.version reports the FastMCP SDK version (1.30.0).",
+  "Gate P1: set_prespecified_confounders must be called (human-ratified list) before domain 1 can be scored. Gate C4: specify_result needs accounts_for_deviations (ITT vs per-protocol) with no default.",
+  "Unit of assessment is ONE numerical result.",
+  "Scaffold-only: the calling agent answers signalling questions; server binds quotes and computes all judgements. No judge mode.",
+  "parse_pmcid uses Europe PMC: BLOCKED here. Use parse_document with full text.",
+  "State (result_id, confounders) is in-process: whole assessment must run in one server session.",
+  "A fan-out skill is listed as planned in docs/STATUS.md but not built."
+ ],
+ "protocol_version": "2025-11-25",
+ "server_info": {
+  "name": "robins-i",
+  "version": "1.30.0"
+ },
+ "initialize_ms": 939,
+ "server_instructions": "ROBINS-I V2 (follow-up/cohort variant, 20 November 2025) as a deterministic, provenanced risk-of-bias engine. The unit of assessment is ONE numerical result — a paper reporting three outcomes across two analyses is six assessments, not one. Flow: parse_document (or parse_pmcid) -> set_prespecified_confounders -> specify_result -> assess_result(domain=N) -> submit_answers(domain=N) for each of the six domains -> submit_answers(domain=0) to finalize, which returns the provenance-STAMPED report inline. That stamped render is the ARTIFACT OF RECORD; render_report re-renders it on demand. Do NOT hand-build your own risk-of-bias table — it lacks the stamp and cannot be verified. TWO GATES, both deliberate. set_prespecified_confounders supplies P1, the review's list of important confounding factors; domain 1 is UNANSWERABLE without it, because question 1.1 asks whether all IMPORTANT confounders were controlled and 'important' is the reviewer's judgement, not the paper's covariate table — the server refuses to score domain 1 rather than silently substituting one for the other. specify_result must settle C4 (does the analysis account for protocol deviations / treatment switching?) before anything is scored, because C4 swaps domain 1's entire question set and algorithm. Judge C4 on what the ANALYSIS does, not on the label the authors give their estimand. You answer signalling questions; the server computes every judgement. Answers carry one of three evidence modes: manuscript_positive (needs a verbatim quote, resolved to offsets or rejected), manuscript_absent (needs a search — name a cue and the server runs it), reviewer_prior (needs the prespecified item invoked, and enters the human ratification queue). Supplements matter: the target-trial specification that settles C1-C4 and the analysis detail domains 1 and 4 turn on routinely live only in the appendix, so pass it to parse_document when you have it. get_spec introspects the encoded specification and is OPTIONAL — assess_result already carries the rubric for the domain in hand. ACROSS RUNS: a review of many studies is many separate runs, and this server keeps NO state between them. submit_answers(domain=0) returns a small portable `record` alongside the report — save it. export_robvis takes any number of those records, from any number of sessions, and combines them into one figure-ready CSV.",
+ "tool_count": 9,
+ "tools": [
+  {
+   "name": "get_spec",
+   "description": "Return the encoded ROBINS-I V2 specification: 13 preliminaries, 40\nsignalling questions across 6 domains (domain 1 in two variants), the\nresponse vocabularies, the evidence policy, and the algorithm fingerprint.\n\nOPTIONAL in the assessment flow — introspection only. assess_result already\ncarries the rubric for the domain in hand, so calling both duplicates the\npayload. detail='compact' (default) gives question ids, own-words labels,\nresponse options and evidence modes; detail='full' adds every intent and\nassessor note.\n\nThe descriptions are this implementation's own wording, NOT the published\nsignalling-question text, which is not redistributable. The published\nquestion IDs are what make the output interoperable.",
+   "inputSchema": {
+    "properties": {
+     "spec_version": {
+      "default": "robins-i-v2-cohort-0.1.0",
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "detail": {
+      "default": "compact",
+      "title": "Detail",
+      "type": "string"
+     }
+    },
+    "title": "get_specArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "tool_version": {
+      "default": null,
+      "title": "Tool Version",
+      "type": "string"
+     },
+     "source_status": {
+      "default": null,
+      "title": "Source Status",
+      "type": "string"
+     },
+     "source_status_note": {
+      "default": null,
+      "title": "Source Status Note",
+      "type": "string"
+     },
+     "variant_scope": {
+      "default": null,
+      "title": "Variant Scope",
+      "type": "string"
+     },
+     "variant_scope_note": {
+      "default": null,
+      "title": "Variant Scope Note",
+      "type": "string"
+     },
+     "guideline_scope": {
+      "default": null,
+      "title": "Guideline Scope",
+      "type": "string"
+     },
+     "assessment_unit": {
+      "default": null,
+      "title": "Assessment Unit",
+      "type": "string"
+     },
+     "assessment_unit_note": {
+      "default": null,
+      "title": "Assessment Unit Note",
+      "type": "string"
+     },
+     "judgement_source": {
+      "default": null,
+      "title": "Judgement Source",
+      "type": "string"
+     },
+     "judgement_source_note": {
+      "default": null,
+      "title": "Judgement Source Note",
+      "type": "string"
+     },
+     "judgements": {
+      "default": null,
+      "items": {},
+      "title": "Judgements",
+      "type": "array"
+     },
+     "response_vocabularies": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Response Vocabularies",
+      "type": "object"
+     },
+     "response_semantics": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Response Semantics",
+      "type": "object"
+     },
+     "evidence_policy": {
+      "default": null,
+      "title": "Evidence Policy",
+      "type": "string"
+     },
+     "override_policy": {
+      "default": null,
+      "title": "Override Policy",
+      "type": "string"
+     },
+     "human_ratification": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Human Ratification",
+      "type": "object"
+     },
+     "algorithm_fingerprint": {
+      "default": null,
+      "title": "Algorithm Fingerprint",
+      "type": "string"
+     },
+     "preliminaries": {
+      "default": null,
+      "items": {},
+      "title": "Preliminaries",
+      "type": "array"
+     },
+     "domains": {
+      "default": null,
+      "items": {},
+      "title": "Domains",
+      "type": "array"
+     },
+     "attribution": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Attribution",
+      "type": "object"
+     }
+    },
+    "title": "SpecDoc",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "parse_document",
+   "description": "PRIMARY entry point: parse a study report into a bundle with\ncharacter-offset, source-tagged section spans. Every quote you later cite is\nresolved against THIS text, and every claim of absence is searched in it.\n\nPASS `citation=`: the full bibliographic reference in APA style. It appears\non the rendered assessment so the study being judged is unambiguous.\n\n`document` is EITHER the raw text OR a file path — but the path must be\nreadable on the SERVER host. If your files live on your own filesystem, paste\nthe TEXT instead, or use parse_pmcid for an open-access PMCID. A path-looking\nstring the server cannot find raises rather than being ingested as its own\ntext.\n\nPASS THE SUPPLEMENT WHEN YOU HAVE IT. `supplements` is a list of\nserver-readable paths merged as supplementary material. This matters more for\nROBINS-I than for a reporting audit: the target-trial specification that\nsettles C1-C4, and the analysis detail domains 1 and 4 turn on, routinely live\nonly in the appendix. Without it those questions read NI when the answer was\nmerely in a file nobody passed. supplement_status defaults to 'user_provided'\nwhen supplements are given; pass 'none_exists' to assert the article has none.\n\nReturns the section map, the text hash that keys later calls, and a cue survey\n— hit counts for the 15 evidence patterns, so you can see before reading where\neach domain's evidence lives and which absences already look real.",
+   "inputSchema": {
+    "properties": {
+     "document": {
+      "title": "Document",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "supplements": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Supplements"
+     },
+     "supplement_status": {
+      "default": "",
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "citation": {
+      "default": "",
+      "title": "Citation",
+      "type": "string"
+     }
+    },
+    "required": [
+     "document"
+    ],
+    "title": "parse_documentArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "source": {
+      "default": null,
+      "title": "Source",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "extractor_version": {
+      "default": null,
+      "title": "Extractor Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "full_text": {
+      "default": null,
+      "title": "Full Text",
+      "type": "string"
+     },
+     "sections": {
+      "default": null,
+      "items": {},
+      "title": "Sections",
+      "type": "array"
+     },
+     "n_pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "N Pages"
+     },
+     "warnings": {
+      "default": null,
+      "items": {},
+      "title": "Warnings",
+      "type": "array"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "documents": {
+      "default": null,
+      "items": {},
+      "title": "Documents",
+      "type": "array"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "cue_survey": {
+      "default": null,
+      "items": {},
+      "title": "Cue Survey",
+      "type": "array"
+     },
+     "next_step": {
+      "default": null,
+      "title": "Next Step",
+      "type": "string"
+     }
+    },
+    "title": "BundleSummary",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "parse_pmcid",
+   "description": "CONVENIENCE entry point: retrieve an open-access article from Europe PMC by\nPMCID and parse it, main text plus PMC-hosted supplements, merged into one\nsource-tagged bundle. Use it when you have no file in hand, or to auto-fetch\nan open-access paper's supplement; for a manuscript you were given, use\nparse_document.\n\nsupplement_status is 'retrieved' when a supplement was obtained, else\n'not_retrieved' — a supplement may still exist on the publisher site, so\nabsence of retrieval is never proof of absence. Raises if no open-access full\ntext is available. An APA-style citation is built from the article's JATS\nmetadata; pass citation= to override it.",
+   "inputSchema": {
+    "properties": {
+     "pmcid": {
+      "title": "Pmcid",
+      "type": "string"
+     },
+     "include_supplements": {
+      "default": true,
+      "title": "Include Supplements",
+      "type": "boolean"
+     },
+     "citation": {
+      "default": "",
+      "title": "Citation",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pmcid"
+    ],
+    "title": "parse_pmcidArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "source": {
+      "default": null,
+      "title": "Source",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "extractor_version": {
+      "default": null,
+      "title": "Extractor Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "full_text": {
+      "default": null,
+      "title": "Full Text",
+      "type": "string"
+     },
+     "sections": {
+      "default": null,
+      "items": {},
+      "title": "Sections",
+      "type": "array"
+     },
+     "n_pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "N Pages"
+     },
+     "warnings": {
+      "default": null,
+      "items": {},
+      "title": "Warnings",
+      "type": "array"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "documents": {
+      "default": null,
+      "items": {},
+      "title": "Documents",
+      "type": "array"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "cue_survey": {
+      "default": null,
+      "items": {},
+      "title": "Cue Survey",
+      "type": "array"
+     },
+     "next_step": {
+      "default": null,
+      "title": "Next Step",
+      "type": "string"
+     }
+    },
+    "title": "BundleSummary",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "set_prespecified_confounders",
+   "description": "Supply P1 — the confounding factors this REVIEW judges important for the\nintervention-outcome relationship, listed before any study is assessed.\n\nTHIS IS BLOCKING. Domain 1 will not be scored without it. Question 1.1 asks\nwhether all IMPORTANT confounding factors were controlled for, and 'important'\nis defined by this list, not by the paper's covariate table. Substituting the\npaper's own list would let the study grade its own confounding control, which\nis exactly the judgement ROBINS-I asks the reviewer to make independently.\n\n'Important' means adjustment would be expected to change the estimate\nmeaningfully; factors with only very weak associations are excluded.\n\nYou MAY propose a list from domain knowledge or a DAG — that is useful and is\nwhat this parameter is for — but a proposed list is not a ratified one. Leave\n`ratified_by` empty unless a human in this conversation has actually reviewed\nand accepted the list; the assessment then carries P1 in its ratification\nqueue and is explicitly not final until they do. Do not sign it off on their\nbehalf.\n\nScoped by `review_id` because P1 belongs to the review, not to one study: the\nsame list applies to every result assessed under it.",
+   "inputSchema": {
+    "properties": {
+     "confounders": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Confounders",
+      "type": "array"
+     },
+     "review_id": {
+      "default": "default",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "rationale": {
+      "default": "",
+      "title": "Rationale",
+      "type": "string"
+     },
+     "ratified_by": {
+      "default": "",
+      "title": "Ratified By",
+      "type": "string"
+     }
+    },
+    "required": [
+     "confounders"
+    ],
+    "title": "set_prespecified_confoundersArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "review_id": {
+      "default": null,
+      "title": "Review Id",
+      "type": "string"
+     },
+     "prespecified_confounders": {
+      "default": null,
+      "items": {},
+      "title": "Prespecified Confounders",
+      "type": "array"
+     },
+     "n_factors": {
+      "default": null,
+      "title": "N Factors",
+      "type": "integer"
+     },
+     "rationale": {
+      "default": null,
+      "title": "Rationale",
+      "type": "string"
+     },
+     "ratified_by": {
+      "default": null,
+      "title": "Ratified By",
+      "type": "string"
+     },
+     "ratified": {
+      "default": null,
+      "title": "Ratified",
+      "type": "boolean"
+     },
+     "note": {
+      "default": null,
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "title": "PriorsRecord",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "specify_result",
+   "description": "Name the ONE numerical result being assessed, and settle C4. Required\nbefore any domain can be scored.\n\nROBINS-I assesses a single effect estimate, not a paper. A study reporting\nthree outcomes across two analyses yields six assessments; give each its own\n`result_id` and run them separately.\n\n`accounts_for_deviations` IS C4, and it is the highest-leverage input here:\nit swaps domain 1's entire question set and algorithm, so it cannot be\ndeferred until domain 1 is reached.\n  'no_itt'  — the analysis does NOT account for switches between the compared\n              strategies or other protocol deviations. It targets the effect\n              of assignment. Domain 1 variant A (baseline confounding only).\n  'yes_pp'  — the analysis DOES account for them, by censoring, follow-up\n              partitioning, or a g-method. It targets the effect of sustained\n              receipt. Domain 1 variant B (baseline AND time-varying\n              confounding).\nJudge this on what the ANALYSIS DOES, not on the label the authors give their\nestimand. A paper whose protocol table says 'observational analogue of the\nper-protocol effect' but which never censors at deviation is 'no_itt'. Getting\nthis wrong means answering five questions that do not apply.\n\n`result_assessed` is A1: the estimate with its precision. `outcome` is A3.\n`result_location` (A2) is where it appears and why it was chosen.\n`target_trial` is C1-C3 as a dict of labelled strings — eligible participants,\nintervention strategy, comparator strategy, and any note on the estimand.\n`information_sources` is D1: what you actually read. An NI answer is only\ndefensible relative to what was searched.\n\n`b1`/`b2`/`b3` are the section B screening answers (Y/PY/PN/N). b1: was any\nattempt made to control confounding in this result? b2 (asked only if b1 is\nPN/N): is the potential for confounding great enough that an unadjusted result\nshould not be considered further? b3: is the outcome measurement method\nunsuitable for the outcome it is meant to capture? Y/PY on b2 or b3 sends the\nresult straight to critical and no domain is scored.",
+   "inputSchema": {
+    "properties": {
+     "result_id": {
+      "title": "Result Id",
+      "type": "string"
+     },
+     "text_sha256": {
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "result_assessed": {
+      "title": "Result Assessed",
+      "type": "string"
+     },
+     "outcome": {
+      "title": "Outcome",
+      "type": "string"
+     },
+     "accounts_for_deviations": {
+      "title": "Accounts For Deviations",
+      "type": "string"
+     },
+     "citation": {
+      "default": "",
+      "title": "Citation",
+      "type": "string"
+     },
+     "result_location": {
+      "default": "",
+      "title": "Result Location",
+      "type": "string"
+     },
+     "target_trial": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Target Trial"
+     },
+     "information_sources": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Information Sources"
+     },
+     "review_id": {
+      "default": "default",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "model": {
+      "default": "unspecified",
+      "title": "Model",
+      "type": "string"
+     },
+     "b1": {
+      "default": "",
+      "title": "B1",
+      "type": "string"
+     },
+     "b2": {
+      "default": "",
+      "title": "B2",
+      "type": "string"
+     },
+     "b3": {
+      "default": "",
+      "title": "B3",
+      "type": "string"
+     },
+     "document": {
+      "default": "",
+      "title": "Document",
+      "type": "string"
+     }
+    },
+    "required": [
+     "result_id",
+     "text_sha256",
+     "result_assessed",
+     "outcome",
+     "accounts_for_deviations"
+    ],
+    "title": "specify_resultArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result_id": {
+      "default": null,
+      "title": "Result Id",
+      "type": "string"
+     },
+     "review_id": {
+      "default": null,
+      "title": "Review Id",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "result_assessed": {
+      "default": null,
+      "title": "Result Assessed",
+      "type": "string"
+     },
+     "outcome": {
+      "default": null,
+      "title": "Outcome",
+      "type": "string"
+     },
+     "result_location": {
+      "default": null,
+      "title": "Result Location",
+      "type": "string"
+     },
+     "estimand": {
+      "default": null,
+      "title": "Estimand",
+      "type": "string"
+     },
+     "per_protocol": {
+      "default": null,
+      "title": "Per Protocol",
+      "type": "boolean"
+     },
+     "domain1_variant": {
+      "default": null,
+      "title": "Domain1 Variant",
+      "type": "string"
+     },
+     "domain1_questions": {
+      "default": null,
+      "items": {},
+      "title": "Domain1 Questions",
+      "type": "array"
+     },
+     "target_trial": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Target Trial",
+      "type": "object"
+     },
+     "information_sources": {
+      "default": null,
+      "items": {},
+      "title": "Information Sources",
+      "type": "array"
+     },
+     "screening": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Screening",
+      "type": "object"
+     },
+     "screening_terminated": {
+      "default": null,
+      "title": "Screening Terminated",
+      "type": "boolean"
+     },
+     "prespecified_confounders": {
+      "default": null,
+      "items": {},
+      "title": "Prespecified Confounders",
+      "type": "array"
+     },
+     "warnings": {
+      "default": null,
+      "items": {},
+      "title": "Warnings",
+      "type": "array"
+     },
+     "next_step": {
+      "default": null,
+      "title": "Next Step",
+      "type": "string"
+     }
+    },
+    "title": "ResultSpec",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "assess_result",
+   "description": "Return the assessment scaffold for ONE domain: the questions actually in\nplay, their own-words intent, the response vocabulary each accepts, what\nevidence each answer must carry, and the cue searches already run against\nthis bundle with their hits.\n\nTHE SCAFFOLD IS PER DOMAIN BY DESIGN. Most signalling questions are\nunreachable on any given path — 24 of 41 were never reached on the reference\nassessment — and which of domain 1's two question sets exists at all is\ndecided by C4. There is no flat 41-question rubric to fetch, and asking for\none would mean answering questions the algorithm discards.\n\ndomain=0 (default) returns the overview: the preliminaries, what is settled,\nwhich domains are done, and which are outstanding. domain=1..6 returns that\ndomain's scaffold. Domain 1 is refused until P1 is set.\n\nWork a domain at a time: read the cues to find where the evidence is, answer\nonly the questions the algorithm reaches, then submit_answers. You do not\nstate a judgement — the server computes it from your answers.",
+   "inputSchema": {
+    "properties": {
+     "result_id": {
+      "title": "Result Id",
+      "type": "string"
+     },
+     "domain": {
+      "default": 0,
+      "title": "Domain",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "result_id"
+    ],
+    "title": "assess_resultArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result_id": {
+      "default": null,
+      "title": "Result Id",
+      "type": "string"
+     },
+     "domain": {
+      "default": null,
+      "title": "Domain",
+      "type": "integer"
+     },
+     "domain_label": {
+      "default": null,
+      "title": "Domain Label",
+      "type": "string"
+     },
+     "algorithm": {
+      "default": null,
+      "title": "Algorithm",
+      "type": "string"
+     },
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "variant": {
+      "default": null,
+      "title": "Variant",
+      "type": "string"
+     },
+     "variant_label": {
+      "default": null,
+      "title": "Variant Label",
+      "type": "string"
+     },
+     "applies_if": {
+      "default": null,
+      "title": "Applies If",
+      "type": "string"
+     },
+     "structure": {
+      "default": null,
+      "title": "Structure",
+      "type": "string"
+     },
+     "low_label": {
+      "default": null,
+      "title": "Low Label",
+      "type": "string"
+     },
+     "low_label_note": {
+      "default": null,
+      "title": "Low Label Note",
+      "type": "string"
+     },
+     "max_judgement": {
+      "default": null,
+      "title": "Max Judgement",
+      "type": "string"
+     },
+     "max_judgement_note": {
+      "default": null,
+      "title": "Max Judgement Note",
+      "type": "string"
+     },
+     "depends_on": {
+      "default": null,
+      "items": {},
+      "title": "Depends On",
+      "type": "array"
+     },
+     "questions": {
+      "default": null,
+      "items": {},
+      "title": "Questions",
+      "type": "array"
+     },
+     "cues": {
+      "default": null,
+      "items": {},
+      "title": "Cues",
+      "type": "array"
+     },
+     "evidence_modes": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Evidence Modes",
+      "type": "object"
+     },
+     "prespecified_confounders": {
+      "default": null,
+      "items": {},
+      "title": "Prespecified Confounders",
+      "type": "array"
+     },
+     "confounding_note": {
+      "default": null,
+      "title": "Confounding Note",
+      "type": "string"
+     },
+     "answer_schema": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Answer Schema",
+      "type": "object"
+     },
+     "instructions": {
+      "default": null,
+      "title": "Instructions",
+      "type": "string"
+     },
+     "assessment_unit": {
+      "default": null,
+      "title": "Assessment Unit",
+      "type": "string"
+     },
+     "assessment_unit_note": {
+      "default": null,
+      "title": "Assessment Unit Note",
+      "type": "string"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "preliminaries": {
+      "default": null,
+      "items": {},
+      "title": "Preliminaries",
+      "type": "array"
+     },
+     "domains_outstanding": {
+      "default": null,
+      "items": {},
+      "title": "Domains Outstanding",
+      "type": "array"
+     },
+     "domains_complete": {
+      "default": null,
+      "items": {},
+      "title": "Domains Complete",
+      "type": "array"
+     }
+    },
+    "title": "Scaffold",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "submit_answers",
+   "description": "Submit one domain's signalling-question answers and get back the COMPUTED\ndomain judgement, or (domain=0) finalize the assessment.\n\nEach element of `answers` is one question: `question`, `response`,\n`evidence_mode`, `rationale`, plus the evidence that mode requires —\n`quotes` for manuscript_positive, `search_cue` or `search_terms` for\nmanuscript_absent, `prior_ref` for reviewer_prior. Answer only the questions\nthe algorithm reaches; omit the rest rather than answering NA. `support` is\nyour narrative for the domain as a whole and appears in the report.\n\nThree things are enforced here, and all three are the point of the tool:\nevery quote is resolved to character offsets in the ingested bundle and an\nunresolvable one is REJECTED with the nearest text found; every claim of\nabsence is backed by a search THE SERVER runs, so it is reproducible; and the\njudgement is computed by the published algorithm from your answers, never\nasserted by you. If the traversal reaches a question you did not answer, the\ncall returns status='incomplete' naming it — supply it and call again.\n\n`override_judgement` sets the domain judgement against the algorithm and\nREQUIRES `override_justification`. Overrides cannot hide: the report shows\nboth values and the override enters the ratification queue.\n\ndomain=0 finalizes: it computes the overall judgement (worst of the six\ndomains by default), assembles the stamped assessment and returns the\nrendered report inline. `overall_escalate` applies the tool's permitted\nescalation — several moderates to serious, or several seriouses to critical —\nand requires a justification. The returned `report` is THE ARTIFACT OF\nRECORD: present that, not a table of your own, and repeat its ratification\nqueue if it is non-empty, because an assessment with unratified items is not\nfinal.",
+   "inputSchema": {
+    "properties": {
+     "result_id": {
+      "title": "Result Id",
+      "type": "string"
+     },
+     "domain": {
+      "title": "Domain",
+      "type": "integer"
+     },
+     "answers": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Answers"
+     },
+     "support": {
+      "default": "",
+      "title": "Support",
+      "type": "string"
+     },
+     "direction_of_bias": {
+      "default": "",
+      "title": "Direction Of Bias",
+      "type": "string"
+     },
+     "override_judgement": {
+      "default": "",
+      "title": "Override Judgement",
+      "type": "string"
+     },
+     "override_justification": {
+      "default": "",
+      "title": "Override Justification",
+      "type": "string"
+     },
+     "overall_override": {
+      "default": "",
+      "title": "Overall Override",
+      "type": "string"
+     },
+     "overall_override_justification": {
+      "default": "",
+      "title": "Overall Override Justification",
+      "type": "string"
+     },
+     "overall_escalate": {
+      "default": false,
+      "title": "Overall Escalate",
+      "type": "boolean"
+     },
+     "overall_direction_of_bias": {
+      "default": "",
+      "title": "Overall Direction Of Bias",
+      "type": "string"
+     },
+     "render": {
+      "default": true,
+      "title": "Render",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "result_id",
+     "domain"
+    ],
+    "title": "submit_answersArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result_id": {
+      "default": null,
+      "title": "Result Id",
+      "type": "string"
+     },
+     "status": {
+      "default": null,
+      "title": "Status",
+      "type": "string"
+     },
+     "domain": {
+      "default": null,
+      "title": "Domain",
+      "type": "integer"
+     },
+     "judgement": {
+      "default": null,
+      "title": "Judgement",
+      "type": "string"
+     },
+     "judgement_label": {
+      "default": null,
+      "title": "Judgement Label",
+      "type": "string"
+     },
+     "algorithm_judgement": {
+      "default": null,
+      "title": "Algorithm Judgement",
+      "type": "string"
+     },
+     "overridden": {
+      "default": null,
+      "title": "Overridden",
+      "type": "boolean"
+     },
+     "path": {
+      "default": null,
+      "items": {},
+      "title": "Path",
+      "type": "array"
+     },
+     "not_reached": {
+      "default": null,
+      "items": {},
+      "title": "Not Reached",
+      "type": "array"
+     },
+     "notes": {
+      "default": null,
+      "items": {},
+      "title": "Notes",
+      "type": "array"
+     },
+     "accepted": {
+      "default": null,
+      "items": {},
+      "title": "Accepted",
+      "type": "array"
+     },
+     "needs_answer": {
+      "default": null,
+      "title": "Needs Answer",
+      "type": "string"
+     },
+     "needs_answer_at_node": {
+      "default": null,
+      "title": "Needs Answer At Node",
+      "type": "string"
+     },
+     "evidence_warnings": {
+      "default": null,
+      "items": {},
+      "title": "Evidence Warnings",
+      "type": "array"
+     },
+     "domains_complete": {
+      "default": null,
+      "items": {},
+      "title": "Domains Complete",
+      "type": "array"
+     },
+     "domains_outstanding": {
+      "default": null,
+      "items": {},
+      "title": "Domains Outstanding",
+      "type": "array"
+     },
+     "ratification_queue": {
+      "default": null,
+      "items": {},
+      "title": "Ratification Queue",
+      "type": "array"
+     },
+     "next_step": {
+      "default": null,
+      "title": "Next Step",
+      "type": "string"
+     },
+     "overall": {
+      "default": null,
+      "title": "Overall",
+      "type": "string"
+     },
+     "overall_label": {
+      "default": null,
+      "title": "Overall Label",
+      "type": "string"
+     },
+     "overall_algorithm": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Overall Algorithm"
+     },
+     "domains": {
+      "default": null,
+      "items": {},
+      "title": "Domains",
+      "type": "array"
+     },
+     "provenance": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Provenance"
+     },
+     "evidence": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Evidence"
+     },
+     "report": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Report"
+     },
+     "record": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Record"
+     },
+     "attribution": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Attribution"
+     }
+    },
+    "title": "SubmitResult",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "render_report",
+   "description": "Re-render a finalized assessment as a self-contained HTML page — the\nmeta panel, the six-domain summary strip, the per-domain judgement with its\nalgorithm trail and the evidence behind every answer, styled to the Black Swan\nCausal Labs identity and carrying the provenance stamp.\n\nReturns the HTML in `html` (display it inline or publish it as an artifact)\nand the same bytes base64-encoded in `content_base64` (decode and save as\n.html). This is a pure re-render of the artifact submit_answers already\nstamped — nothing is re-scored. The assessment must have been finalized this\nsession; the cache does not survive a server restart.",
+   "inputSchema": {
+    "properties": {
+     "result_id": {
+      "title": "Result Id",
+      "type": "string"
+     },
+     "title": {
+      "default": "",
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "result_id"
+    ],
+    "title": "render_reportArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result_id": {
+      "default": null,
+      "title": "Result Id",
+      "type": "string"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "overall": {
+      "default": null,
+      "title": "Overall",
+      "type": "string"
+     },
+     "overall_label": {
+      "default": null,
+      "title": "Overall Label",
+      "type": "string"
+     },
+     "domains": {
+      "default": null,
+      "items": {},
+      "title": "Domains",
+      "type": "array"
+     },
+     "provenance": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Provenance",
+      "type": "object"
+     },
+     "ratification_queue": {
+      "default": null,
+      "items": {},
+      "title": "Ratification Queue",
+      "type": "array"
+     },
+     "html": {
+      "default": null,
+      "title": "Html",
+      "type": "string"
+     },
+     "content_base64": {
+      "default": null,
+      "title": "Content Base64",
+      "type": "string"
+     },
+     "content_type": {
+      "default": null,
+      "title": "Content Type",
+      "type": "string"
+     },
+     "filename": {
+      "default": null,
+      "title": "Filename",
+      "type": "string"
+     },
+     "attribution": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Attribution",
+      "type": "object"
+     }
+    },
+    "title": "Report",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "export_robvis",
+   "description": "Combine assessment RECORDS from any number of runs into a CSV for\n**robvis** (McGuinness & Higgins), the standard tool for Cochrane-style\nrisk-of-bias figures.\n\nA review of 200 studies is 200 separate runs — each assessment costs a\nsession, and nothing in this server survives between them. So pass\n`records`: the `record` object each submit_answers(domain=0) returns. They\nare small, flat and JSON-native, so a whole review's worth fits in one\ncontext, and they carry their own provenance so every row stays traceable\nto a document and an algorithm fingerprint. Omit `records` to use only what\nwas assessed in THIS session (convenient, but session-scoped).\n\nREAD THE RETURNED `losses` BEFORE PUBLISHING THE FIGURE. It reports records\nthat are not yet ratified, mixed C4 variants, equal weighting, and records\nbuilt under differing algorithm transcriptions — each of which would make\nthe figure claim more than the assessments support.\n\nThis is not a column dump, because robvis's ROBINS-I template is ROBINS-I\n**V1** and V2 is not drop-in compatible:\n\n  * V1 has SEVEN domains and orders selection of participants BEFORE\n    classification of interventions. V2 has six and swaps that pair. Writing\n    V2's columns out in order loses no data and raises no error — it just\n    prints your classification judgement under the heading \"Bias due to\n    selection of participants\". layout='robins_i' (the default) places each\n    V2 judgement into its correct V1 SLOT and marks the dropped deviations\n    domain NA. Upload it with tool='ROBINS-I'.\n  * layout='generic' writes six columns headed with V2's own domain names,\n    for tool='Generic'. The headings are then right, but robvis relabels the\n    judgements into ROB1's vocabulary — Moderate becomes \"Some concerns\",\n    Serious becomes \"High\". Prefer 'robins_i'.\n\nNeither layout can carry 'Low, except for concerns about uncontrolled\nconfounding': robvis reduces every cell to its first initial over a\nfive-fill palette, so it collapses to Low whatever string is written. Say so\nin the figure caption.",
+   "inputSchema": {
+    "properties": {
+     "records": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Records"
+     },
+     "review_id": {
+      "default": "",
+      "title": "Review Id",
+      "type": "string"
+     },
+     "result_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Result Ids"
+     },
+     "labels": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Labels"
+     },
+     "weights": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Weights"
+     },
+     "layout": {
+      "default": "robins_i",
+      "title": "Layout",
+      "type": "string"
+     }
+    },
+    "title": "export_robvisArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "review_id": {
+      "default": null,
+      "title": "Review Id",
+      "type": "string"
+     },
+     "layout": {
+      "default": null,
+      "title": "Layout",
+      "type": "string"
+     },
+     "robvis_tool": {
+      "default": null,
+      "title": "Robvis Tool",
+      "type": "string"
+     },
+     "header": {
+      "default": null,
+      "items": {},
+      "title": "Header",
+      "type": "array"
+     },
+     "rows": {
+      "default": null,
+      "items": {},
+      "title": "Rows",
+      "type": "array"
+     },
+     "n_results": {
+      "default": null,
+      "title": "N Results",
+      "type": "integer"
+     },
+     "losses": {
+      "default": null,
+      "items": {},
+      "title": "Losses",
+      "type": "array"
+     },
+     "summary": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Summary",
+      "type": "object"
+     },
+     "slot_mapping": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Slot Mapping"
+     },
+     "csv": {
+      "default": null,
+      "title": "Csv",
+      "type": "string"
+     },
+     "content_base64": {
+      "default": null,
+      "title": "Content Base64",
+      "type": "string"
+     },
+     "content_type": {
+      "default": null,
+      "title": "Content Type",
+      "type": "string"
+     },
+     "filename": {
+      "default": null,
+      "title": "Filename",
+      "type": "string"
+     },
+     "usage": {
+      "default": null,
+      "title": "Usage",
+      "type": "string"
+     }
+    },
+    "title": "RobvisExport",
+    "type": "object"
+   },
+   "annotations": null
+  }
+ ],
+ "smoke_calls": [
+  {
+   "tool": "get_spec",
+   "arguments": {
+    "detail": "compact"
+   },
+   "isError": false,
+   "elapsed_ms": 87,
+   "response_chars": 27418
+  }
+ ],
+ "raw_probe": "raw/robins-i-mcp.probe.json"
+}

@@ -1,0 +1,423 @@
+{
+ "exposure": "SGLT2i_Empa",
+ "outcome": "UTI_1y",
+ "engine_version": "0.3.0+ba5488d",
+ "caveat": "All results are conditional on the agent-written DAGs (see assumptions.md). V1 encodes the paper's own exchangeability assumption, so the sufficiency of the paper set under V1 is close to true by construction; the informative results are the contrasts below.",
+ "paper_adjustment_set": {
+  "nodes": [
+   "Age",
+   "CalendarYear",
+   "Comedications",
+   "Comorbidities",
+   "DiabetesComplications",
+   "DiabetesDuration",
+   "Frailty_HealthcareUse",
+   "GlucoseLoweringTx",
+   "HbA1c",
+   "Obesity_dx",
+   "PriorUrogenitalInfection",
+   "Sex",
+   "UrogenitalPathology_Surgery",
+   "eGFR"
+  ],
+  "covariates_per_node": {
+   "Age": [
+    "age"
+   ],
+   "Sex": [
+    "sex (male)"
+   ],
+   "CalendarYear": [
+    "index (calendar) year 2015-2022"
+   ],
+   "DiabetesDuration": [
+    "diabetes duration"
+   ],
+   "DiabetesComplications": [
+    "retinopathy",
+    "neuropathy",
+    "nephropathy"
+   ],
+   "GlucoseLoweringTx": [
+    "insulin therapy",
+    "GLP-1RA",
+    "DPP4 inhibitors",
+    "sulfonylureas",
+    "other diabetes treatment"
+   ],
+   "HbA1c": [
+    "HbA1c category (<6.5, 6.5-7.4, >=7.5, missing)"
+   ],
+   "eGFR": [
+    "eGFR category (<45, 45-59, 60-89, >=90, missing)"
+   ],
+   "PriorUrogenitalInfection": [
+    "UTI 1 year prior",
+    "GTI 1 year prior",
+    "UTI 10 years prior",
+    "GTI 10 years prior"
+   ],
+   "UrogenitalPathology_Surgery": [
+    "urogenital cancer",
+    "urological surgery",
+    "genital surgery",
+    "benign prostatic hypertrophy",
+    "urinary incontinence",
+    "urinary stone/obstruction",
+    "lichen planus",
+    "lichen sclerosus"
+   ],
+   "Comorbidities": [
+    "atherosclerotic cardiovascular disease",
+    "heart failure",
+    "solid cancer (not urogenital)",
+    "haematological cancer",
+    "COPD",
+    "psoriasis",
+    "dermatitis and eczema"
+   ],
+   "Comedications": [
+    "antihypertensive drugs",
+    "thiazide diuretics",
+    "loop diuretics",
+    "statins",
+    "antiplatelet drugs",
+    "oral glucocorticoids",
+    "topical glucocorticoids",
+    "NSAIDs",
+    "immunosuppressive drugs",
+    "hormone replacement therapy"
+   ],
+   "Frailty_HealthcareUse": [
+    "mental disorder",
+    "alcoholism",
+    "dementia",
+    "hospital outpatient contacts 1 year prior (0, 1-2, >=3)",
+    "hospital admissions 1 year prior (0, 1-4, >=5)"
+   ],
+   "Obesity_dx": [
+    "hospital-diagnosed obesity"
+   ]
+  }
+ },
+ "V1_paper_assumption": {
+  "analyze_dag": {
+   "identifiable": true,
+   "minimal_adjustment_sets": [
+    [
+     "Age",
+     "Sex",
+     "CalendarYear",
+     "DiabetesDuration",
+     "DiabetesComplications",
+     "GlucoseLoweringTx",
+     "HbA1c",
+     "eGFR",
+     "PriorUrogenitalInfection",
+     "UrogenitalPathology_Surgery",
+     "Comorbidities",
+     "Comedications",
+     "Frailty_HealthcareUse",
+     "Obesity_dx"
+    ]
+   ],
+   "flags": [
+    "IDENT_PATHS_TRUNCATED",
+    "IDENT_OK"
+   ]
+  },
+  "paper_set": {
+   "ok": true,
+   "sufficient": true,
+   "open_backdoor_paths": [],
+   "problematic_variables": [],
+   "flags": []
+  },
+  "paper_set_minus_CalendarYear": {
+   "ok": false,
+   "sufficient": false,
+   "open_backdoor_paths": [
+    [
+     "SGLT2i_Empa",
+     "CalendarYear",
+     "UTI_1y"
+    ]
+   ],
+   "problematic_variables": [],
+   "flags": [
+    "ADJ_INSUFFICIENT"
+   ]
+  },
+  "paper_set_plus_Death": {
+   "ok": false,
+   "sufficient": true,
+   "open_backdoor_paths": [],
+   "problematic_variables": [
+    [
+     "Death",
+     "descendant_of_exposure"
+    ]
+   ],
+   "flags": [
+    "OVERADJ_DESCENDANT"
+   ]
+  },
+  "paper_set_plus_Glycosuria_Discontinuation": {
+   "ok": false,
+   "sufficient": true,
+   "open_backdoor_paths": [],
+   "problematic_variables": [
+    [
+     "Glycosuria",
+     "descendant_of_exposure"
+    ],
+    [
+     "Discontinuation_Switch",
+     "descendant_of_exposure"
+    ]
+   ],
+   "flags": [
+    "OVERADJ_DESCENDANT",
+    "OVERADJ_DESCENDANT"
+   ]
+  }
+ },
+ "V2_unmeasured_sensitivity": {
+  "analyze_dag": {
+   "identifiable": false,
+   "minimal_adjustment_sets": [],
+   "flags": [
+    "IDENT_PATHS_TRUNCATED",
+    "IDENT_NONE"
+   ],
+   "unmeasured_confounding_present": false,
+   "note": "see provenance D1: latent flag missed due to path truncation"
+  },
+  "paper_set": {
+   "ok": false,
+   "sufficient": false,
+   "open_backdoor_paths": [],
+   "problematic_variables": [],
+   "flags": [
+    "ADJ_INSUFFICIENT"
+   ]
+  },
+  "paper_set_plus_BMI_SES (not feasible: latent)": {
+   "ok": true,
+   "sufficient": true,
+   "open_backdoor_paths": [],
+   "problematic_variables": [],
+   "flags": [
+    "ADJ_LATENT_MEMBER",
+    "ADJ_LATENT_MEMBER"
+   ]
+  },
+  "paper_set_plus_BMI": {
+   "ok": false,
+   "sufficient": false,
+   "open_backdoor_paths": [],
+   "problematic_variables": [],
+   "flags": [
+    "ADJ_INSUFFICIENT",
+    "ADJ_LATENT_MEMBER"
+   ]
+  },
+  "paper_set_plus_SES": {
+   "ok": false,
+   "sufficient": false,
+   "open_backdoor_paths": [],
+   "problematic_variables": [],
+   "flags": [
+    "ADJ_INSUFFICIENT",
+    "ADJ_LATENT_MEMBER"
+   ]
+  },
+  "pruned_V2_analyze": {
+   "identifiable": false,
+   "flags": [
+    "IDENT_NONE",
+    "CONF_LATENT_ON_BACKDOOR"
+   ]
+  },
+  "pruned_V2_paper_set": {
+   "ok": false,
+   "sufficient": false,
+   "open_backdoor_paths": [
+    [
+     "SGLT2i_Empa",
+     "BMI",
+     "Comorbidities",
+     "Lifestyle",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "BMI",
+     "Comorbidities",
+     "Lifestyle",
+     "SES",
+     "Hygiene",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "BMI",
+     "Comorbidities",
+     "SES",
+     "Lifestyle",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "BMI",
+     "Comorbidities",
+     "SES",
+     "Hygiene",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "BMI",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "BMI",
+     "Lifestyle",
+     "Comorbidities",
+     "SES",
+     "Hygiene",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "BMI",
+     "Lifestyle",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "BMI",
+     "Lifestyle",
+     "SES",
+     "Hygiene",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "SES",
+     "Lifestyle",
+     "BMI",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "SES",
+     "Lifestyle",
+     "Comorbidities",
+     "BMI",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "SES",
+     "Lifestyle",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "SES",
+     "Hygiene",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "SES",
+     "Comorbidities",
+     "BMI",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "SES",
+     "Comorbidities",
+     "BMI",
+     "Lifestyle",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "SES",
+     "Comorbidities",
+     "Lifestyle",
+     "BMI",
+     "UTI_1y"
+    ],
+    [
+     "SGLT2i_Empa",
+     "SES",
+     "Comorbidities",
+     "Lifestyle",
+     "UTI_1y"
+    ]
+   ],
+   "problematic_variables": [
+    [
+     "Comorbidities",
+     "collider"
+    ]
+   ],
+   "flags": [
+    "OVERADJ_COLLIDER",
+    "ADJ_INSUFFICIENT"
+   ]
+  }
+ },
+ "effect_modification_subgroups": [
+  [
+   "Sex",
+   "pure-interaction"
+  ],
+  [
+   "Age",
+   "pure-interaction"
+  ],
+  [
+   "HbA1c",
+   "pure-interaction"
+  ],
+  [
+   "eGFR",
+   "pure-interaction"
+  ],
+  [
+   "DiabetesDuration",
+   "pure-interaction"
+  ],
+  [
+   "CalendarYear",
+   "pure-interaction"
+  ]
+ ],
+ "compute_bias_linear_gaussian_toy": {
+  "paper_set": {
+   "true": 1.25,
+   "crude": 2.522,
+   "adjusted": 1.257,
+   "adjusted_bias": 0.007
+  },
+  "paper_minus_CalendarYear": {
+   "true": 1.25,
+   "crude": 2.522,
+   "adjusted": 1.604,
+   "adjusted_bias": 0.354
+  },
+  "paper_plus_Death": {
+   "true": 1.25,
+   "crude": 2.522,
+   "adjusted": 1.014,
+   "adjusted_bias": -0.236
+  }
+ },
+ "compute_bias_note": "Synthetic linear-Gaussian SEM with default coefficients 0.5; illustrates direction of structural bias only. Not an estimate from the paper's data."
+}

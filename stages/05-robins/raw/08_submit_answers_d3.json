@@ -1,0 +1,90 @@
+{
+ "call": {
+  "request": "08_submit_answers_d3.json",
+  "tool": "submit_answers",
+  "arguments": {
+   "result_id": "UTI1y_ITT_empa_vs_dapa",
+   "domain": 3,
+   "answers": [
+    {
+     "question": "3.1",
+     "response": "Y",
+     "evidence_mode": "manuscript_positive",
+     "rationale": "Active-comparator new-user design. Time zero is the first reimbursed SGLT2i prescription, at which treatment is assigned; ITT follow-up and outcome counting start on the index date, so no post-initiation follow-up is dropped and prevalent users are excluded.",
+     "quotes": [
+      "[verbatim excerpt omitted here (16 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+      "[verbatim excerpt omitted here (24 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+      "[verbatim excerpt omitted here (21 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+     ]
+    },
+    {
+     "question": "3.2",
+     "response": "N",
+     "evidence_mode": "manuscript_positive",
+     "rationale": "Outcomes are counted from the index date with no lag, blanking or induction window. The 180-day grace period applies only to the on-treatment sensitivity analysis.",
+     "quotes": [
+      "[verbatim excerpt omitted here (24 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+     ]
+    },
+    {
+     "question": "3.3",
+     "response": "N",
+     "evidence_mode": "manuscript_positive",
+     "rationale": "Every eligibility criterion is measured at or before time zero; no entry depends on post-initiation characteristics. Complete-case handling belongs to domain 4.",
+     "quotes": [
+      "[verbatim excerpt omitted here (13 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+      "[verbatim excerpt omitted here (22 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+      "[verbatim excerpt omitted here (23 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+     ]
+    }
+   ],
+   "support": "<str len=626>",
+   "direction_of_bias": "No direction predicted for selection bias"
+  },
+  "at": "2026-12-10T02:18:24.105495+00:00",
+  "isError": true,
+  "error_text": "Output validation error: None is not of type 'array'",
+  "elapsed_ms": 46
+ },
+ "arguments": {
+  "result_id": "UTI1y_ITT_empa_vs_dapa",
+  "domain": 3,
+  "answers": [
+   {
+    "question": "3.1",
+    "response": "Y",
+    "evidence_mode": "manuscript_positive",
+    "rationale": "Active-comparator new-user design. Time zero is the first reimbursed SGLT2i prescription, at which treatment is assigned; ITT follow-up and outcome counting start on the index date, so no post-initiation follow-up is dropped and prevalent users are excluded.",
+    "quotes": [
+     "[verbatim excerpt omitted here (16 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+     "[verbatim excerpt omitted here (24 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+     "[verbatim excerpt omitted here (21 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+    ]
+   },
+   {
+    "question": "3.2",
+    "response": "N",
+    "evidence_mode": "manuscript_positive",
+    "rationale": "Outcomes are counted from the index date with no lag, blanking or induction window. The 180-day grace period applies only to the on-treatment sensitivity analysis.",
+    "quotes": [
+     "[verbatim excerpt omitted here (24 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+    ]
+   },
+   {
+    "question": "3.3",
+    "response": "N",
+    "evidence_mode": "manuscript_positive",
+    "rationale": "Every eligibility criterion is measured at or before time zero; no entry depends on post-initiation characteristics. Complete-case handling belongs to domain 4.",
+    "quotes": [
+     "[verbatim excerpt omitted here (13 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+     "[verbatim excerpt omitted here (22 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+     "[verbatim excerpt omitted here (23 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+    ]
+   }
+  ],
+  "support": "Active-comparator new-user target trial emulation. Time zero is the first reimbursed empagliflozin or dapagliflozin prescription after all eligibility criteria are met, and all criteria (age, metformin in preceding year, no prior SGLT2i, most recent pre-initiation eGFR, 12 months residence) are assessed at or before it. Assignment, start of follow-up and outcome ascertainment coincide at the index date, and the ITT analysis counts outcomes from day 0, so there is no immortal time or prevalent-user selection (3.1 Y, 3.2 N). Selection does not depend on post-initiation characteristics (3.3 N); 3.4 to 3.8 are not reached.",
+  "direction_of_bias": "No direction predicted for selection bias"
+ },
+ "structured": null,
+ "text": "Output validation error: None is not of type 'array'"
+}

@@ -1,0 +1,87 @@
+{
+ "domain": 6,
+ "label": "Bias in selection of the reported result",
+ "algorithm": "domain6",
+ "questions": [
+  {
+   "id": "6.1",
+   "label": "Result reported in accordance with a prespecified analysis plan",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "intent": "Whether this result was reported in line with an analysis plan finalized before unblinded outcome data were available for analysis.\n",
+   "note": "Answerable only against a protocol or SAP; without one the honest answer is usually NI.",
+   "depends_on": [
+    "D1"
+   ]
+  },
+  {
+   "id": "6.2",
+   "label": "Result selected from multiple outcome measurements",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "6.1 in {PN, N, NI}",
+   "polarity": "yes_is_bad"
+  },
+  {
+   "id": "6.3",
+   "label": "Result selected from multiple analyses of the data",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "6.1 in {PN, N, NI}",
+   "polarity": "yes_is_bad"
+  },
+  {
+   "id": "6.4",
+   "label": "Result selected from multiple subgroups",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "6.1 in {PN, N, NI}",
+   "polarity": "yes_is_bad",
+   "note": "Large routinely-collected cohorts make many subgroups available; weigh accordingly."
+  }
+ ],
+ "available_search_cues": [
+  {
+   "cue": "prespecification",
+   "informs": [
+    "6.1"
+   ],
+   "n_hits": 8,
+   "note": "6.1 is answerable only against a plan; absence here is the usual finding."
+  },
+  {
+   "cue": "multiplicity",
+   "informs": [
+    "6.2",
+    "6.3",
+    "6.4"
+   ],
+   "n_hits": 14,
+   "note": ""
+  }
+ ]
+}

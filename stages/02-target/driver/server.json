@@ -1,0 +1,8 @@
+{
+ "command": "$MCP_HOME/target-mcp/.venv/bin/python",
+ "args": [
+  "-m",
+  "target_mcp.server"
+ ],
+ "cwd": "$MCP_HOME/target-mcp"
+}

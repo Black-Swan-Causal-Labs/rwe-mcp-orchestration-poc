@@ -1,0 +1,108 @@
+{
+ "domain": 1,
+ "label": "Bias due to confounding",
+ "algorithm": "domain1_variant_a | domain1_variant_b (selected by C4)",
+ "low_label": "low_except_confounding",
+ "low_label_note": "Domain 1 can never reach plain \"low\": uncontrolled confounding cannot be excluded in an observational study, so the best attainable judgement is \"low risk of bias except for concerns about uncontrolled confounding\".\n",
+ "depends_on": [
+  "P1",
+  "confounding_domain",
+  "C4"
+ ],
+ "variant": {
+  "variant": "A",
+  "label": "Intention-to-treat effect — baseline confounding only",
+  "applies_if": "C4 == no_itt",
+  "questions": [
+   {
+    "id": "1.1",
+    "label": "All important confounding factors controlled for",
+    "response_options": [
+     "Y",
+     "PY",
+     "WN",
+     "SN",
+     "NI"
+    ],
+    "evidence_mode": "reviewer_prior",
+    "intent": "Whether every confounding factor that the preliminary evaluation deemed important, and for which control was necessary, was in fact controlled by an appropriate method — stratification, regression, matching, standardization, inverse probability weighting, or adjustment for an estimated propensity score.\n",
+    "assessor_notes": "Y/PY: all necessary factors controlled appropriately; also Y/PY in the rare case where there are no confounding factors and an unadjusted estimate is presented. WN: most were controlled and the residual confounding is unlikely to be substantial (e.g. omitted factors correlate strongly with controlled ones). SN: at least one important factor that should have been controlled was not, and the omission is likely to matter materially.\n"
+   },
+   {
+    "id": "1.2",
+    "label": "Controlled factors measured validly and reliably",
+    "response_options": [
+     "NA",
+     "Y",
+     "PY",
+     "WN",
+     "SN",
+     "NI"
+    ],
+    "evidence_mode": "manuscript_positive",
+    "asked_if": "1.1 in {Y, PY, WN}",
+    "intent": "Whether the variables used to adjust are valid and reliable measures of the confounding factors they stand for. Validity is whether the variable captures the factor; reliability is the precision with which it does so.\n",
+    "assessor_notes": "Where authors adjust with no indication of a measure's validity or reliability, weigh how subjective the measure is. Y/PY in the rare no-confounding, unadjusted-analysis case.\n"
+   },
+   {
+    "id": "1.3",
+    "label": "Post-intervention variables controlled for",
+    "response_options": [
+     "NA",
+     "Y",
+     "PY",
+     "PN",
+     "N",
+     "NI"
+    ],
+    "evidence_mode": "manuscript_positive",
+    "asked_if": "1.1 in {Y, PY, WN}",
+    "polarity": "yes_is_bad",
+    "intent": "Whether the analysis adjusted for any variable measured after the intervention began that could itself have been affected by the intervention — over-adjustment. Adjusting for a mediator estimates a direct effect rather than the total effect; adjusting for a common effect of intervention and outcome (a collider) introduces bias.\n"
+   },
+   {
+    "id": "1.4",
+    "label": "Negative controls or bias analysis suggest serious uncontrolled confounding",
+    "response_options": [
+     "Y",
+     "PY",
+     "PN",
+     "N"
+    ],
+    "evidence_mode": "manuscript_positive",
+    "polarity": "yes_is_bad",
+    "intent": "Whether negative controls, quantitative bias analysis, or other considerations positively indicate that the result suffers material confounding. A study that used none of these, with nothing else pointing that way, answers N.\n"
+   }
+  ]
+ },
+ "available_search_cues": [
+  {
+   "cue": "deviation_handling",
+   "informs": [
+    "C4",
+    "1.1B"
+   ],
+   "n_hits": 22,
+   "note": "Censoring or follow-up partitioning at deviation is what makes C4 = yes."
+  },
+  {
+   "cue": "confounder_control",
+   "informs": [
+    "1.1",
+    "1.2",
+    "1.3"
+   ],
+   "n_hits": 18,
+   "note": ""
+  },
+  {
+   "cue": "negative_control",
+   "informs": [
+    "1.4",
+    "1.5B"
+   ],
+   "n_hits": 1,
+   "note": "Answering 1.4 N without searching for these is unsafe."
+  }
+ ]
+}

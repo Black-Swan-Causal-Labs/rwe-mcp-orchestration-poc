@@ -1,0 +1,413 @@
+{
+ "stage": "03-dagstudio",
+ "paper": {
+  "pmid": "42236297",
+  "pmcid": "PMC13341337",
+  "doi": "10.1111/dom.70937"
+ },
+ "server": {
+  "name": "dagstudio-mcp (analytical MCP, stdio)",
+  "repo": "https://github.com/Black-Swan-Causal-Labs/dagstudio-mcp",
+  "commit": "ba5488dad3a416ca2baaedfd79a20cb7527af1aa",
+  "package_version": "0.1.0",
+  "engine_version": "0.3.0+ba5488d",
+  "dagitty_concordance": "15/15",
+  "protocol_version": "2025-11-25",
+  "launch": "node $MCP_HOME/dagstudio-mcp/dist/index.js (Node v22.23.5)",
+  "not_used": [
+   "WebMCP canvas",
+   "hosted endpoint",
+   "any token"
+  ]
+ },
+ "client": {
+  "driver": [
+   "driver/run_stage.py (main session)",
+   "driver/mcp_session.py (follow-up session)"
+  ],
+  "mcp_python_sdk": "1.30.0 in a dedicated venv"
+ },
+ "sessions": [
+  {
+   "id": "main",
+   "started_at": "2026-12-10T02:02:27.041515+00:00",
+   "finished_at": "2026-12-10T02:02:28.012880+00:00",
+   "initialize_ms": 137,
+   "n_calls": 18
+  },
+  {
+   "id": "followup",
+   "started_at": "2026-12-10T02:02:54.456003+00:00",
+   "finished_at": "2026-12-10T02:02:54.718820+00:00",
+   "n_calls": 5
+  }
+ ],
+ "inputs": {
+  "02-target/tte_spec.json": "0f4eadacb0bf7d2443d5db4f972f1528d0b477f59d3e8d680c8e0c45fbbfbe17",
+  "inputs/dag_v1_paper_assumption.dagitty": "9f138fff8dd73d162fdcc2bad4082b030f94023f47932b7b8adff041197c1ac9",
+  "inputs/dag_v2_unmeasured_sensitivity.dagitty": "6cefaaaa5950e8989d332badb50014570c1696681de065defe0109903bbe62ce",
+  "inputs/dag_v2_pruned.dagitty": "e51c16b6a9c246b7bcd253a4dc6fee653ba91bb1001ff9c96203b5f3603fc6a4",
+  "inputs/dag_ungrouped_49.dagitty": "2c92902e791bc81c90bb8a9a9f5b1e2f25b4cdc9f1966e4d330c2a6ccbc46710"
+ },
+ "tool_calls": [
+  {
+   "session": "main",
+   "index": 0,
+   "label": "validate_engine",
+   "tool": "validate_engine",
+   "purpose": "engine trust check before relying on results",
+   "at": "2026-12-10T02:02:27.187114+00:00",
+   "elapsed_ms": 9,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/00_validate_engine.json"
+  },
+  {
+   "session": "main",
+   "index": 1,
+   "label": "parse_v1",
+   "tool": "parse_dagitty",
+   "purpose": "parse paper-assumption DAG (V1) to canonical form",
+   "at": "2026-12-10T02:02:27.198046+00:00",
+   "elapsed_ms": 3,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/01_parse_v1.json"
+  },
+  {
+   "session": "main",
+   "index": 2,
+   "label": "analyze_v1",
+   "tool": "analyze_dag",
+   "purpose": "backdoor paths + minimal sufficient sets, V1",
+   "at": "2026-12-10T02:02:27.202295+00:00",
+   "elapsed_ms": 46,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/02_analyze_v1.json"
+  },
+  {
+   "session": "main",
+   "index": 3,
+   "label": "check_v1_paper_set",
+   "tool": "check_overadjustment",
+   "purpose": "is the paper's PS covariate set sufficient and free of overadjustment (V1)?",
+   "at": "2026-12-10T02:02:27.250089+00:00",
+   "elapsed_ms": 25,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/03_check_v1_paper_set.json"
+  },
+  {
+   "session": "main",
+   "index": 4,
+   "label": "check_v1_paper_minus_calendar",
+   "tool": "check_overadjustment",
+   "purpose": "calendar year was not balanced by IPTW: is the set sufficient without it?",
+   "at": "2026-12-10T02:02:27.276772+00:00",
+   "elapsed_ms": 62,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/04_check_v1_paper_minus_calendar.json"
+  },
+  {
+   "session": "main",
+   "index": 5,
+   "label": "check_v1_paper_plus_death",
+   "tool": "check_overadjustment",
+   "purpose": "would conditioning on death (censoring instead of competing risk) overadjust?",
+   "at": "2026-12-10T02:02:27.340106+00:00",
+   "elapsed_ms": 26,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/05_check_v1_paper_plus_death.json"
+  },
+  {
+   "session": "main",
+   "index": 6,
+   "label": "check_v1_paper_plus_postbaseline",
+   "tool": "check_overadjustment",
+   "purpose": "would adjusting for post-baseline mediator / switching overadjust?",
+   "at": "2026-12-10T02:02:27.367670+00:00",
+   "elapsed_ms": 30,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/06_check_v1_paper_plus_postbaseline.json"
+  },
+  {
+   "session": "main",
+   "index": 7,
+   "label": "parse_v2",
+   "tool": "parse_dagitty",
+   "purpose": "parse sensitivity DAG (V2: BMI, SES -> treatment choice)",
+   "at": "2026-12-10T02:02:27.398711+00:00",
+   "elapsed_ms": 1,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/07_parse_v2.json"
+  },
+  {
+   "session": "main",
+   "index": 8,
+   "label": "analyze_v2",
+   "tool": "analyze_dag",
+   "purpose": "identifiability when acknowledged unmeasured factors drive drug choice",
+   "at": "2026-12-10T02:02:27.401141+00:00",
+   "elapsed_ms": 8,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/08_analyze_v2.json"
+  },
+  {
+   "session": "main",
+   "index": 9,
+   "label": "check_v2_paper_set",
+   "tool": "check_overadjustment",
+   "purpose": "is the paper set sufficient under V2?",
+   "at": "2026-12-10T02:02:27.410428+00:00",
+   "elapsed_ms": 29,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/09_check_v2_paper_set.json"
+  },
+  {
+   "session": "main",
+   "index": 10,
+   "label": "parse_ungrouped49",
+   "tool": "parse_dagitty",
+   "purpose": "test: can the 49 author covariates be passed ungrouped?",
+   "at": "2026-12-10T02:02:27.440641+00:00",
+   "elapsed_ms": 1,
+   "status": "error",
+   "structuredContent_returned": false,
+   "error": "Parsed DAG has 51 nodes, exceeding the 50-node limit. Reduce the graph to the variables relevant to the exposure-outcome question.",
+   "raw": "raw/10_parse_ungrouped49.json"
+  },
+  {
+   "session": "main",
+   "index": 11,
+   "label": "analyze_ungrouped49",
+   "tool": "analyze_dag",
+   "purpose": "test: 51-node DAG vs server limits",
+   "at": "2026-12-10T02:02:27.442843+00:00",
+   "elapsed_ms": 1,
+   "status": "error",
+   "structuredContent_returned": false,
+   "error": "Parsed DAG has 51 nodes, exceeding the 50-node limit. Reduce the graph to the variables relevant to the exposure-outcome question.",
+   "raw": "raw/11_analyze_ungrouped49.json"
+  },
+  {
+   "session": "main",
+   "index": 12,
+   "label": "classify_em_subgroups",
+   "tool": "classify_effect_modification",
+   "purpose": "classify the paper's subgroup variables as effect modifiers of the empa->UTI edge",
+   "at": "2026-12-10T02:02:27.445786+00:00",
+   "elapsed_ms": 2,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/12_classify_em_subgroups.json"
+  },
+  {
+   "session": "main",
+   "index": 13,
+   "label": "generate_code_r",
+   "tool": "generate_code",
+   "purpose": "emit dagitty R code + DAG Studio canvas link",
+   "at": "2026-12-10T02:02:27.449473+00:00",
+   "elapsed_ms": 2,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/13_generate_code_r.json"
+  },
+  {
+   "session": "main",
+   "index": 14,
+   "label": "generate_code_python",
+   "tool": "generate_code",
+   "purpose": "emit networkx code for downstream pipelines",
+   "at": "2026-12-10T02:02:27.453662+00:00",
+   "elapsed_ms": 2,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/14_generate_code_python.json"
+  },
+  {
+   "session": "main",
+   "index": 15,
+   "label": "compute_bias_paper_set",
+   "tool": "compute_bias",
+   "purpose": "linear-Gaussian toy demonstration only (not the paper's data)",
+   "at": "2026-12-10T02:02:27.457908+00:00",
+   "elapsed_ms": 166,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/15_compute_bias_paper_set.json"
+  },
+  {
+   "session": "main",
+   "index": 16,
+   "label": "compute_bias_paper_minus_calendar",
+   "tool": "compute_bias",
+   "purpose": "linear-Gaussian toy demonstration only (not the paper's data)",
+   "at": "2026-12-10T02:02:27.626447+00:00",
+   "elapsed_ms": 182,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/16_compute_bias_paper_minus_calendar.json"
+  },
+  {
+   "session": "main",
+   "index": 17,
+   "label": "compute_bias_paper_plus_death",
+   "tool": "compute_bias",
+   "purpose": "linear-Gaussian toy demonstration only (not the paper's data)",
+   "at": "2026-12-10T02:02:27.817282+00:00",
+   "elapsed_ms": 179,
+   "status": "ok",
+   "structuredContent_returned": false,
+   "error": null,
+   "raw": "raw/17_compute_bias_paper_plus_death.json"
+  },
+  {
+   "session": "followup",
+   "index": 0,
+   "label": "check_v2_paper_plus_BMI_SES",
+   "tool": "check_overadjustment",
+   "at": "2026-12-10T02:02:54.591710+00:00",
+   "elapsed_ms": 49,
+   "status": "ok",
+   "raw": "raw/followup/session_log.json"
+  },
+  {
+   "session": "followup",
+   "index": 1,
+   "label": "check_v2_paper_plus_BMI",
+   "tool": "check_overadjustment",
+   "at": "2026-12-10T02:02:54.641866+00:00",
+   "elapsed_ms": 31,
+   "status": "ok",
+   "raw": "raw/followup/session_log.json"
+  },
+  {
+   "session": "followup",
+   "index": 2,
+   "label": "check_v2_paper_plus_SES",
+   "tool": "check_overadjustment",
+   "at": "2026-12-10T02:02:54.674186+00:00",
+   "elapsed_ms": 30,
+   "status": "ok",
+   "raw": "raw/followup/session_log.json"
+  },
+  {
+   "session": "followup",
+   "index": 3,
+   "label": "analyze_v2_pruned",
+   "tool": "analyze_dag",
+   "at": "2026-12-10T02:02:54.704688+00:00",
+   "elapsed_ms": 3,
+   "status": "ok",
+   "raw": "raw/followup/session_log.json"
+  },
+  {
+   "session": "followup",
+   "index": 4,
+   "label": "check_v2_pruned_paper_set",
+   "tool": "check_overadjustment",
+   "at": "2026-12-10T02:02:54.708220+00:00",
+   "elapsed_ms": 4,
+   "status": "ok",
+   "raw": "raw/followup/session_log.json"
+  }
+ ],
+ "totals": {
+  "calls": 23,
+  "ok": 21,
+  "error": 2,
+  "tools_used": [
+   "analyze_dag",
+   "check_overadjustment",
+   "classify_effect_modification",
+   "compute_bias",
+   "generate_code",
+   "parse_dagitty",
+   "validate_engine"
+  ],
+  "tools_not_used": [
+   "get_canonical_example",
+   "simulate_data (used indirectly inside compute_bias)"
+  ],
+  "server_time_ms": 891
+ },
+ "errors_retries_workarounds": [
+  {
+   "id": "W1",
+   "what": "Shared driver 00-connectivity/mcp_session.py crashed before any tool call: system Python has mcp SDK 2.3.0, whose InitializeResult renamed serverInfo -> server_info.",
+   "fix": "Dedicated venv with mcp 1.30.0 (driver documents >=1.9,<2). Retry succeeded.",
+   "type": "client environment"
+  },
+  {
+   "id": "W2",
+   "what": "DAG Studio returns results only as JSON text content; structuredContent is null on every call, so the shared driver's $prev chaining yields null.",
+   "fix": "run_stage.py parses the text content as JSON to chain calls.",
+   "type": "interop"
+  },
+  {
+   "id": "E1",
+   "what": "parse_dagitty and analyze_dag reject an ungrouped DAG of the 49 author covariates + exposure + outcome: 'Parsed DAG has 51 nodes, exceeding the 50-node limit.'",
+   "fix": "Expected test; analysis uses 14 grouped covariate nodes (T1). Not retried.",
+   "type": "server limit (by design)"
+  },
+  {
+   "id": "B1",
+   "what": "Agent driver bug: looked for 'minimal_sets'/'adjustment_sets' but analyze_dag returns 'minimal_adjustment_sets', so the planned per-minimal-set checks were skipped.",
+   "fix": "Not re-run: the only minimal set equals the paper set, already checked in call 03.",
+   "type": "agent error"
+  },
+  {
+   "id": "D1",
+   "what": "Diagnostic inconsistency: analyze_dag on V2 (BMI->exposure, SES->exposure) returns IDENT_NONE but unmeasured_confounding_present=false and no CONF_LATENT_ON_BACKDOOR flag. Path list truncated at 38 paths (IDENT_PATHS_TRUNCATED) before reaching any latent path; the latent flag is computed from that truncated list.",
+   "fix": "Follow-up session on a pruned V2 (fewer edges) surfaces CONF_LATENT_ON_BACKDOOR and the open latent paths. Reported as an engine limitation.",
+   "type": "server diagnostic limitation"
+  },
+  {
+   "id": "D2",
+   "what": "check_overadjustment on V2 with the paper set returns sufficient=false but open_backdoor_paths=[] (same truncation).",
+   "fix": "Pruned-V2 follow-up lists the open paths.",
+   "type": "server diagnostic limitation"
+  },
+  {
+   "id": "D3",
+   "what": "compute_bias (paper set minus CalendarYear) reports overadjustment_detected=true with an empty overadjustment_variables list; the only real issue is ADJ_INSUFFICIENT.",
+   "fix": "None; recorded.",
+   "type": "server diagnostic inconsistency"
+  },
+  {
+   "id": "D4",
+   "what": "classify_effect_modification labels all six subgroup variables 'pure-interaction' because each has a direct edge to the outcome, although each is also a common cause of the exposure. The tool returns one type per modifier.",
+   "fix": "None; recorded as an interpretive caveat for review.",
+   "type": "tool semantics"
+  },
+  {
+   "id": "P1",
+   "what": "Permission check refused a wildcard removal of raw/* before the first run (folder was already empty).",
+   "fix": "Ran without the removal.",
+   "type": "sandbox"
+  }
+ ]
+}

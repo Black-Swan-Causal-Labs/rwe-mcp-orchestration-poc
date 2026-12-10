@@ -1,0 +1,7 @@
+{
+ "command": "node",
+ "args": [
+  "$MCP_HOME/dagstudio-mcp/dist/index.js"
+ ],
+ "cwd": "$MCP_HOME/dagstudio-mcp"
+}

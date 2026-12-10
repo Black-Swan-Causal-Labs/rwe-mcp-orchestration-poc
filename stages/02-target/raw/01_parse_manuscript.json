@@ -1,0 +1,118 @@
+{
+ "call": {
+  "index": 1,
+  "tool": "parse_manuscript",
+  "arguments": {
+   "document": "<str len=37771>",
+   "manuscript_id": "PMC13341337",
+   "supplements": [
+    "$WORKDIR/DOM-28-7367-s001.docx"
+   ],
+   "citation": "<str len=342>"
+  },
+  "at": "2026-12-10T01:54:15.388380+00:00",
+  "isError": false,
+  "elapsed_ms": 147
+ },
+ "structured": {
+  "source": "<text>",
+  "manuscript_id": "PMC13341337",
+  "extractor_version": "target-mcp-ingest/0.3.0 (pypdf)",
+  "text_sha256": "96ec4d427804fc4a166b1d27c17fcdd3a4746d33a3dba664e76730d65356d2fd",
+  "full_text": "<61793 chars omitted>",
+  "sections": [
+   {
+    "name": "other",
+    "heading": "",
+    "source": "main",
+    "start": 0,
+    "end": 320,
+    "chars": 320
+   },
+   {
+    "name": "abstract",
+    "heading": "ABSTRACT",
+    "source": "main",
+    "start": 320,
+    "end": 789,
+    "chars": 469
+   },
+   {
+    "name": "methods",
+    "heading": "Materials and Methods",
+    "source": "main",
+    "start": 789,
+    "end": 1356,
+    "chars": 567
+   },
+   {
+    "name": "results",
+    "heading": "Results",
+    "source": "main",
+    "start": 1356,
+    "end": 26734,
+    "chars": 25378
+   },
+   {
+    "name": "discussion",
+    "heading": "4 Discussion",
+    "source": "main",
+    "start": 26734,
+    "end": 34768,
+    "chars": 8034
+   },
+   {
+    "name": "other",
+    "heading": "Funding",
+    "source": "main",
+    "start": 34768,
+    "end": 37771,
+    "chars": 3003
+   },
+   {
+    "name": "supplement",
+    "heading": "SUPPLEMENT: DOM-28-7367-s001.docx",
+    "source": "supplement:DOM-28-7367-s001.docx",
+    "start": 37832,
+    "end": 61793,
+    "chars": 23961
+   }
+  ],
+  "n_pages": null,
+  "protocol_table_detected": true,
+  "flow_diagram_detected": true,
+  "warnings": [
+   "Out-of-order heading '1 Introduction' at 2199 ignored"
+  ],
+  "supplement_status": "user_provided",
+  "documents": [
+   {
+    "source": "main",
+    "kind": "main",
+    "filename": "<text>",
+    "char_start": 0,
+    "char_end": 37771,
+    "sha256": "aa013cc60311c0f08e432a25df39c8ef6cc49c2e75f94173050f2f4c3241e518",
+    "n_pages": null
+   },
+   {
+    "source": "supplement:DOM-28-7367-s001.docx",
+    "kind": "supplement",
+    "filename": "DOM-28-7367-s001.docx",
+    "char_start": 37832,
+    "char_end": 61793,
+    "sha256": "c1fc3c4c2783375f1578473d179daf7f3121959effe454e88a71c7541b49e55e",
+    "n_pages": null
+   }
+  ],
+  "citation": "Ljungberg, C., Bonnesen, K., Schmidt, M., Vandenbroucke-Grauls, C., Dalager-Pedersen, M., Sørensen, H. T., Nørgaard, M., & Thomsen, R. W. (2026). Empagliflozin versus dapagliflozin and urogenital adverse events in type 2 diabetes: A target trial emulation. Diabetes, Obesity and Metabolism, 28(8), 7367–7379. https://doi.org/10.1111/dom.70937"
+ },
+ "arguments": {
+  "document": "[REDACTED: 37771 chars of article/supplement text (CC BY-NC-ND 4.0); sha256 aa013cc60311c0f08e432a25df39c8ef6cc49c2e75f94173050f2f4c3241e518]",
+  "manuscript_id": "PMC13341337",
+  "supplements": [
+   "$WORKDIR/DOM-28-7367-s001.docx"
+  ],
+  "citation": "Ljungberg, C., Bonnesen, K., Schmidt, M., Vandenbroucke-Grauls, C., Dalager-Pedersen, M., Sørensen, H. T., Nørgaard, M., & Thomsen, R. W. (2026). Empagliflozin versus dapagliflozin and urogenital adverse events in type 2 diabetes: A target trial emulation. Diabetes, Obesity and Metabolism, 28(8), 7367–7379. https://doi.org/10.1111/dom.70937"
+ }
+}

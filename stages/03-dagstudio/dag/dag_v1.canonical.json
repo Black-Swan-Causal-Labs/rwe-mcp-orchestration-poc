@@ -1,0 +1,383 @@
+{
+ "nodes": [
+  {
+   "id": "SGLT2i_Empa",
+   "label": "SGLT2i_Empa",
+   "type": "exposure"
+  },
+  {
+   "id": "UTI_1y",
+   "label": "UTI_1y",
+   "type": "outcome"
+  },
+  {
+   "id": "BMI",
+   "label": "BMI",
+   "type": "latent"
+  },
+  {
+   "id": "Lifestyle",
+   "label": "Lifestyle",
+   "type": "latent"
+  },
+  {
+   "id": "SES",
+   "label": "SES",
+   "type": "latent"
+  },
+  {
+   "id": "Hygiene",
+   "label": "Hygiene",
+   "type": "latent"
+  },
+  {
+   "id": "Age",
+   "label": "Age",
+   "type": "unclassified"
+  },
+  {
+   "id": "Sex",
+   "label": "Sex",
+   "type": "unclassified"
+  },
+  {
+   "id": "CalendarYear",
+   "label": "CalendarYear",
+   "type": "unclassified"
+  },
+  {
+   "id": "DiabetesDuration",
+   "label": "DiabetesDuration",
+   "type": "unclassified"
+  },
+  {
+   "id": "DiabetesComplications",
+   "label": "DiabetesComplications",
+   "type": "unclassified"
+  },
+  {
+   "id": "GlucoseLoweringTx",
+   "label": "GlucoseLoweringTx",
+   "type": "unclassified"
+  },
+  {
+   "id": "HbA1c",
+   "label": "HbA1c",
+   "type": "unclassified"
+  },
+  {
+   "id": "eGFR",
+   "label": "eGFR",
+   "type": "unclassified"
+  },
+  {
+   "id": "PriorUrogenitalInfection",
+   "label": "PriorUrogenitalInfection",
+   "type": "unclassified"
+  },
+  {
+   "id": "UrogenitalPathology_Surgery",
+   "label": "UrogenitalPathology_Surgery",
+   "type": "unclassified"
+  },
+  {
+   "id": "Comorbidities",
+   "label": "Comorbidities",
+   "type": "unclassified"
+  },
+  {
+   "id": "Comedications",
+   "label": "Comedications",
+   "type": "unclassified"
+  },
+  {
+   "id": "Frailty_HealthcareUse",
+   "label": "Frailty_HealthcareUse",
+   "type": "unclassified"
+  },
+  {
+   "id": "Obesity_dx",
+   "label": "Obesity_dx",
+   "type": "unclassified"
+  },
+  {
+   "id": "Glycosuria",
+   "label": "Glycosuria",
+   "type": "unclassified"
+  },
+  {
+   "id": "Discontinuation_Switch",
+   "label": "Discontinuation_Switch",
+   "type": "unclassified"
+  },
+  {
+   "id": "Death",
+   "label": "Death",
+   "type": "unclassified"
+  }
+ ],
+ "edges": [
+  {
+   "src": "Age",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "Age",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "Sex",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "Sex",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "CalendarYear",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "CalendarYear",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "DiabetesDuration",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "DiabetesDuration",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "DiabetesComplications",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "DiabetesComplications",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "GlucoseLoweringTx",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "GlucoseLoweringTx",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "HbA1c",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "HbA1c",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "eGFR",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "eGFR",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "PriorUrogenitalInfection",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "PriorUrogenitalInfection",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "UrogenitalPathology_Surgery",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "UrogenitalPathology_Surgery",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "Comorbidities",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "Comorbidities",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "Comedications",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "Comedications",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "Frailty_HealthcareUse",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "Frailty_HealthcareUse",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "Obesity_dx",
+   "tgt": "SGLT2i_Empa"
+  },
+  {
+   "src": "Obesity_dx",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "SGLT2i_Empa",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "Age",
+   "tgt": "DiabetesDuration"
+  },
+  {
+   "src": "Age",
+   "tgt": "Comorbidities"
+  },
+  {
+   "src": "Age",
+   "tgt": "Frailty_HealthcareUse"
+  },
+  {
+   "src": "Age",
+   "tgt": "eGFR"
+  },
+  {
+   "src": "Age",
+   "tgt": "UrogenitalPathology_Surgery"
+  },
+  {
+   "src": "Sex",
+   "tgt": "UrogenitalPathology_Surgery"
+  },
+  {
+   "src": "Sex",
+   "tgt": "PriorUrogenitalInfection"
+  },
+  {
+   "src": "DiabetesDuration",
+   "tgt": "DiabetesComplications"
+  },
+  {
+   "src": "DiabetesDuration",
+   "tgt": "GlucoseLoweringTx"
+  },
+  {
+   "src": "DiabetesComplications",
+   "tgt": "eGFR"
+  },
+  {
+   "src": "HbA1c",
+   "tgt": "GlucoseLoweringTx"
+  },
+  {
+   "src": "Comorbidities",
+   "tgt": "Comedications"
+  },
+  {
+   "src": "Comorbidities",
+   "tgt": "Frailty_HealthcareUse"
+  },
+  {
+   "src": "CalendarYear",
+   "tgt": "GlucoseLoweringTx"
+  },
+  {
+   "src": "UrogenitalPathology_Surgery",
+   "tgt": "PriorUrogenitalInfection"
+  },
+  {
+   "src": "BMI",
+   "tgt": "Obesity_dx"
+  },
+  {
+   "src": "BMI",
+   "tgt": "HbA1c"
+  },
+  {
+   "src": "BMI",
+   "tgt": "Comorbidities"
+  },
+  {
+   "src": "BMI",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "Lifestyle",
+   "tgt": "BMI"
+  },
+  {
+   "src": "Lifestyle",
+   "tgt": "Comorbidities"
+  },
+  {
+   "src": "Lifestyle",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "SES",
+   "tgt": "Lifestyle"
+  },
+  {
+   "src": "SES",
+   "tgt": "Hygiene"
+  },
+  {
+   "src": "SES",
+   "tgt": "Comorbidities"
+  },
+  {
+   "src": "SES",
+   "tgt": "Frailty_HealthcareUse"
+  },
+  {
+   "src": "Hygiene",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "SGLT2i_Empa",
+   "tgt": "Glycosuria"
+  },
+  {
+   "src": "Glycosuria",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "SGLT2i_Empa",
+   "tgt": "Discontinuation_Switch"
+  },
+  {
+   "src": "Discontinuation_Switch",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "SGLT2i_Empa",
+   "tgt": "Death"
+  },
+  {
+   "src": "Death",
+   "tgt": "UTI_1y"
+  },
+  {
+   "src": "Age",
+   "tgt": "Death"
+  },
+  {
+   "src": "Comorbidities",
+   "tgt": "Death"
+  },
+  {
+   "src": "Frailty_HealthcareUse",
+   "tgt": "Death"
+  }
+ ],
+ "exposure": "SGLT2i_Empa",
+ "outcome": "UTI_1y"
+}

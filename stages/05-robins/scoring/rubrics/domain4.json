@@ -1,0 +1,191 @@
+{
+ "domain": 4,
+ "label": "Bias due to missing data",
+ "algorithm": "domain4",
+ "questions": [
+  {
+   "id": "4.1",
+   "label": "Complete data on intervention status",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive"
+  },
+  {
+   "id": "4.2",
+   "label": "Complete outcome data",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive"
+  },
+  {
+   "id": "4.3",
+   "label": "Complete data on important confounding factors",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "reviewer_prior",
+   "note": "Which factors count as important is set by P1, not by the paper.",
+   "depends_on": [
+    "P1"
+   ]
+  },
+  {
+   "id": "4.4",
+   "label": "Result based on a complete-case analysis",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "any of 4.1, 4.2, 4.3 in {PN, N, NI}"
+  },
+  {
+   "id": "4.5",
+   "label": "Exclusion from analysis related to the true value of the outcome",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "4.4 in {Y, PY, NI}",
+   "polarity": "yes_is_bad",
+   "intent": "Whether being dropped from the analysis was related to what the participant's outcome actually was. Reported reasons for missingness that are unrelated to the outcome point to N or PN; circumstances in which experiencing the outcome makes measurement less likely (missed appointments, for instance) point to Y.\n"
+  },
+  {
+   "id": "4.6",
+   "label": "Outcome–missingness relationship explained by variables in the model",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "WN",
+    "SN",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "4.5 in {Y, PY, NI}",
+   "intent": "Whether every variable that plausibly explains the link between the outcome and its missingness is already in the complete-case analysis model, in which case the residual risk is low.\n",
+   "assessor_notes": "A mediator affecting missingness is a special case: adjusting for it would fix the missing-data bias but change the estimand, and it raises domain 1 risk. Multiple imputation is the appropriate route there.\n"
+  },
+  {
+   "id": "4.7",
+   "label": "Analysis based on imputing missing values",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "4.4 in {PN, N}"
+  },
+  {
+   "id": "4.8",
+   "label": "MAR or MCAR a reasonable assumption",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "4.7 in {Y, PY}",
+   "intent": "Whether it is reasonable to treat the incomplete variables as missing at random or missing completely at random. Answer N or PN where there is reason to believe the data are missing not at random, since imputation cannot rescue an MNAR mechanism.\n"
+  },
+  {
+   "id": "4.9",
+   "label": "Imputation performed appropriately",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "WN",
+    "SN",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "4.8 in {Y, PY}",
+   "assessor_notes": "Y/PY requires multiple imputation whose models include both all predictors of missingness in any variable and all variables in the main analysis model. Simple approaches — last observation carried forward, mean imputation — are WN or SN, the choice depending on how much data were missing.\n"
+  },
+  {
+   "id": "4.10",
+   "label": "Appropriate alternative correction used",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "WN",
+    "SN",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "4.7 in {PN, N, NI}",
+   "intent": "For analyses that were neither complete-case nor imputation-based — inverse probability weighting, full information maximum likelihood — whether the method used was appropriate. Weighting depends for its validity on correct specification of the weighting model.\n"
+  },
+  {
+   "id": "4.11",
+   "label": "Evidence the result was not biased by missing data",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "any of 4.1, 4.2, 4.3 in {PN, N, NI} AND (4.5 in {Y,PY,NI} OR 4.9 in {WN,SN,NI} OR 4.10 in {WN,SN,NI})",
+   "intent": "Whether there is positive evidence of robustness — an analysis method unbiased under plausible missingness mechanisms, or sensitivity analyses showing the result changes little across a plausible range of assumptions about the missing values.\n",
+   "assessor_notes": "Agreement between imputed and unimputed results is NOT such evidence when the imputation used only outcome, intervention and confounder information; nor is a weighted analysis on its own.\n"
+  }
+ ],
+ "available_search_cues": [
+  {
+   "cue": "missing_data",
+   "informs": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4"
+   ],
+   "n_hits": 7,
+   "note": ""
+  },
+  {
+   "cue": "imputation",
+   "informs": [
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.10"
+   ],
+   "n_hits": 1,
+   "note": ""
+  }
+ ]
+}

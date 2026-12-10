@@ -1,0 +1,31 @@
+[
+ {
+  "id": "6g",
+  "verdict": "not_reported",
+  "confidence": 0.65,
+  "rationale": "The target-trial specification (Table S1, target trial column) names the intention-to-treat estimand and random assignment but never articulates the identifying assumptions (e.g. exchangeability under censoring for emigration/competing death) or the variables they involve; assumption language appears only in the emulation column.",
+  "evidence_quotes": []
+ },
+ {
+  "id": "7g.i",
+  "verdict": "partial",
+  "confidence": 0.55,
+  "rationale": "The emulation explicitly assumes random assignment conditional on IPT weighting over predefined baseline characteristics, with the confounder set listed and only light justification (e.g. lab values as known risk factors). No assumption is stated for censoring by emigration/administrative end, and the variable choice is not systematically justified.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (25 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (21 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (16 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "7g.ii",
+  "verdict": "reported",
+  "confidence": 0.8,
+  "rationale": "Baseline confounders used in the weighting are defined in a supplement table with ICD-10/ATC/NPU codes, source registries and derivation notes, and lookback windows are stated (1 year for prescriptions, 10 years for hospital diagnoses).",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (11 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (16 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (26 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ }
+]

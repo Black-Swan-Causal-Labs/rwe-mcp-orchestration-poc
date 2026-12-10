@@ -1,0 +1,2051 @@
+{
+ "launch": {
+  "command": "$MCP_HOME/target-mcp/.venv/bin/python",
+  "args": [
+   "-m",
+   "target_mcp.server"
+  ],
+  "cwd": "$MCP_HOME/target-mcp",
+  "smoke": [
+   {
+    "tool": "get_checklist",
+    "arguments": {}
+   }
+  ]
+ },
+ "initialize_ms": 913,
+ "protocol_version": "2025-11-25",
+ "server_info": {
+  "name": "target-checklist",
+  "version": "1.30.0"
+ },
+ "capabilities": {
+  "experimental": {},
+  "prompts": {
+   "listChanged": false
+  },
+  "resources": {
+   "subscribe": false,
+   "listChanged": false
+  },
+  "tools": {
+   "listChanged": false
+  }
+ },
+ "instructions": "Operationalized TARGET reporting guideline (Cashin et al., JAMA/BMJ 2025) for reviewing whether an observational target-trial-emulation study reports what the checklist requires. Primary flow to review a publication: parse_manuscript (pass the manuscript TEXT, or a PMCID via parse_pmcid; file paths must be readable on THIS server's host, not the agent's) -> assess_manuscript (mode='scaffold' default: it returns the assessment prompt for YOU to run) -> submit_scaffold_verdicts (to validate your verdicts; it returns the finished, provenance-STAMPED deliverable inline in `report` — HTML by default; other formats via report_formats or the render tools. That stamped render is the ARTIFACT OF RECORD: present it as the completed checklist. Do NOT hand-build your own checklist document — it lacks the stamp and cannot be verified. render_checklist / render_checklist_docx / render_checklist_html re-render the same stamped artifact on demand.) Supplements matter: TTE methods (estimand, identifying assumptions) often live in supplementary material, so pass the supplement to parse_manuscript when you have it, or those leaves read not_reported when they were merely in an un-ingested appendix. get_checklist introspects the encoded spec but is OPTIONAL in the review flow — assess_manuscript already embeds the rubric, so don't fetch both. render_checklist_docx returns the .docx bytes as base64 for retrieval (its server-side file path is not the caller's filesystem). (parse_pmcid and assess_manuscript mode='judge' exist for headless corpus/batch runs, not the interactive review case.)",
+ "tools": [
+  {
+   "name": "get_checklist",
+   "description": "Return the encoded TARGET checklist spec: 39 scoreable leaf subitems\n(grouped into the 21 published items) with intent, assessor notes,\nsignal terms, pairing links, and applicability rules. Pass a version id to\npin; omit for the current default.\n\nOPTIONAL in the review flow — introspection only. assess_manuscript already\nembeds the full per-leaf rubric (intents + verdict boundaries) in the prompt\nit returns, so calling both get_checklist and assess_manuscript for the same\nreview duplicates the rubric payload. Use this when you want to inspect the\nspec on its own, not as a required step before assessing.",
+   "inputSchema": {
+    "properties": {
+     "version": {
+      "default": "target-0.1.0",
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "title": "get_checklistArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "available_versions": {
+      "default": null,
+      "items": {},
+      "title": "Available Versions",
+      "type": "array"
+     },
+     "guideline_scope": {
+      "default": null,
+      "title": "Guideline Scope",
+      "type": "string"
+     },
+     "e_e_status": {
+      "default": null,
+      "title": "E E Status",
+      "type": "string"
+     },
+     "verdict_vocabulary": {
+      "default": null,
+      "items": {},
+      "title": "Verdict Vocabulary",
+      "type": "array"
+     },
+     "evidence_policy": {
+      "default": null,
+      "title": "Evidence Policy",
+      "type": "string"
+     },
+     "leaf_count": {
+      "default": null,
+      "title": "Leaf Count",
+      "type": "integer"
+     },
+     "items": {
+      "default": null,
+      "items": {},
+      "title": "Items",
+      "type": "array"
+     }
+    },
+    "title": "ChecklistDoc",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "parse_manuscript",
+   "description": "PRIMARY entry point: parse a manuscript into a SectionMap with\ncharacter-offset, source-tagged section spans.\n\nPASS `citation=`: the manuscript's full bibliographic reference in APA style\n(authors, year, title, journal, volume(issue), pages, DOI). It is carried\ninto the assessment and displayed on every rendered checklist so the\nassessed publication is unambiguous — without it, renders can only show the\nshort manuscript_id. You have the paper in hand; format the reference from\nits title page.\n\n`document` is EITHER the raw manuscript text OR a file path — but the path\nmust be readable on the SERVER host. If you are an agent whose uploaded files\nlive on your own filesystem (a mounted upload dir, a sandbox), the server\ncannot see them: paste the manuscript TEXT instead, or use parse_pmcid for an\nopen-access PMCID. Reach for a file path only when the file is on the same\nhost as this server (server-local/batch use). A path-looking string that the\nserver can't find raises rather than being silently ingested as its own text.\n\n`supplements` is a list of server-readable file paths (PDF/docx/text) to\nmerge as supplementary material — PASS IT WHEN YOU HAVE IT: TTE methods\n(estimand, identifying assumptions) frequently live in a supplementary\nprotocol table, and without a supplement the verdicts on those leaves come\nback not_reported when the content was merely in an un-ingested appendix.\nWhen supplements are provided, supplement_status defaults to 'user_provided'.\nPass supplement_status='none_exists' to assert the article has no supplement.\n`section_hints` is a LAST RESORT for a section the detector cannot find:\n{'introduction': 6543} splits whatever section contains that character\noffset. Some journals print no heading for a section (an introduction that\nsimply follows the abstract) and interpose prose — a lay-summary box — that\nno structural rule can tell apart from the section itself; check the\nwarnings for 'may have swallowed an unheaded introduction'. A hint never\nedits the text, so `text_sha256` is unchanged and a hinted parse is the same\ndocument; the hinted section carries an empty heading because the paper\nprints none. Only supply an offset you established by READING the paper, and\nexpect an error rather than silence if the hint cannot be applied.\n\nReturns source-tagged section boundaries, protocol-table and flow-diagram\ndetection over the combined text, supplement_status, and the text hash used\nto key later calls.",
+   "inputSchema": {
+    "properties": {
+     "document": {
+      "title": "Document",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "supplements": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Supplements"
+     },
+     "supplement_status": {
+      "default": "",
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "citation": {
+      "default": "",
+      "title": "Citation",
+      "type": "string"
+     },
+     "section_hints": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "integer"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Section Hints"
+     }
+    },
+    "required": [
+     "document"
+    ],
+    "title": "parse_manuscriptArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "source": {
+      "default": null,
+      "title": "Source",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "extractor_version": {
+      "default": null,
+      "title": "Extractor Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "full_text": {
+      "default": null,
+      "title": "Full Text",
+      "type": "string"
+     },
+     "sections": {
+      "default": null,
+      "items": {},
+      "title": "Sections",
+      "type": "array"
+     },
+     "n_pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "N Pages"
+     },
+     "protocol_table_detected": {
+      "default": null,
+      "title": "Protocol Table Detected",
+      "type": "boolean"
+     },
+     "flow_diagram_detected": {
+      "default": null,
+      "title": "Flow Diagram Detected",
+      "type": "boolean"
+     },
+     "warnings": {
+      "default": null,
+      "items": {},
+      "title": "Warnings",
+      "type": "array"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "documents": {
+      "default": null,
+      "items": {},
+      "title": "Documents",
+      "type": "array"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     }
+    },
+    "title": "SectionMapSummary",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "parse_pmcid",
+   "description": "CONVENIENCE / BATCH entry point: retrieve an open-access article from\nEurope PMC by PMCID and parse it. Reach for this in the corpus/batch case\n(no file in hand) or to auto-fetch an open-access paper's supplement; for a\nsingle manuscript you were given, use parse_manuscript instead. Fetches JATS\nmain text plus (if available) PMC-hosted supplementary files, merged into\none source-tagged SectionMap. supplement_status is 'retrieved' when a\nsupplement was obtained, else 'not_retrieved' (a supplement may still exist\non the publisher site; absence of retrieval is not proof of absence).\nRaises if no open-access full text is available. Returns the same summary\nas parse_manuscript, including the text hash for assess_manuscript.\nAn APA-style `citation` is auto-built from the article's JATS metadata and\ndisplayed on every rendered checklist; pass citation= to override it (e.g.\nwhen the auto-built reference is incomplete).",
+   "inputSchema": {
+    "properties": {
+     "pmcid": {
+      "title": "Pmcid",
+      "type": "string"
+     },
+     "include_supplements": {
+      "default": true,
+      "title": "Include Supplements",
+      "type": "boolean"
+     },
+     "citation": {
+      "default": "",
+      "title": "Citation",
+      "type": "string"
+     }
+    },
+    "required": [
+     "pmcid"
+    ],
+    "title": "parse_pmcidArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "source": {
+      "default": null,
+      "title": "Source",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "extractor_version": {
+      "default": null,
+      "title": "Extractor Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "full_text": {
+      "default": null,
+      "title": "Full Text",
+      "type": "string"
+     },
+     "sections": {
+      "default": null,
+      "items": {},
+      "title": "Sections",
+      "type": "array"
+     },
+     "n_pages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "N Pages"
+     },
+     "protocol_table_detected": {
+      "default": null,
+      "title": "Protocol Table Detected",
+      "type": "boolean"
+     },
+     "flow_diagram_detected": {
+      "default": null,
+      "title": "Flow Diagram Detected",
+      "type": "boolean"
+     },
+     "warnings": {
+      "default": null,
+      "items": {},
+      "title": "Warnings",
+      "type": "array"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "documents": {
+      "default": null,
+      "items": {},
+      "title": "Documents",
+      "type": "array"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     }
+    },
+    "title": "SectionMapSummary",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "assess_manuscript",
+   "description": "Assess a manuscript against all applicable TARGET leaves in one batched\npass. `document` is a path, raw text, or a text_sha256 returned by\nparse_manuscript.\n\nmode='scaffold' (default) is the path for reviewing a publication: you are\nthe LLM in the loop, so the server returns the exact assessment prompt, the\ntool schema, and a prompt hash for YOU to execute — read the manuscript\nagainst the rubric, produce the verdicts, then call submit_scaffold_verdicts\nto validate them and get the stamped result (evidence resolved to spans,\nprovenance, ready for render_checklist).\n\nmode='judge' is for the headless/batch case where no LLM is in the loop\n(e.g. a corpus run). The server makes its own pinned-model API call\n(requires ANTHROPIC_API_KEY) so scoring is reproducible and caller-\nindependent, and returns the full verdict matrix directly. Overkill when an\nagent is already reviewing the paper interactively.",
+   "inputSchema": {
+    "properties": {
+     "document": {
+      "title": "Document",
+      "type": "string"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "spec_version": {
+      "default": "target-0.1.0",
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "mode": {
+      "default": "scaffold",
+      "title": "Mode",
+      "type": "string"
+     },
+     "model": {
+      "default": "claude-sonnet-5",
+      "title": "Model",
+      "type": "string"
+     }
+    },
+    "required": [
+     "document"
+    ],
+    "title": "assess_manuscriptArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "additionalProperties": true,
+    "title": "assess_manuscriptDictOutput",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "submit_scaffold_verdicts",
+   "description": "Scaffold-mode completion: validate verdicts produced by the calling\nagent (leaf coverage, verdict vocabulary, mandatory verbatim evidence quotes\nresolved to spans) and return the stamped assessment TOGETHER WITH the\nfinished, rendered deliverable. `items` is the verdict array from the forced\ntool call — one object per leaf with `id`, `verdict`, `confidence`,\n`rationale`, and (for reported/partial) `evidence_quotes`.\n\nTHE ARTIFACT OF RECORD is in the returned `report` (by default the HTML\nform), carrying a provenance `stamp` bound to the ingested text and prompt.\nThat stamped render is the ONLY canonical output — present it as the\ncompleted checklist. Need another format? Do NOT hand-assemble one: call\nrender_checklist (markdown) or render_checklist_docx (.docx bytes) to\nre-render the same stamped artifact, or pass report_formats (any of\n'html', 'markdown', 'docx') to include them here. The default is HTML only\nbecause every extra format flows through your context window. The `items`\nverdicts are an intermediate object; do NOT hand-assemble your own checklist\ndocument and present it as the assessment, because it will lack the stamp\nand cannot be verified. You MAY additionally write an analytic memo\n(prioritized gaps, an estimand-first reading), but label it as commentary\nand cite the stamp — never let it stand in for, or inherit the authority\nof, the stamped form.\n\nSet render=false to skip rendering (verdicts only). The parse cache does not\nsurvive a server restart; if `text_sha256` is no longer cached, pass\n`document` (the same path or text) to re-parse transparently.",
+   "inputSchema": {
+    "properties": {
+     "text_sha256": {
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "items": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "spec_version": {
+      "default": "target-0.1.0",
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "model": {
+      "default": "unspecified",
+      "title": "Model",
+      "type": "string"
+     },
+     "document": {
+      "default": "",
+      "title": "Document",
+      "type": "string"
+     },
+     "render": {
+      "default": true,
+      "title": "Render",
+      "type": "boolean"
+     },
+     "report_formats": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Report Formats"
+     }
+    },
+    "required": [
+     "text_sha256",
+     "items"
+    ],
+    "title": "submit_scaffold_verdictsArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "mode": {
+      "default": null,
+      "title": "Mode",
+      "type": "string"
+     },
+     "model": {
+      "default": null,
+      "title": "Model",
+      "type": "string"
+     },
+     "temperature": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Temperature"
+     },
+     "prompt_hash": {
+      "default": null,
+      "title": "Prompt Hash",
+      "type": "string"
+     },
+     "prompt_template_version": {
+      "default": null,
+      "title": "Prompt Template Version",
+      "type": "string"
+     },
+     "extractor_version": {
+      "default": null,
+      "title": "Extractor Version",
+      "type": "string"
+     },
+     "text_sha256": {
+      "default": null,
+      "title": "Text Sha256",
+      "type": "string"
+     },
+     "assessed_at": {
+      "default": null,
+      "title": "Assessed At",
+      "type": "string"
+     },
+     "full_text_available": {
+      "default": null,
+      "title": "Full Text Available",
+      "type": "boolean"
+     },
+     "excluded_leaves": {
+      "default": null,
+      "items": {},
+      "title": "Excluded Leaves",
+      "type": "array"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "documents": {
+      "default": null,
+      "items": {},
+      "title": "Documents",
+      "type": "array"
+     },
+     "items": {
+      "default": null,
+      "items": {},
+      "title": "Items",
+      "type": "array"
+     },
+     "section_rollups": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Section Rollups",
+      "type": "object"
+     },
+     "unresolved_evidence_leaves": {
+      "default": null,
+      "items": {},
+      "title": "Unresolved Evidence Leaves",
+      "type": "array"
+     },
+     "usage": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Usage"
+     },
+     "report": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Report"
+     }
+    },
+    "title": "AssessmentResult",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "render_checklist",
+   "description": "Render a finalized assessment as the completed TARGET checklist form: the\n21 published items (39 leaf rows, in checklist order) with the published\nitem wording and a Location-reported column derived from the resolved\nevidence spans. The default enriched view adds, per leaf, the instrument's\nverdict and the verbatim evidence quote that justifies the location;\nview='official' strips to the published form's columns (Item / Checklist\nitem / Location reported). Returns structured rows, a completeness tally, and\na ready-to-display Markdown table. Pass either a full `assessment` object or\nthe `manuscript_id` of one assessed earlier this session. This is a pure\nprojection — no re-scoring.",
+   "inputSchema": {
+    "properties": {
+     "assessment": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Assessment"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "view": {
+      "default": "enriched",
+      "title": "View",
+      "type": "string"
+     }
+    },
+    "title": "render_checklistArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "citation": {
+      "default": null,
+      "title": "Citation",
+      "type": "string"
+     },
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "view": {
+      "default": null,
+      "title": "View",
+      "type": "string"
+     },
+     "generated_from": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Generated From",
+      "type": "object"
+     },
+     "supplement_status": {
+      "default": null,
+      "title": "Supplement Status",
+      "type": "string"
+     },
+     "provenance": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Provenance",
+      "type": "object"
+     },
+     "completeness": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Completeness",
+      "type": "object"
+     },
+     "rows": {
+      "default": null,
+      "items": {},
+      "title": "Rows",
+      "type": "array"
+     },
+     "markdown": {
+      "default": null,
+      "title": "Markdown",
+      "type": "string"
+     },
+     "html": {
+      "default": null,
+      "title": "Html",
+      "type": "string"
+     },
+     "attribution": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Attribution",
+      "type": "object"
+     }
+    },
+    "title": "ChecklistReport",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "render_checklist_docx",
+   "description": "Write the completed TARGET checklist to a Word (.docx) file and return it.\nSame content as render_checklist (published item wording + a Location-reported\ncolumn from the resolved evidence spans; enriched view adds verdict and\nevidence), serialized as a submission-ready landscape table, one per\nmanuscript section. Pass a full `assessment` object or the `manuscript_id` of\none assessed this session. view='official' strips to the published form's\nthree columns.\n\nRETRIEVING THE FILE: the return carries the document bytes as base64 in\n`content_base64` (with `content_type` and `filename`) — decode and save these\nto get the deliverable. The file is ALSO written to `path` on the server host,\nbut that filesystem is not the caller's: if you are an agent whose files live\nelsewhere, use `content_base64`, not `path`. `path` defaults to a writable\ntemp dir and is only directly useful for server-local/batch runs.\n\nlogo=True heads the document with the published TARGET banner, but ONLY on\nview='official' (the author's self-report form); on the enriched view it is\nignored and the returned `logo_applied` is False, because the official mark on\na machine-generated assessment would imply an endorsement the instrument does\nnot carry. Default off.",
+   "inputSchema": {
+    "properties": {
+     "path": {
+      "default": "",
+      "title": "Path",
+      "type": "string"
+     },
+     "assessment": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Assessment"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "view": {
+      "default": "enriched",
+      "title": "View",
+      "type": "string"
+     },
+     "logo": {
+      "default": false,
+      "title": "Logo",
+      "type": "boolean"
+     }
+    },
+    "title": "render_checklist_docxArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "path": {
+      "default": null,
+      "title": "Path",
+      "type": "string"
+     },
+     "view": {
+      "default": null,
+      "title": "View",
+      "type": "string"
+     },
+     "n_rows": {
+      "default": null,
+      "title": "N Rows",
+      "type": "integer"
+     },
+     "bytes": {
+      "default": null,
+      "title": "Bytes",
+      "type": "integer"
+     },
+     "logo_applied": {
+      "default": null,
+      "title": "Logo Applied",
+      "type": "boolean"
+     },
+     "content_base64": {
+      "default": null,
+      "title": "Content Base64",
+      "type": "string"
+     },
+     "content_type": {
+      "default": null,
+      "title": "Content Type",
+      "type": "string"
+     },
+     "filename": {
+      "default": null,
+      "title": "Filename",
+      "type": "string"
+     }
+    },
+    "title": "ChecklistDocx",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "render_checklist_html",
+   "description": "Render the completed TARGET checklist as a self-contained HTML page —\nsame content as render_checklist, styled to the Black Swan Causal Labs\nidentity (canvas ground, one aligned table, verdict pills), viewable in any\nbrowser on any host. Returns the HTML string in `html` (show it inline or\npublish it as an artifact) and the same bytes as base64 in `content_base64`\n(decode and save as an .html file). Carries the provenance `stamp`. Pass a\nfull `assessment` object or the `manuscript_id` of one assessed this session;\nview='official' strips to the published form's three columns.",
+   "inputSchema": {
+    "properties": {
+     "assessment": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Assessment"
+     },
+     "manuscript_id": {
+      "default": "",
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "view": {
+      "default": "enriched",
+      "title": "View",
+      "type": "string"
+     }
+    },
+    "title": "render_checklist_htmlArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "manuscript_id": {
+      "default": null,
+      "title": "Manuscript Id",
+      "type": "string"
+     },
+     "view": {
+      "default": null,
+      "title": "View",
+      "type": "string"
+     },
+     "html": {
+      "default": null,
+      "title": "Html",
+      "type": "string"
+     },
+     "content_base64": {
+      "default": null,
+      "title": "Content Base64",
+      "type": "string"
+     },
+     "content_type": {
+      "default": null,
+      "title": "Content Type",
+      "type": "string"
+     },
+     "filename": {
+      "default": null,
+      "title": "Filename",
+      "type": "string"
+     },
+     "provenance": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Provenance",
+      "type": "object"
+     }
+    },
+    "title": "ChecklistHtml",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "aggregate_corpus",
+   "description": "Roll up many assessments into per-item completeness rates plus coverage\ndenominators (supplement-retrieval status, full-text availability, evidence-\nresolution rate). Pass an array of assessment objects as `assessments`, or\nuse_session=true to aggregate every assessment produced this session. The\ncompleteness rates are only as valid as the sample and are not yet\ngold-standard calibrated.",
+   "inputSchema": {
+    "properties": {
+     "assessments": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Assessments"
+     },
+     "use_session": {
+      "default": false,
+      "title": "Use Session",
+      "type": "boolean"
+     }
+    },
+    "title": "aggregate_corpusArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "n_papers": {
+      "default": null,
+      "title": "N Papers",
+      "type": "integer"
+     },
+     "coverage": {
+      "additionalProperties": true,
+      "default": null,
+      "title": "Coverage",
+      "type": "object"
+     },
+     "per_leaf": {
+      "default": null,
+      "items": {},
+      "title": "Per Leaf",
+      "type": "array"
+     },
+     "lowest_reported_leaves": {
+      "default": null,
+      "items": {},
+      "title": "Lowest Reported Leaves",
+      "type": "array"
+     },
+     "note": {
+      "default": null,
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "title": "CorpusSummary",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "build_coding_sheet",
+   "description": "Emit blank per-paper coding sheets for human gold-standard coding: one\nrow per applicable leaf with its intent and verdict boundaries and empty\nverdict/evidence/note fields. blind=true (default) withholds the\ninstrument's verdict so coders are not anchored — use blind coding for the\nprimary reference standard. Pass `assessments` or use_session=true.",
+   "inputSchema": {
+    "properties": {
+     "assessments": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Assessments"
+     },
+     "use_session": {
+      "default": false,
+      "title": "Use Session",
+      "type": "boolean"
+     },
+     "blind": {
+      "default": true,
+      "title": "Blind",
+      "type": "boolean"
+     }
+    },
+    "title": "build_coding_sheetArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Result",
+      "type": "array"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "title": "build_coding_sheetOutput",
+    "type": "object"
+   },
+   "annotations": null
+  },
+  {
+   "name": "validate_against_gold",
+   "description": "Compute per-leaf agreement between instrument assessments and human\ngold-standard codings: raw agreement, Cohen's kappa, Gwet's AC1, and binary\n(reported-vs-rest) sensitivity/specificity with the human coding as the\nreference standard, plus a span-keyed disagreement list for adjudication.\nAgreement is reported PER LEAF; the pooled figure is orientation only. Both\narguments are arrays of assessment/coding objects sharing manuscript ids and\nspec version.",
+   "inputSchema": {
+    "properties": {
+     "instrument": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Instrument",
+      "type": "array"
+     },
+     "human_codings": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Human Codings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "instrument",
+     "human_codings"
+    ],
+    "title": "validate_against_goldArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "spec_version": {
+      "default": null,
+      "title": "Spec Version",
+      "type": "string"
+     },
+     "papers_compared": {
+      "default": null,
+      "items": {},
+      "title": "Papers Compared",
+      "type": "array"
+     },
+     "n_papers": {
+      "default": null,
+      "title": "N Papers",
+      "type": "integer"
+     },
+     "leaves_with_data": {
+      "default": null,
+      "title": "Leaves With Data",
+      "type": "integer"
+     },
+     "per_leaf": {
+      "default": null,
+      "items": {},
+      "title": "Per Leaf",
+      "type": "array"
+     },
+     "pooled_binary_reported": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pooled Binary Reported"
+     },
+     "pooled_raw_agreement": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pooled Raw Agreement"
+     },
+     "disagreements": {
+      "default": null,
+      "items": {},
+      "title": "Disagreements",
+      "type": "array"
+     },
+     "n_disagreements": {
+      "default": null,
+      "title": "N Disagreements",
+      "type": "integer"
+     }
+    },
+    "title": "ValidationResult",
+    "type": "object"
+   },
+   "annotations": null
+  }
+ ],
+ "smoke_calls": [
+  {
+   "tool": "get_checklist",
+   "arguments": {},
+   "isError": false,
+   "elapsed_ms": 74,
+   "response_chars": 46415,
+   "structured": {
+    "spec_version": "target-0.1.0",
+    "available_versions": [
+     "target-0.1.0"
+    ],
+    "guideline_scope": "Observational studies of interventions explicitly emulating a parallel-group, individually randomized target trial, with adjustment for baseline confounding. Extensions (e.g. instrumental-variable emulations, cluster or crossover targets) are outside the encoded scope; do not apply this spec to them.\n",
+    "e_e_status": "pending",
+    "verdict_vocabulary": [
+     "reported",
+     "partial",
+     "not_reported",
+     "not_applicable"
+    ],
+    "evidence_policy": "A verdict of `reported` or `partial` must carry at least one verbatim evidence quote resolvable to a span in the source document. `not_reported` and `not_applicable` carry no evidence spans; `not_applicable` must state the applicability condition invoked.\n",
+    "leaf_count": 39,
+    "items": [
+     {
+      "id": "1a",
+      "item_no": 1,
+      "label": "Abstract: study design identification and target trial summary",
+      "section": "abstract",
+      "element": "design_identification",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": true,
+      "objective_prefilter": true,
+      "intent": "The abstract lets a reader recognize, without reading further, that the study analyzes observational data to emulate a hypothetical target trial. It states the study objectives and gives a compact sketch of the specified trial (who would be eligible, which strategies are compared, what outcomes over what follow-up, which causal contrasts). Phrasing that could be mistaken for an actual randomized trial (e.g. calling the study an \"emulated randomized trial\" without the observational framing) undermines this leaf.\n",
+      "signal_terms": [
+       "target trial",
+       "emulation",
+       "emulate",
+       "observational",
+       "trial emulation"
+      ],
+      "assessor_notes": "reported: explicit target-trial-emulation identification AND objectives AND a recognizable trial summary. partial: identification present but objectives or the trial sketch missing, or ambiguous trial-like wording. not_reported: no indication in the abstract that this is an emulation of a target trial.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "1b",
+      "item_no": 1,
+      "label": "Abstract: data sources",
+      "section": "abstract",
+      "element": "data_sources",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": true,
+      "objective_prefilter": true,
+      "intent": "The abstract names the data source(s) used for the emulation (e.g. a specific registry, claims database, EHR network) and conveys that treatment was not randomly allocated.\n",
+      "signal_terms": [
+       "database",
+       "registry",
+       "claims",
+       "electronic health records",
+       "cohort",
+       "data source"
+      ],
+      "assessor_notes": "reported: source(s) identifiable by name or clear type. partial: only a vague reference (\"routinely collected data\") with no identity, or the non-randomized nature left implicit where it is not otherwise obvious. not_reported: no data source information in the abstract.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "1c",
+      "item_no": 1,
+      "label": "Abstract: assumptions, methods, findings, conclusions",
+      "section": "abstract",
+      "element": "methods_findings_summary",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": true,
+      "objective_prefilter": false,
+      "intent": "The abstract concisely covers: the key assumptions required in the absence of randomization (e.g. no unmeasured confounding) or other bias sources, the statistical approach (including how confounding was adjusted), the principal findings with point estimates and precision, and the conclusions drawn.\n",
+      "signal_terms": [
+       "confounding",
+       "assumption",
+       "adjusted",
+       "hazard ratio",
+       "risk ratio",
+       "confidence interval"
+      ],
+      "assessor_notes": "reported: all four ingredients (assumptions, methods, quantified findings with precision, conclusions) present in compressed form. partial: findings and conclusions present but assumptions or the adjustment approach absent — the most common gap. not_reported: abstract gives none of the methodological summary.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "2",
+      "item_no": 2,
+      "label": "Background and knowledge gap",
+      "section": "introduction",
+      "element": "background",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The introduction lays out the scientific context and prior research, making clear what is unknown and why this study is needed.\n",
+      "signal_terms": [
+       "background",
+       "previous studies",
+       "evidence",
+       "unknown",
+       "gap"
+      ],
+      "assessor_notes": "reported: context plus an articulated gap. partial: context with no identifiable gap statement, or vice versa. not_reported: neither.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "3",
+      "item_no": 3,
+      "label": "Causal question summary",
+      "section": "introduction",
+      "element": "causal_question",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The causal question the target trial protocol answers is summarized: the target population (eligibility), the treatment strategies compared, the outcomes, and the end of follow-up. A PICO-style summary satisfies this if all components appear.\n",
+      "signal_terms": [
+       "causal question",
+       "effect of",
+       "whether",
+       "compared with",
+       "population"
+      ],
+      "assessor_notes": "reported: all four components (population, strategies, outcomes, follow-up horizon) recoverable from the introduction. partial: a causal aim stated but with components missing. not_reported: no framing of the question as causal, or no question stated. Judgment leaf — expect noisy inter-rater agreement; adjudicate against components, not vibes.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "4",
+      "item_no": 4,
+      "label": "Rationale for emulating a target trial",
+      "section": "introduction",
+      "element": "rationale",
+      "role": null,
+      "paired_with": [],
+      "applicability": "conditional",
+      "applicability_rule": "The rationale itself is always applicable. The citation clause applies only when the target trial was designed after a completed or ongoing randomized trial; if no such trial informs the design, absence of citations does not count against the leaf.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The report explains why this knowledge gap is addressed by emulating a target trial with these particular data (rather than, e.g., waiting for a trial or running one). Where an actual randomized trial informed the target trial's design, that trial is cited (publication, registration, or protocol).\n",
+      "signal_terms": [
+       "rationale",
+       "feasible",
+       "not feasible",
+       "randomized trial",
+       "unethical",
+       "emulate"
+      ],
+      "assessor_notes": "reported: an explicit why-emulation-with-these-data argument; informing RCT cited when one exists. partial: rationale implied but never argued, or informing RCT evident (e.g. named target trial replicates a known trial) but uncited. not_reported: no rationale.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "5",
+      "item_no": 5,
+      "label": "Data sources description",
+      "section": "methods",
+      "element": "data_sources",
+      "role": null,
+      "paired_with": [],
+      "applicability": "conditional",
+      "applicability_rule": "Core description always applies. The linkage/pooling clause applies only when multiple sources are combined.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "Each data source is cited and characterized on five axes: original purpose (research vs routine care vs administration), type (EHR, claims, registry, trial follow-up, etc.), geography, setting (hospital, primary care, general population), and calendar period covered. When sources are linked or pooled, the mechanism is described. Data quality metrics (validity/reliability of key elements) are described where available.\n",
+      "signal_terms": [
+       "data source",
+       "linkage",
+       "linked",
+       "claims",
+       "registry",
+       "electronic health records",
+       "study period"
+      ],
+      "assessor_notes": "reported: all five axes for every source, plus linkage description when relevant. partial: sources named but one or more axes missing, or linkage mechanism absent when sources were combined. not_reported: sources not identified.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "6a",
+      "item_no": 6,
+      "label": "Specification: eligibility criteria",
+      "section": "methods",
+      "element": "eligibility_criteria",
+      "role": "specification",
+      "paired_with": [
+       "7a"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The target trial's eligibility criteria are stated — the recruitment conditions defining the target population (demographics, diagnostic criteria, disease stage, treatment history, and similar).\n",
+      "signal_terms": [
+       "eligibility",
+       "eligible",
+       "inclusion",
+       "exclusion",
+       "criteria"
+      ],
+      "assessor_notes": "reported: criteria stated as trial-protocol conditions (a protocol table's specification column satisfies this). partial: population described only loosely (\"adults with X\") without operative criteria. not_reported: no eligibility specification distinguishable from the data-operationalization (7a).\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "7a",
+      "item_no": 7,
+      "label": "Emulation: eligibility criteria operationalization",
+      "section": "methods",
+      "element": "eligibility_criteria",
+      "role": "emulation",
+      "paired_with": [
+       "6a"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "How each eligibility criterion was ascertained in the data (e.g. ICD code lists, lab thresholds, lookback windows), including any imperfections where the data could not fully capture a criterion.\n",
+      "signal_terms": [
+       "ICD",
+       "codes",
+       "defined as",
+       "ascertained",
+       "lookback",
+       "washout"
+      ],
+      "assessor_notes": "reported: ascertainment described criterion-by-criterion (or via cited code lists/supplement), with mapping gaps acknowledged where present. partial: operationalization for some criteria only, or code lists referenced but nowhere provided. not_reported: no account of how eligibility was determined in the data.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "6b",
+      "item_no": 6,
+      "label": "Specification: treatment strategies",
+      "section": "methods",
+      "element": "treatment_strategies",
+      "role": "specification",
+      "paired_with": [
+       "7b"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The compared treatment strategies are described in enough detail to be implementable: agent/intervention, dose or intensity, route/mode, frequency, duration, rules for initiation and discontinuation (including any grace period after baseline and allowable discontinuation reasons), permitted concomitant treatments, and monitoring. If a comparator is \"usual care\" or non-initiation, what that consists of is spelled out.\n",
+      "signal_terms": [
+       "treatment strategy",
+       "initiation",
+       "discontinuation",
+       "grace period",
+       "dose",
+       "usual care",
+       "comparator"
+      ],
+      "assessor_notes": "reported: strategies implementable as written; vague comparators defined. partial: strategies named with some operative detail but missing elements a trial protocol would need (commonly: grace period, discontinuation rules, or content of \"usual care\"). not_reported: strategies only named.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "7b",
+      "item_no": 7,
+      "label": "Emulation: treatment strategies operationalization",
+      "section": "methods",
+      "element": "treatment_strategies",
+      "role": "emulation",
+      "paired_with": [
+       "6b"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "How the strategy components were identified in the data: drug/procedure coding systems or dictionaries used (e.g. ATC codes), how exposure was constructed from records (prescriptions, dispensings, procedures), and what information determined adherence to the strategies.\n",
+      "signal_terms": [
+       "ATC",
+       "prescription",
+       "dispensing",
+       "exposure definition",
+       "adherence",
+       "days supply"
+      ],
+      "assessor_notes": "reported: exposure construction and adherence determination described, with coding sources. partial: exposure construction given but adherence information absent where the contrasts require it. not_reported: no data-level definition of the strategies.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "6c",
+      "item_no": 6,
+      "label": "Specification: assignment procedures",
+      "section": "methods",
+      "element": "assignment_procedures",
+      "role": "specification",
+      "paired_with": [
+       "7c"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": true,
+      "intent": "The specification states that, in the target trial, eligible individuals would be randomly assigned to the strategies, and that participants may be aware of their assigned strategy (i.e. the pragmatic target trial is unblinded). This is close to boilerplate but anchors what the emulation must approximate.\n",
+      "signal_terms": [
+       "randomly assigned",
+       "randomization",
+       "random assignment",
+       "blinding",
+       "aware"
+      ],
+      "assessor_notes": "reported: explicit random-assignment statement in the specification (protocol table row counts). partial: randomization implied by the target-trial framing but never stated as the assignment procedure. not_reported: assignment unaddressed in the specification.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "7c",
+      "item_no": 7,
+      "label": "Emulation: assignment operationalization (classification at time zero)",
+      "section": "methods",
+      "element": "assignment_procedures",
+      "role": "emulation",
+      "paired_with": [
+       "6c"
+      ],
+      "applicability": "conditional",
+      "applicability_rule": "Always applicable. The cloning clause applies only when strategies are indistinguishable at the start of follow-up.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "How individuals were classified into a strategy at the start of follow-up using the data (e.g. by a new prescription). When strategies cannot be told apart at time zero, the classification approach (e.g. cloning with censoring) is reported. (The claim that adjustment for baseline confounders emulates randomization belongs to 7g.i, not here.)\n",
+      "signal_terms": [
+       "classified",
+       "assigned",
+       "new user",
+       "initiator",
+       "cloning",
+       "clones"
+      ],
+      "assessor_notes": "reported: classification rule at start of follow-up explicit; cloning or equivalent described when strategies overlap at time zero. partial: classification described but its timing relative to time zero unclear. not_reported: no account of how individuals ended up in analysis arms.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "6d",
+      "item_no": 6,
+      "label": "Specification: follow-up (time zero and end)",
+      "section": "methods",
+      "element": "follow_up",
+      "role": "specification",
+      "paired_with": [
+       "7d"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The specification makes clear that follow-up would begin at assignment to the strategies — the point where eligibility, assignment, and start of follow-up coincide (time zero) — and states when follow-up would end for each outcome and for what reasons (administrative end, death, loss, other events).\n",
+      "signal_terms": [
+       "time zero",
+       "baseline",
+       "start of follow-up",
+       "end of follow-up",
+       "assignment"
+      ],
+      "assessor_notes": "reported: both the start-at-assignment statement and the end-of-follow- up definition present. partial: one of the two present. not_reported: follow-up timing unspecified. This leaf is the anchor for immortal-time control.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "7d",
+      "item_no": 7,
+      "label": "Emulation: follow-up operationalization (time zero in the data)",
+      "section": "methods",
+      "element": "follow_up",
+      "role": "emulation",
+      "paired_with": [
+       "6d"
+      ],
+      "applicability": "conditional",
+      "applicability_rule": "Always applicable. The which-eligible-time clause applies only to comparisons against non-initiation/usual care, where a \"start\" is not naturally defined for the untreated group.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The emulation confirms follow-up starts when individuals are classified into strategies, and describes how the end of follow-up was ascertained in the data (e.g. deaths via a mortality registry, disenrollment). For comparisons against non-initiation or usual care, it reports which eligible time(s) served as start of follow-up for the comparator group (all eligible times, the first, or a random one).\n",
+      "signal_terms": [
+       "time zero",
+       "index date",
+       "followed from",
+       "censored",
+       "end of follow-up",
+       "mortality registry"
+      ],
+      "assessor_notes": "reported: data-level time zero and end-of-follow-up ascertainment both explicit, including the comparator-start rule when applicable. partial: index date defined but end-of-follow-up ascertainment or the comparator-start rule missing. not_reported: neither defined. Misalignment here is the immortal-time signature.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "6e",
+      "item_no": 6,
+      "label": "Specification: outcomes",
+      "section": "methods",
+      "element": "outcomes",
+      "role": "specification",
+      "paired_with": [
+       "7e"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The outcomes are described including how and when they would be measured in the target trial, with the main outcome identified when several are studied.\n",
+      "signal_terms": [
+       "outcome",
+       "primary outcome",
+       "endpoint",
+       "measured",
+       "assessed"
+      ],
+      "assessor_notes": "reported: outcomes with measurement timing/approach in trial terms. partial: outcomes named without measurement description. not_reported: outcomes not specified apart from their data operationalization (7e).\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "7e",
+      "item_no": 7,
+      "label": "Emulation: outcome ascertainment",
+      "section": "methods",
+      "element": "outcomes",
+      "role": "emulation",
+      "paired_with": [
+       "6e"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "How each outcome was ascertained in the data — code lists or algorithms, differences from how the target trial would have measured it — and whether the ascertainment approach has been validated (own or cited validation).\n",
+      "signal_terms": [
+       "outcome definition",
+       "algorithm",
+       "validated",
+       "positive predictive value",
+       "codes"
+      ],
+      "assessor_notes": "reported: ascertainment algorithm given, validation status addressed. partial: algorithm given, validation unaddressed; or outcome codes referenced but not provided anywhere. not_reported: no ascertainment description.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "6f",
+      "item_no": 6,
+      "label": "Specification: causal contrasts and effect measures",
+      "section": "methods",
+      "element": "causal_contrasts",
+      "role": "specification",
+      "paired_with": [
+       "7f"
+      ],
+      "applicability": "conditional",
+      "applicability_rule": "Always applicable. The competing-events clause applies only when competing events exist for an outcome; the both-measures clause applies when both relative and absolute measures are meaningful.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The causal contrasts of interest are stated (typically the effect of assignment — intention-to-treat — and/or the per-protocol effect of adhering to the strategies), with the effect measures that would quantify them (relative and absolute where applicable). When competing events exist, their definition and role in the contrast (e.g. treated as censoring vs part of a composite vs total-effect framing) is specified.\n",
+      "signal_terms": [
+       "intention-to-treat",
+       "per-protocol",
+       "causal contrast",
+       "estimand",
+       "risk ratio",
+       "risk difference",
+       "competing"
+      ],
+      "assessor_notes": "reported: named contrast(s) plus effect measures; competing-event handling specified when relevant. partial: contrast named but measures or competing-event handling missing. not_reported: no contrast is distinguishable — analysis jumps straight to a model coefficient.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "7f",
+      "item_no": 7,
+      "label": "Emulation: causal contrasts operationalization",
+      "section": "methods",
+      "element": "causal_contrasts",
+      "role": "emulation",
+      "paired_with": [
+       "6f"
+      ],
+      "applicability": "conditional",
+      "applicability_rule": "Always applicable. Competing-events clause as in 6f.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The observational analog of each contrast is described: e.g. effect of assignment operationalized as comparison of groups as classified at time zero regardless of subsequent adherence; per-protocol effect defined via the strategy definitions with censoring/adjustment for deviation. Competing events: how ascertained and confirmation they enter the contrast as in the target trial.\n",
+      "signal_terms": [
+       "analog",
+       "as classified",
+       "regardless of adherence",
+       "per-protocol",
+       "artificial censoring"
+      ],
+      "assessor_notes": "reported: each specified contrast has an explicit observational counterpart. partial: analog stated for some contrasts only, or adherence handling in the per-protocol analog undefined. not_reported: no mapping from contrast to analysis.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "6g",
+      "item_no": 6,
+      "label": "Specification: identifying assumptions and related variables",
+      "section": "methods",
+      "element": "identifying_assumptions",
+      "role": "specification",
+      "paired_with": [
+       "7g.i",
+       "7g.ii"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "For each causal estimand, the assumptions that would link it to the trial data are described — e.g. what randomization buys for the intention-to-treat effect, the additional exchangeability assumptions needed under loss to follow-up or competing events, and the further assumptions (no unmeasured baseline or time-varying confounding) a per-protocol effect would need — together with the variables those assumptions involve.\n",
+      "signal_terms": [
+       "identifying assumptions",
+       "exchangeability",
+       "positivity",
+       "consistency",
+       "unmeasured confounding",
+       "loss to follow-up"
+      ],
+      "assessor_notes": "reported: assumptions articulated per estimand with the associated variables. partial: assumptions gestured at generically (a lone \"we assume no unmeasured confounding\") without per-estimand structure or variables. not_reported: no identification discussion in the specification.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "7g.i",
+      "item_no": 7,
+      "label": "Emulation: identifying assumptions per estimand, incl. baseline confounding",
+      "section": "methods",
+      "element": "identifying_assumptions",
+      "role": "emulation",
+      "paired_with": [
+       "6g"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "Because assignment was not randomized, identification in the emulation requires conditional exchangeability given baseline covariates (no unmeasured confounding conditional on them). The report describes and justifies the chosen baseline variables, and states any additional exchangeability assumptions used to handle loss to follow-up, nonadherence (per-protocol estimands), or competing events, with their variable sets.\n",
+      "signal_terms": [
+       "conditional exchangeability",
+       "baseline confounders",
+       "confounding adjustment",
+       "no unmeasured confounding",
+       "censoring weights"
+      ],
+      "assessor_notes": "reported: baseline-confounding assumption explicit with a justified variable choice; additional assumptions covered where the estimand needs them. partial: confounder list given without the assumption or justification connecting it to identification, or post-baseline assumptions missing where required. not_reported: identification never addressed.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "7g.ii",
+      "item_no": 7,
+      "label": "Emulation: operationalization of assumption-related variables",
+      "section": "methods",
+      "element": "identifying_assumptions",
+      "role": "emulation",
+      "paired_with": [
+       "6g"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "How the variables invoked by the identifying assumptions (baseline confounders; variables handling censoring, adherence, competing events) were defined and ascertained in the data — measurement windows, codes, derivations.\n",
+      "signal_terms": [
+       "covariates defined",
+       "measured at baseline",
+       "assessed during",
+       "codes",
+       "lookback"
+      ],
+      "assessor_notes": "reported: definitions/ascertainment for the assumption-related variable sets (a supplement table satisfies this). partial: definitions for some variables only, or lists without ascertainment detail. not_reported: variables named nowhere defined.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "6h",
+      "item_no": 6,
+      "label": "Specification: data analysis plan",
+      "section": "methods",
+      "element": "analysis_plan",
+      "role": "specification",
+      "paired_with": [
+       "7h.i",
+       "7h.ii"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "Per causal estimand, the analysis the target trial would run: the estimation procedures, statistical modeling assumptions (functional forms, transformations, product terms), handling of missing data and of selection bias from loss to follow-up, confounder-adjustment methods for per-protocol effects, and planned subgroup or sensitivity analyses. Each estimand's plan reported separately.\n",
+      "signal_terms": [
+       "analysis plan",
+       "model",
+       "missing data",
+       "multiple imputation",
+       "subgroup",
+       "functional form"
+      ],
+      "assessor_notes": "reported: per-estimand procedures with modeling assumptions and missing-data approach. partial: one plan given without per-estimand separation, or missing-data handling absent. not_reported: no analysis plan in the specification.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "7h.i",
+      "item_no": 7,
+      "label": "Emulation: analysis procedures as modified for observational data",
+      "section": "methods",
+      "element": "analysis_plan",
+      "role": "emulation",
+      "paired_with": [
+       "6h"
+      ],
+      "applicability": "conditional",
+      "applicability_rule": "Always applicable. Sequential-trials and cloning clauses apply only when those designs are used.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The modifications the emulation required relative to the specified plan: confounding-adjustment machinery (weighting, standardization, matching, modeling), accommodation of eligibility at multiple times (sequential trials), handling of strategies indistinguishable at time zero (cloning), missing-data methods, with all models described. Naming the statistical software, version, and key packages supports reproducibility.\n",
+      "signal_terms": [
+       "inverse probability",
+       "weighting",
+       "propensity",
+       "matching",
+       "standardization",
+       "pooled logistic",
+       "software",
+       "R package"
+      ],
+      "assessor_notes": "reported: adjustment method and models fully described per estimand; software named. partial: method named without model detail (e.g. \"propensity-score matching\" with no model covariates/specification), or software absent with everything else present counts as reported — software is supportive, not required. not_reported: analysis methods unstated.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "7h.ii",
+      "item_no": 7,
+      "label": "Emulation: sensitivity and additional analyses (plan)",
+      "section": "methods",
+      "element": "analysis_plan",
+      "role": "emulation",
+      "paired_with": [
+       "6h"
+      ],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The additional analyses conducted to probe sensitivity of results to operationalization choices, identifying assumptions, and analytic decisions — with a rationale for which biases each probes (e.g. negative outcome/population controls, quantitative bias analysis, alternative exposure definitions or grace periods).\n",
+      "signal_terms": [
+       "sensitivity analysis",
+       "negative control",
+       "quantitative bias analysis",
+       "E-value",
+       "alternative definition"
+      ],
+      "assessor_notes": "reported: sensitivity analyses described with what-bias-this-probes rationale. partial: analyses listed without rationale. not_reported: no sensitivity analyses described anywhere (verdict interacts with item 14; score 7h.ii on the methods-side description).\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "8",
+      "item_no": 8,
+      "label": "Participant selection and flow",
+      "section": "results",
+      "element": "participant_flow",
+      "role": null,
+      "paired_with": [],
+      "applicability": "conditional",
+      "applicability_rule": "Always applicable. Unique-vs-analyzed counts apply only under sequential trials or cloning.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": true,
+      "intent": "Numbers assessed for eligibility, eligible, and classified into each strategy are reported; a flow diagram is strongly recommended (its absence alone does not fail the leaf if the numbers are in text). Where individuals contribute to multiple trials or strategies (sequential trials, cloning), both unique individuals and totals analyzed (person-trials, clones) are given.\n",
+      "signal_terms": [
+       "flow diagram",
+       "assessed for eligibility",
+       "excluded",
+       "person-trials",
+       "clones",
+       "Figure 1"
+      ],
+      "assessor_notes": "reported: the three counts (assessed/eligible/assigned per strategy) recoverable, with exclusion reasons; unique-vs-analyzed disambiguated when applicable. partial: final analytic counts only, selection path opaque. not_reported: no selection numbers.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "9",
+      "item_no": 9,
+      "label": "Baseline characteristics by strategy",
+      "section": "results",
+      "element": "baseline_data",
+      "role": null,
+      "paired_with": [],
+      "applicability": "conditional",
+      "applicability_rule": "Always applicable. Before/after-adjustment presentation applies when weighting/standardization/matching is used; the combined-then-by- strategy presentation applies under cloning.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The distribution of relevant baseline characteristics is shown by strategy. When adjustment reshapes the population (weights, matching, standardization), showing characteristics before and after adjustment lets readers judge achieved comparability. Under cloning, baseline can be shown for everyone combined plus by strategy at first divergence.\n",
+      "signal_terms": [
+       "Table 1",
+       "baseline characteristics",
+       "standardized difference",
+       "weighted",
+       "matched"
+      ],
+      "assessor_notes": "reported: baseline table by strategy; post-adjustment comparability shown when adjustment is of the reshaping kind. partial: baseline overall only, or by strategy without post-adjustment view when clearly warranted. not_reported: no baseline distribution.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "10",
+      "item_no": 10,
+      "label": "Follow-up duration and reasons for end",
+      "section": "results",
+      "element": "follow_up_results",
+      "role": null,
+      "paired_with": [],
+      "applicability": "conditional",
+      "applicability_rule": "Always applicable. Censoring-reason counts apply when the analysis censors individuals.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "Length of follow-up is summarized and the reasons follow-up ended are described, for each strategy and causal contrast; analyses with censoring report numbers censored by reason (loss, nonadherence, etc.) per strategy.\n",
+      "signal_terms": [
+       "median follow-up",
+       "person-years",
+       "censored",
+       "loss to follow-up",
+       "discontinued"
+      ],
+      "assessor_notes": "reported: duration summary plus end-of-follow-up/censoring accounting by strategy. partial: duration without the reasons accounting, or pooled across strategies. not_reported: follow-up experience absent.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "11",
+      "item_no": 11,
+      "label": "Missing data frequency",
+      "section": "results",
+      "element": "missing_data",
+      "role": null,
+      "paired_with": [],
+      "applicability": "conditional",
+      "applicability_rule": "Always applicable in intent; by-strategy breakdown applies when strategies exist for the variable in question. If the data genuinely have no missingness in the variables used, an explicit statement to that effect satisfies the leaf.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "The extent of missing data in every variable used to operationalize the protocol (confounders, outcomes, other relevant variables) is reported, by strategy where applicable.\n",
+      "signal_terms": [
+       "missing",
+       "missingness",
+       "complete case",
+       "imputed",
+       "imputation"
+      ],
+      "assessor_notes": "reported: per-variable missingness (table or supplement) or an explicit no-missing-data statement. partial: missingness acknowledged or handled (e.g. imputation described) without frequencies. not_reported: silence on missing data.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "12",
+      "item_no": 12,
+      "label": "Outcome frequency or distribution by strategy",
+      "section": "results",
+      "element": "outcome_results",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "Each outcome's occurrence is described by strategy: for time-to-event outcomes, event counts and estimated absolute risks over time with precision; for other outcomes, appropriate descriptives (proportions, medians/IQR, means/SD).\n",
+      "signal_terms": [
+       "events",
+       "cumulative incidence",
+       "absolute risk",
+       "number of events",
+       "incidence rate"
+      ],
+      "assessor_notes": "reported: descriptive outcome occurrence per strategy with precision where estimated. partial: effect estimates presented without the underlying occurrence data (counts/risks). not_reported: neither.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "13",
+      "item_no": 13,
+      "label": "Effect estimates with precision",
+      "section": "results",
+      "element": "effect_estimates",
+      "role": null,
+      "paired_with": [],
+      "applicability": "conditional",
+      "applicability_rule": "Always applicable. Both-absolute-and-relative applies when both are meaningful for the outcome type.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "For each causal contrast, the effect estimate is reported with a measure of precision, on both relative and absolute scales when applicable.\n",
+      "signal_terms": [
+       "hazard ratio",
+       "risk ratio",
+       "risk difference",
+       "confidence interval",
+       "95% CI"
+      ],
+      "assessor_notes": "reported: estimate + precision per contrast, both scales when applicable. partial: estimates without precision, or relative-only when absolute measures were feasible and meaningful. not_reported: no effect estimates.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "14",
+      "item_no": 14,
+      "label": "Results of sensitivity and additional analyses",
+      "section": "results",
+      "element": "additional_analyses",
+      "role": null,
+      "paired_with": [],
+      "applicability": "conditional",
+      "applicability_rule": "Applicable when additional/sensitivity analyses were planned or conducted (see 7h.ii). If none were conducted, score not_applicable here and let 7h.ii carry the deficiency.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "Results of all analyses probing sensitivity to operationalization, assumption, and analysis choices are reported (not merely mentioned), enabling comparison against the primary results.\n",
+      "signal_terms": [
+       "sensitivity analyses",
+       "robust",
+       "consistent with",
+       "supplementary results",
+       "eTable"
+      ],
+      "assessor_notes": "reported: numerical results for every described sensitivity analysis (supplement acceptable). partial: results for some, or only a qualitative \"results were similar\". not_reported: sensitivity analyses described but no results.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "15",
+      "item_no": 15,
+      "label": "Interpretation of key findings",
+      "section": "discussion",
+      "element": "interpretation",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "Key findings are concisely summarized with respect to the causal questions and interpreted in light of their precision and of the identifying assumptions required for a causal reading.\n",
+      "signal_terms": [
+       "our findings",
+       "suggest",
+       "causal",
+       "interpretation",
+       "consistent with"
+      ],
+      "assessor_notes": "reported: interpretation explicitly conditioned on assumptions and precision. partial: findings restated with generic interpretation, no link to assumptions. not_reported: no interpretation. Judgment leaf — expect noisier agreement.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "16",
+      "item_no": 16,
+      "label": "Limitations: emulation fidelity and assumption plausibility",
+      "section": "discussion",
+      "element": "limitations",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": false,
+      "intent": "Limitations are discussed specifically in TTE terms: which protocol components the data could not operationalize well and why (coverage, validity, quality), the plausibility of the identifying assumptions — above all no unmeasured baseline confounding — and what the sensitivity analyses imply about these threats.\n",
+      "signal_terms": [
+       "limitations",
+       "unmeasured confounding",
+       "residual confounding",
+       "misclassification",
+       "could not"
+      ],
+      "assessor_notes": "reported: mapping imperfections and assumption plausibility both addressed, tied to sensitivity findings where they exist. partial: generic observational-study caveats without emulation-specific content. not_reported: no limitations discussion.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "17",
+      "item_no": 17,
+      "label": "Ethics approval",
+      "section": "other",
+      "element": "ethics",
+      "role": null,
+      "paired_with": [],
+      "applicability": "conditional",
+      "applicability_rule": "Approval numbers apply if relevant; a documented exemption/waiver satisfies the leaf.\n",
+      "abstract_supportable": false,
+      "objective_prefilter": true,
+      "intent": "The approving research board or ethics committee is identified, with approval numbers where relevant (or the exemption stated).\n",
+      "signal_terms": [
+       "ethics",
+       "institutional review board",
+       "IRB",
+       "approval",
+       "exempt",
+       "waiver"
+      ],
+      "assessor_notes": "reported: board named (number when relevant) or exemption stated. partial: approval asserted without naming the body. not_reported: no ethics statement.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "18",
+      "item_no": 18,
+      "label": "Registration",
+      "section": "other",
+      "element": "registration",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": true,
+      "intent": "Whether the study protocol was registered and, if so, when and where (registry and identifier). An explicit not-registered statement satisfies the leaf; silence does not.\n",
+      "signal_terms": [
+       "registered",
+       "registration",
+       "protocol",
+       "OSF",
+       "EU PAS",
+       "ENCePP",
+       "clinicaltrials.gov"
+      ],
+      "assessor_notes": "reported: registration status explicit (either direction), with registry + ID when registered. partial: registration mentioned without locator. not_reported: silence.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "19",
+      "item_no": 19,
+      "label": "Sharing of data, code, and materials",
+      "section": "other",
+      "element": "sharing",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": true,
+      "intent": "The report states whether data, analytic code, and/or other materials are accessible, and where/how (repository, on-request process, restrictions). An explicit not-available statement satisfies the leaf.\n",
+      "signal_terms": [
+       "data availability",
+       "code",
+       "github",
+       "repository",
+       "upon request",
+       "data sharing"
+      ],
+      "assessor_notes": "reported: availability status for data AND code with access route (or explicit unavailability). partial: data addressed but code silent, or vice versa. not_reported: no availability statement.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "20",
+      "item_no": 20,
+      "label": "Funding and role of funders",
+      "section": "other",
+      "element": "funding",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": true,
+      "intent": "Funding sources are disclosed together with the funders' role (or explicit absence of a role) in design, conduct, and reporting.\n",
+      "signal_terms": [
+       "funding",
+       "funded by",
+       "grant",
+       "role of the funder",
+       "sponsor"
+      ],
+      "assessor_notes": "reported: sources plus role statement. partial: sources without role. not_reported: no funding statement.\n",
+      "e_e_pending": true
+     },
+     {
+      "id": "21",
+      "item_no": 21,
+      "label": "Conflicts of interest",
+      "section": "other",
+      "element": "conflicts",
+      "role": null,
+      "paired_with": [],
+      "applicability": "always",
+      "abstract_supportable": false,
+      "objective_prefilter": true,
+      "intent": "Conflicts of interest and financial disclosures are stated for all authors (including an explicit none-declared).\n",
+      "signal_terms": [
+       "conflicts of interest",
+       "competing interests",
+       "disclosures",
+       "declare"
+      ],
+      "assessor_notes": "reported: a disclosure statement covering all authors. partial: disclosures for some authors or an ambiguous blanket statement. not_reported: no disclosure statement.\n",
+      "e_e_pending": true
+     }
+    ]
+   },
+   "text_head": "{\n  \"spec_version\": \"target-0.1.0\",\n  \"available_versions\": [\n    \"target-0.1.0\"\n  ],\n  \"guideline_scope\": \"Observational studies of interventions explicitly emulating a parallel-group, individually randomized target trial, with adjustment for baseline confounding. Extensions (e.g. instrumental-variable emulations, cluster or crossover targets) are outside the encoded scope; do not apply this spec to them.\\n\",\n  \"e_e_status\": \"pending\",\n  \"verdict_vocabulary\": [\n    \"reported\",\n    \"partial\",\n    \"not_reported\",\n    \"not_applicable\"\n  ],\n  \"evidence_policy\": \"A verdict of `reported` or `partial` must carry at least one verbatim evidence quote resolvable to a span in the source document. `not_reported` and `not_applicable` carry no evidence spans; `not_applicable` must state the applicability condition invoked.\\n\",\n  \"leaf_count\": 39,\n  \"items\": [\n    {\n      \"id\": \"1a\",\n      \"item_no\": 1,\n      \"label\": \"Abstract: study design identification and target trial summary\",\n      \"section\": \"abstract\",\n      \"element\": \"design_identification\",\n      \"role\": null,\n      \"paired_with\": [],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": true,\n      \"objective_prefilter\": true,\n      \"intent\": \"The abstract lets a reader recognize, without reading further, that the study analyzes observational data to emulate a hypothetical target trial. It states the study objectives and gives a compact sketch of the specified trial (who would be eligible, which strategies are compared, what outcomes over what follow-up, which causal contrasts). Phrasing that could be mistaken for an actual randomized trial (e.g. calling the study an \\\"emulated randomized trial\\\" without the observational framing) undermines this leaf.\\n\",\n      \"signal_terms\": [\n        \"target trial\",\n        \"emulation\",\n        \"emulate\",\n        \"observational\",\n        \"trial emulation\"\n      ],\n      \"assessor_notes\": \"reported: explicit target-trial-emulation identification AND objectives AND a recognizable trial summary. partial: identification present but objectives or the trial sketch missing, or ambiguous trial-like wording. not_reported: no indication in the abstract that this is an emulation of a target trial.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"1b\",\n      \"item_no\": 1,\n      \"label\": \"Abstract: data sources\",\n      \"section\": \"abstract\",\n      \"element\": \"data_sources\",\n      \"role\": null,\n      \"paired_with\": [],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": true,\n      \"objective_prefilter\": true,\n      \"intent\": \"The abstract names the data source(s) used for the emulation (e.g. a specific registry, claims database, EHR network) and conveys that treatment was not randomly allocated.\\n\",\n      \"signal_terms\": [\n        \"database\",\n        \"registry\",\n        \"claims\",\n        \"electronic health records\",\n        \"cohort\",\n        \"data source\"\n      ],\n      \"assessor_notes\": \"reported: source(s) identifiable by name or clear type. partial: only a vague reference (\\\"routinely collected data\\\") with no identity, or the non-randomized nature left implicit where it is not otherwise obvious. not_reported: no data source information in the abstract.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"1c\",\n      \"item_no\": 1,\n      \"label\": \"Abstract: assumptions, methods, findings, conclusions\",\n      \"section\": \"abstract\",\n      \"element\": \"methods_findings_summary\",\n      \"role\": null,\n      \"paired_with\": [],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": true,\n      \"objective_prefilter\": false,\n      \"intent\": \"The abstract concisely covers: the key assumptions required in the absence of randomization (e.g. no unmeasured confounding) or other bias sources, the statistical approach (including how confounding was adjusted), the principal findings with point estimates and precision, and the conclusions drawn.\\n\",\n      \"signal_terms\": [\n        \"confounding\",\n        \"assumption\",\n        \"adjusted\",\n        \"hazard ratio\",\n        \"risk ratio\",\n        \"confidence interval\"\n      ],\n      \"assessor_notes\": \"reported: all four ingredients (assumptions, methods, quantified findings with precision, conclusions) present in compressed form. partial: findings and conclusions present but assumptions or the adjustment approach absent — the most common gap. not_reported: abstract gives none of the methodological summary.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"2\",\n      \"item_no\": 2,\n      \"label\": \"Background and knowledge gap\",\n      \"section\": \"introduction\",\n      \"element\": \"background\",\n      \"role\": null,\n      \"paired_with\": [],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"The introduction lays out the scientific context and prior research, making clear what is unknown and why this study is needed.\\n\",\n      \"signal_terms\": [\n        \"background\",\n        \"previous studies\",\n        \"evidence\",\n        \"unknown\",\n        \"gap\"\n      ],\n      \"assessor_notes\": \"reported: context plus an articulated gap. partial: context with no identifiable gap statement, or vice versa. not_reported: neither.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"3\",\n      \"item_no\": 3,\n      \"label\": \"Causal question summary\",\n      \"section\": \"introduction\",\n      \"element\": \"causal_question\",\n      \"role\": null,\n      \"paired_with\": [],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"The causal question the target trial protocol answers is summarized: the target population (eligibility), the treatment strategies compared, the outcomes, and the end of follow-up. A PICO-style summary satisfies this if all components appear.\\n\",\n      \"signal_terms\": [\n        \"causal question\",\n        \"effect of\",\n        \"whether\",\n        \"compared with\",\n        \"population\"\n      ],\n      \"assessor_notes\": \"reported: all four components (population, strategies, outcomes, follow-up horizon) recoverable from the introduction. partial: a causal aim stated but with components missing. not_reported: no framing of the question as causal, or no question stated. Judgment leaf — expect noisy inter-rater agreement; adjudicate against components, not vibes.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"4\",\n      \"item_no\": 4,\n      \"label\": \"Rationale for emulating a target trial\",\n      \"section\": \"introduction\",\n      \"element\": \"rationale\",\n      \"role\": null,\n      \"paired_with\": [],\n      \"applicability\": \"conditional\",\n      \"applicability_rule\": \"The rationale itself is always applicable. The citation clause applies only when the target trial was designed after a completed or ongoing randomized trial; if no such trial informs the design, absence of citations does not count against the leaf.\\n\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"The report explains why this knowledge gap is addressed by emulating a target trial with these particular data (rather than, e.g., waiting for a trial or running one). Where an actual randomized trial informed the target trial's design, that trial is cited (publication, registration, or protocol).\\n\",\n      \"signal_terms\": [\n        \"rationale\",\n        \"feasible\",\n        \"not feasible\",\n        \"randomized trial\",\n        \"unethical\",\n        \"emulate\"\n      ],\n      \"assessor_notes\": \"reported: an explicit why-emulation-with-these-data argument; informing RCT cited when one exists. partial: rationale implied but never argued, or informing RCT evident (e.g. named target trial replicates a known trial) but uncited. not_reported: no rationale.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"5\",\n      \"item_no\": 5,\n      \"label\": \"Data sources description\",\n      \"section\": \"methods\",\n      \"element\": \"data_sources\",\n      \"role\": null,\n      \"paired_with\": [],\n      \"applicability\": \"conditional\",\n      \"applicability_rule\": \"Core description always applies. The linkage/pooling clause applies only when multiple sources are combined.\\n\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"Each data source is cited and characterized on five axes: original purpose (research vs routine care vs administration), type (EHR, claims, registry, trial follow-up, etc.), geography, setting (hospital, primary care, general population), and calendar period covered. When sources are linked or pooled, the mechanism is described. Data quality metrics (validity/reliability of key elements) are described where available.\\n\",\n      \"signal_terms\": [\n        \"data source\",\n        \"linkage\",\n        \"linked\",\n        \"claims\",\n        \"registry\",\n        \"electronic health records\",\n        \"study period\"\n      ],\n      \"assessor_notes\": \"reported: all five axes for every source, plus linkage description when relevant. partial: sources named but one or more axes missing, or linkage mechanism absent when sources were combined. not_reported: sources not identified.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"6a\",\n      \"item_no\": 6,\n      \"label\": \"Specification: eligibility criteria\",\n      \"section\": \"methods\",\n      \"element\": \"eligibility_criteria\",\n      \"role\": \"specification\",\n      \"paired_with\": [\n        \"7a\"\n      ],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"The target trial's eligibility criteria are stated — the recruitment conditions defining the target population (demographics, diagnostic criteria, disease stage, treatment history, and similar).\\n\",\n      \"signal_terms\": [\n        \"eligibility\",\n        \"eligible\",\n        \"inclusion\",\n        \"exclusion\",\n        \"criteria\"\n      ],\n      \"assessor_notes\": \"reported: criteria stated as trial-protocol conditions (a protocol table's specification column satisfies this). partial: population described only loosely (\\\"adults with X\\\") without operative criteria. not_reported: no eligibility specification distinguishable from the data-operationalization (7a).\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"7a\",\n      \"item_no\": 7,\n      \"label\": \"Emulation: eligibility criteria operationalization\",\n      \"section\": \"methods\",\n      \"element\": \"eligibility_criteria\",\n      \"role\": \"emulation\",\n      \"paired_with\": [\n        \"6a\"\n      ],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"How each eligibility criterion was ascertained in the data (e.g. ICD code lists, lab thresholds, lookback windows), including any imperfections where the data could not fully capture a criterion.\\n\",\n      \"signal_terms\": [\n        \"ICD\",\n        \"codes\",\n        \"defined as\",\n        \"ascertained\",\n        \"lookback\",\n        \"washout\"\n      ],\n      \"assessor_notes\": \"reported: ascertainment described criterion-by-criterion (or via cited code lists/supplement), with mapping gaps acknowledged where present. partial: operationalization for some criteria only, or code lists referenced but nowhere provided. not_reported: no account of how eligibility was determined in the data.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"6b\",\n      \"item_no\": 6,\n      \"label\": \"Specification: treatment strategies\",\n      \"section\": \"methods\",\n      \"element\": \"treatment_strategies\",\n      \"role\": \"specification\",\n      \"paired_with\": [\n        \"7b\"\n      ],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"The compared treatment strategies are described in enough detail to be implementable: agent/intervention, dose or intensity, route/mode, frequency, duration, rules for initiation and discontinuation (including any grace period after baseline and allowable discontinuation reasons), permitted concomitant treatments, and monitoring. If a comparator is \\\"usual care\\\" or non-initiation, what that consists of is spelled out.\\n\",\n      \"signal_terms\": [\n        \"treatment strategy\",\n        \"initiation\",\n        \"discontinuation\",\n        \"grace period\",\n        \"dose\",\n        \"usual care\",\n        \"comparator\"\n      ],\n      \"assessor_notes\": \"reported: strategies implementable as written; vague comparators defined. partial: strategies named with some operative detail but missing elements a trial protocol would need (commonly: grace period, discontinuation rules, or content of \\\"usual care\\\"). not_reported: strategies only named.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"7b\",\n      \"item_no\": 7,\n      \"label\": \"Emulation: treatment strategies operationalization\",\n      \"section\": \"methods\",\n      \"element\": \"treatment_strategies\",\n      \"role\": \"emulation\",\n      \"paired_with\": [\n        \"6b\"\n      ],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"How the strategy components were identified in the data: drug/procedure coding systems or dictionaries used (e.g. ATC codes), how exposure was constructed from records (prescriptions, dispensings, procedures), and what information determined adherence to the strategies.\\n\",\n      \"signal_terms\": [\n        \"ATC\",\n        \"prescription\",\n        \"dispensing\",\n        \"exposure definition\",\n        \"adherence\",\n        \"days supply\"\n      ],\n      \"assessor_notes\": \"reported: exposure construction and adherence determination described, with coding sources. partial: exposure construction given but adherence information absent where the contrasts require it. not_reported: no data-level definition of the strategies.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"6c\",\n      \"item_no\": 6,\n      \"label\": \"Specification: assignment procedures\",\n      \"section\": \"methods\",\n      \"element\": \"assignment_procedures\",\n      \"role\": \"specification\",\n      \"paired_with\": [\n        \"7c\"\n      ],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": true,\n      \"intent\": \"The specification states that, in the target trial, eligible individuals would be randomly assigned to the strategies, and that participants may be aware of their assigned strategy (i.e. the pragmatic target trial is unblinded). This is close to boilerplate but anchors what the emulation must approximate.\\n\",\n      \"signal_terms\": [\n        \"randomly assigned\",\n        \"randomization\",\n        \"random assignment\",\n        \"blinding\",\n        \"aware\"\n      ],\n      \"assessor_notes\": \"reported: explicit random-assignment statement in the specification (protocol table row counts). partial: randomization implied by the target-trial framing but never stated as the assignment procedure. not_reported: assignment unaddressed in the specification.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"7c\",\n      \"item_no\": 7,\n      \"label\": \"Emulation: assignment operationalization (classification at time zero)\",\n      \"section\": \"methods\",\n      \"element\": \"assignment_procedures\",\n      \"role\": \"emulation\",\n      \"paired_with\": [\n        \"6c\"\n      ],\n      \"applicability\": \"conditional\",\n      \"applicability_rule\": \"Always applicable. The cloning clause applies only when strategies are indistinguishable at the start of follow-up.\\n\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"How individuals were classified into a strategy at the start of follow-up using the data (e.g. by a new prescription). When strategies cannot be told apart at time zero, the classification approach (e.g. cloning with censoring) is reported. (The claim that adjustment for baseline confounders emulates randomization belongs to 7g.i, not here.)\\n\",\n      \"signal_terms\": [\n        \"classified\",\n        \"assigned\",\n        \"new user\",\n        \"initiator\",\n        \"cloning\",\n        \"clones\"\n      ],\n      \"assessor_notes\": \"reported: classification rule at start of follow-up explicit; cloning or equivalent described when strategies overlap at time zero. partial: classification described but its timing relative to time zero unclear. not_reported: no account of how individuals ended up in analysis arms.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"6d\",\n      \"item_no\": 6,\n      \"label\": \"Specification: follow-up (time zero and end)\",\n      \"section\": \"methods\",\n      \"element\": \"follow_up\",\n      \"role\": \"specification\",\n      \"paired_with\": [\n        \"7d\"\n      ],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"The specification makes clear that follow-up would begin at assignment to the strategies — the point where eligibility, assignment, and start of follow-up coincide (time zero) — and states when follow-up would end for each outcome and for what reasons (administrative end, death, loss, other events).\\n\",\n      \"signal_terms\": [\n        \"time zero\",\n        \"baseline\",\n        \"start of follow-up\",\n        \"end of follow-up\",\n        \"assignment\"\n      ],\n      \"assessor_notes\": \"reported: both the start-at-assignment statement and the end-of-follow- up definition present. partial: one of the two present. not_reported: follow-up timing unspecified. This leaf is the anchor for immortal-time control.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"7d\",\n      \"item_no\": 7,\n      \"label\": \"Emulation: follow-up operationalization (time zero in the data)\",\n      \"section\": \"methods\",\n      \"element\": \"follow_up\",\n      \"role\": \"emulation\",\n      \"paired_with\": [\n        \"6d\"\n      ],\n      \"applicability\": \"conditional\",\n      \"applicability_rule\": \"Always applicable. The which-eligible-time clause applies only to comparisons against non-initiation/usual care, where a \\\"start\\\" is not naturally defined for the untreated group.\\n\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"The emulation confirms follow-up starts when individuals are classified into strategies, and describes how the end of follow-up was ascertained in the data (e.g. deaths via a mortality registry, disenrollment). For comparisons against non-initiation or usual care, it reports which eligible time(s) served as start of follow-up for the comparator group (all eligible times, the first, or a random one).\\n\",\n      \"signal_terms\": [\n        \"time zero\",\n        \"index date\",\n        \"followed from\",\n        \"censored\",\n        \"end of follow-up\",\n        \"mortality registry\"\n      ],\n      \"assessor_notes\": \"reported: data-level time zero and end-of-follow-up ascertainment both explicit, including the comparator-start rule when applicable. partial: index date defined but end-of-follow-up ascertainment or the comparator-start rule missing. not_reported: neither defined. Misalignment here is the immortal-time signature.\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"6e\",\n      \"item_no\": 6,\n      \"label\": \"Specification: outcomes\",\n      \"section\": \"methods\",\n      \"element\": \"outcomes\",\n      \"role\": \"specification\",\n      \"paired_with\": [\n        \"7e\"\n      ],\n      \"applicability\": \"always\",\n      \"abstract_supportable\": false,\n      \"objective_prefilter\": false,\n      \"intent\": \"The outcomes are described including how and when they would be measured in the target trial, with the main outcome identified when several are studied.\\n\",\n      \"signal_terms\": [\n        \"outcome\",\n        \"primary outcome\",\n        \"endpoint\",\n        \"measured\",\n        \"assessed\"\n      ],\n      \"assessor_notes\": \"reported: outcomes with measurement timing/approach in trial terms. partial: outcomes named without measurement description. not_reported: outcomes not specified apart from their data operationalization (7e).\\n\",\n      \"e_e_pending\": true\n    },\n    {\n      \"id\": \"7e\",\n      \"item_no\": 7,\n      \"label\": \"Emulation: outcome ascert"
+  }
+ ]
+}

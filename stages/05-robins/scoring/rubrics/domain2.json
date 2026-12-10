@@ -1,0 +1,93 @@
+{
+ "domain": 2,
+ "label": "Bias in classification of interventions",
+ "algorithm": "domain2",
+ "questions": [
+  {
+   "id": "2.1",
+   "label": "Strategies distinguishable at start of follow-up",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "intent": "Whether the intervention and comparator strategies could be told apart at the moment follow-up began, so that each participant's group membership is determined by baseline information alone.\n"
+  },
+  {
+   "id": "2.2",
+   "label": "Almost all outcome events occurred after strategies became distinguishable",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "2.1 in {PN, N, NI}",
+   "intent": "Whether nearly all outcome events fell after the point at which the strategies could be distinguished, so that the ambiguous early window contributes little.\n"
+  },
+  {
+   "id": "2.3",
+   "label": "Analysis avoided the indistinguishability problem",
+   "response_options": [
+    "NA",
+    "SY",
+    "WY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "2.2 in {PN, N, NI}",
+   "intent": "Whether the analysis used a method that handles strategies which are not distinguishable at baseline — clone-censor-weight, the g-formula, or a landmark design that starts follow-up once the strategies are separable.\n",
+   "assessor_notes": "SY where the factors driving later treatment choices were captured in the data and fed correctly into the weighting, or where a landmark design was used. WY where one of these methods was applied but full adjustment for those later drivers is doubtful. Note a landmark design imports selection bias, judged in domain 3, not here.\n"
+  },
+  {
+   "id": "2.4",
+   "label": "Classification influenced by knowledge of the outcome",
+   "response_options": [
+    "SY",
+    "WY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "polarity": "yes_is_bad",
+   "intent": "Whether intervention status was assigned using information that the outcome, or the risk of it, could have influenced — differential misclassification. Classification built entirely from records made at or before the start of follow-up makes this unlikely; recall of past treatment, or records whose availability depends on the outcome, make it likely.\n",
+   "assessor_notes": "SY when the impact of that knowledge was likely substantial; WY when not."
+  },
+  {
+   "id": "2.5",
+   "label": "Further (non-differential) classification errors likely",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "polarity": "yes_is_bad",
+   "intent": "Whether misclassification unrelated to the outcome was likely — for example, treatment receipt not captured by the data source used to classify it. Ambiguous intervention definitions (type, setting, dose, frequency, intensity, timing left unclear) point toward yes. Such errors usually bias toward the null.\n",
+   "assessor_notes": "\"Nearly all correctly classified\" means enough to be confident of the findings; in many settings around 95% suffices.\n"
+  }
+ ],
+ "available_search_cues": [
+  {
+   "cue": "exposure_ascertainment",
+   "informs": [
+    "2.1",
+    "2.4",
+    "2.5"
+   ],
+   "n_hits": 21,
+   "note": ""
+  }
+ ]
+}

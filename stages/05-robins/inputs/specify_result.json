@@ -1,0 +1,24 @@
+{
+ "result_id": "UTI1y_ITT_empa_vs_dapa",
+ "text_sha256": "96ec4d427804fc4a166b1d27c17fcdd3a4746d33a3dba664e76730d65356d2fd",
+ "result_assessed": "IPT-weighted 1-year risk ratio for UTI, empagliflozin vs dapagliflozin (reference): RR 0.98 (95% CI 0.95 to 1.01); RD -0.2% (95% CI -0.6 to 0.1); risks 10.3% vs 10.6%",
+ "outcome": "Urinary tract infection within 1 year (inpatient/outpatient hospital diagnosis, or dispensing of sulfamethizole, trimethoprim, pivmecillinam or nitrofurantoin); death handled as competing event (Aalen-Johansen)",
+ "accounts_for_deviations": "no_itt",
+ "result_location": "Abstract; Results paragraph on UTI; Table 2 row 'Urinary tract infections, 1 year'. Chosen by the pipeline for the demonstration at the stage 4 human checkpoint; NOT author-designated primary (UTI, GTI and phimosis are co-equal outcomes). Note: Table 2 and Tables S4/S5 titles read 'dapagliflozin versus empagliflozin' but reported ratios are empagliflozin/dapagliflozin (verified, see 04-review/ratified_inputs.json).",
+ "target_trial": {
+  "eligible_participants": "Adults >=18 y with type 2 diabetes treated with metformin in past 365 days, no prior/current SGLT2i, no kidney failure (eGFR<30); emulation adds >=12 months residence in Denmark; enrolment 2015-01-01 to 2022-12-31 (Table S1)",
+  "intervention_strategy": "Initiate once-daily empagliflozin 10 or 25 mg (max 25 mg) and continue for follow-up unless contraindicated",
+  "comparator_strategy": "Initiate once-daily dapagliflozin 5 or 10 mg (max 10 mg) and continue for follow-up unless contraindicated",
+  "estimand": "Intention-to-treat: effect of being assigned to (initiating) either strategy; no censoring at discontinuation or switch (Methods). On-treatment analysis is a sensitivity analysis only."
+ },
+ "information_sources": [
+  "Main article full text (PMC13341337, via PubMed MCP get_full_text_article, plain text rendering)",
+  "Supplement DOM-28-7367-s001.docx (Tables S1-S6/S7, Figures S1-S7 captions), user-uploaded",
+  "Stage 2 TARGET outputs (02-target/tte_spec.json) and stage 3 DAG Studio outputs (03-dagstudio/) as reviewer context",
+  "Stage 4 ratified inputs (04-review/ratified_inputs.json)"
+ ],
+ "review_id": "mcp-stack-poc",
+ "model": "claude-opus-5-5",
+ "b1": "Y",
+ "b3": "N"
+}

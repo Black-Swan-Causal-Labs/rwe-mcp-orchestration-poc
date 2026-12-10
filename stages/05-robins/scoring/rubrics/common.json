@@ -1,0 +1,46 @@
+{
+ "response_semantics": {
+  "Y": "yes",
+  "PY": "probably yes — same bias implication as Y",
+  "PN": "probably no — same bias implication as N",
+  "N": "no",
+  "NI": "no information on which to answer",
+  "WN": "no, but the resulting bias is probably not substantial",
+  "SN": "no, and the resulting bias is probably substantial",
+  "WY": "yes, but the impact is probably not substantial",
+  "SY": "yes, and the impact is probably substantial",
+  "NA": "question not reached on this path"
+ },
+ "evidence_policy": "Three evidence modes, because ROBINS-I answers are not all closed-book.\n  manuscript_positive — the answer asserts the study DID something. Requires\n    >=1 verbatim quote resolvable to a span in the source bundle.\n  manuscript_absent   — the answer rests on absence (typically NI, and often\n    N/PN). Requires a recorded search_record: the sections searched and the\n    terms used. A quote is not possible and must not be fabricated.\n  reviewer_prior      — the answer is judged against reviewer-supplied\n    context, not the manuscript (see confounding_domain). Requires a\n    reference to the specific prespecified item invoked. These answers MUST\n    be flagged for human ratification before the assessment is finalized.\nEvery answer carries exactly one evidence_mode.\n",
+ "judgements": [
+  "low",
+  "low_except_confounding",
+  "moderate",
+  "serious",
+  "critical"
+ ],
+ "human_ratification": {
+  "required_before_finalization": true,
+  "minimum": [
+   "P1 and the confounding-factor table",
+   "C4 (selects the domain 1 variant)",
+   "every answer with evidence_mode == reviewer_prior",
+   "every override"
+  ],
+  "rationale": "A ROBINS-I judgement feeds evidence synthesis and certainty ratings. This spec supports an assessor; it does not replace one.\n"
+ },
+ "answer_schema": {
+  "question": "signalling question id, e.g. '3.1' (no variant suffix)",
+  "response": "one of the question's response_options (never NA; omit unreached questions)",
+  "evidence_mode": "manuscript_positive | manuscript_absent | reviewer_prior",
+  "rationale": "why, own words",
+  "quotes": [
+   "verbatim span copied EXACTLY from the bundle text (required for manuscript_positive)"
+  ],
+  "search_cue": "cue key (manuscript_absent) OR",
+  "search_terms": [
+   "terms the server will search (manuscript_absent)"
+  ],
+  "prior_ref": "which P1 item(s) invoked (reviewer_prior)"
+ }
+}

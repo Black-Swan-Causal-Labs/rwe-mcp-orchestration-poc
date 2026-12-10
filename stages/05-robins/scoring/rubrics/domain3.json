@@ -1,0 +1,168 @@
+{
+ "domain": 3,
+ "label": "Bias in selection of participants into the study (or into the analysis)",
+ "algorithm": "domain3",
+ "structure": "Two independent panels scored separately, combined worst-of, then an escalation ladder (3.6 -> 3.7 -> 3.8) reached only when a panel is serious.\n",
+ "questions": [
+  {
+   "id": "3.1",
+   "label": "Follow-up began at the start of the compared strategies",
+   "response_options": [
+    "Y",
+    "PY",
+    "WN",
+    "SN",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "panel": "A",
+   "intent": "Whether all follow-up time and all outcome events occurring after the strategies began were included in the analysis that produced this result. Where the comparator is no intervention, follow-up may start at any point while participants remain eligible to start. Analyses starting follow-up later (landmark designs, or inclusion of prevalent rather than incident users) drop a period the target trial would have observed, and drop participants with early events — prevalent user bias.\n",
+   "assessor_notes": "SN when the effect is likely to differ markedly between excluded and included periods, or when a substantial share of post-initiation follow-up or events was excluded; WN when the omission is unlikely to matter materially.\n"
+  },
+  {
+   "id": "3.2",
+   "label": "Outcome events in a post-initiation window excluded",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "3.1 in {Y, PY}",
+   "polarity": "yes_is_bad",
+   "panel": "A",
+   "intent": "Whether, although follow-up began at initiation, there was a period after initiation during which outcomes were not ascertained or were excluded — immortal time, during which events cannot be observed.\n"
+  },
+  {
+   "id": "3.3",
+   "label": "Selection based on post-initiation participant characteristics",
+   "response_options": [
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "polarity": "yes_is_bad",
+   "panel": "B",
+   "intent": "Whether entry into the study or the analysis depended on participant characteristics observed after the intervention began, for reasons beyond those already covered by 3.1 and 3.2. Selection on baseline characteristics belongs to confounding, not here; exclusion for missing data belongs to domain 4.\n"
+  },
+  {
+   "id": "3.4",
+   "label": "Those selection variables associated with intervention",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "3.3 in {Y, PY}",
+   "polarity": "yes_is_bad",
+   "panel": "B",
+   "intent": "Whether the post-initiation variables driving selection were likely associated with the intervention. Selection bias requires selection to be related to both the intervention side and the outcome side.\n"
+  },
+  {
+   "id": "3.5",
+   "label": "Those selection variables influenced by the outcome",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "3.4 in {Y, PY}",
+   "polarity": "yes_is_bad",
+   "panel": "B",
+   "intent": "Whether the same variables were likely influenced by the outcome or by a cause of the outcome — closing the second arm of the selection-bias condition.\n"
+  },
+  {
+   "id": "3.6",
+   "label": "Analysis corrected for the selection bias",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "3.1 == SN or 3.5 in {Y, PY}",
+   "panel": "C",
+   "intent": "Whether the analysis is likely to have corrected for the selection biases identified (for example by appropriate weighting).\n"
+  },
+  {
+   "id": "3.7",
+   "label": "Sensitivity analyses show minimal impact",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "3.6 in {PN, N, NI}",
+   "panel": "C",
+   "intent": "Whether sensitivity analyses demonstrate that the selection biases have minimal impact on the result.\n"
+  },
+  {
+   "id": "3.8",
+   "label": "Selection biases severe",
+   "response_options": [
+    "NA",
+    "Y",
+    "PY",
+    "PN",
+    "N",
+    "NI"
+   ],
+   "evidence_mode": "manuscript_positive",
+   "asked_if": "3.7 in {PN, N, NI}",
+   "polarity": "yes_is_bad",
+   "panel": "C",
+   "intent": "Whether the uncorrected selection biases are severe enough that the result should generally be excluded from evidence syntheses.\n"
+  }
+ ],
+ "available_search_cues": [
+  {
+   "cue": "followup_start",
+   "informs": [
+    "3.1",
+    "3.2"
+   ],
+   "n_hits": 37,
+   "note": "Immortal time and prevalent-user problems live here."
+  },
+  {
+   "cue": "selection",
+   "informs": [
+    "3.3",
+    "3.4",
+    "3.5"
+   ],
+   "n_hits": 16,
+   "note": ""
+  },
+  {
+   "cue": "selection_correction",
+   "informs": [
+    "3.6",
+    "3.7",
+    "3.8"
+   ],
+   "n_hits": 2,
+   "note": ""
+  }
+ ]
+}

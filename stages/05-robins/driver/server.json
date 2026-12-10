@@ -1,0 +1,6 @@
+{
+ "command": "uvx",
+ "args": [
+  "robins-i-mcp==0.1.0"
+ ]
+}

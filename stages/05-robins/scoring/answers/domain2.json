@@ -1,0 +1,40 @@
+{
+ "domain": 2,
+ "answers": [
+  {
+   "question": "2.1",
+   "response": "Y",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Time zero is the first reimbursed SGLT2i prescription and the strategy is assigned from which drug it was for, so membership is fixed by information available at the start of follow-up.",
+   "quotes": [
+    "[verbatim excerpt omitted here (16 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+    "[verbatim excerpt omitted here (14 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+    "[verbatim excerpt omitted here (25 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+   ]
+  },
+  {
+   "question": "2.4",
+   "response": "N",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Exposure comes from prospectively recorded pharmacy dispensings in the National Prescription Registry, made at or before time zero and independent of later UTI.",
+   "quotes": [
+    "[verbatim excerpt omitted here (18 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+    "[verbatim excerpt omitted here (16 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+   ]
+  },
+  {
+   "question": "2.5",
+   "response": "PN",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Both drugs are reimbursed and captured nationwide by specific ATC codes including fixed-dose combinations, and prior SGLT2i users are excluded. Residual error (in-hospital initiation, unreported starting dose, dispensing not equal to ingestion) is unlikely to push correct classification below about 95%.",
+   "quotes": [
+    "[verbatim excerpt omitted here (8 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]",
+    "Individuals with any prior SGLT2i use were excluded.",
+    "[verbatim excerpt omitted here (11 words); kept in 05-robins/ROBINS-I_V2_report.UTI1y_ITT.html, 05-robins/inputs/p1_confounders.json, 05-robins/inputs/specify_result.json, 05-robins/inputs/submit_d1.json, 05-robins/inputs/submit_d2.json, 05-robins/inputs/submit_d3.json, 05-robins/inputs/submit_d4.json, 05-robins/inputs/submit_d5.json, 05-robins/inputs/submit_d6.json]"
+   ]
+  }
+ ],
+ "support": "The strategies (start empagliflozin vs start dapagliflozin) are distinguishable at time zero: the index date is the first reimbursed SGLT2i dispensing and group membership is set by it, so there is no indistinguishability window (2.2 and 2.3 not reached). Exposure comes from prospectively recorded Danish National Prescription Registry dispensings with drug-specific ATC codes, recorded before and independent of outcomes. Minor non-differential error is possible (hospital-initiated drugs, unreported starting dose, dispensing is not ingestion), but under an ITT estimand defined by initiation almost all participants should be correctly classified.",
+ "direction_of_bias": "Likely negligible; any residual non-differential misclassification would bias toward the null",
+ "scorer_notes": "One 2.5 quote spans tab characters from Table S2; drop it if rejected. Dose ambiguity is why 2.5 is PN not N. Contrast-labelling inconsistency treated as reporting issue only."
+}

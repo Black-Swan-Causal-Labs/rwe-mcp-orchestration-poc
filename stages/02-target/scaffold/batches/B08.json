@@ -1,0 +1,41 @@
+[
+ {
+  "id": "8",
+  "verdict": "partial",
+  "confidence": 0.55,
+  "rationale": "The text gives the number of users assessed (119 406) and the number eligible and classified into each strategy, but the exclusions by reason sit only in an image flowchart (Figure S1) with no counts in the text. So the selection path is not fully recoverable. Sequential trials and cloning were not used.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (27 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "9",
+  "verdict": "reported",
+  "confidence": 0.9,
+  "rationale": "Table 1 shows baseline characteristics by strategy both crude and after IPT weighting, with SMDs. Table S3 does the same for the male subpopulation, and Figure S2 shows balance before and after weighting.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (16 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (16 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "10",
+  "verdict": "partial",
+  "confidence": 0.65,
+  "rationale": "Median follow-up with IQR is reported by strategy for each outcome, and discontinuation and switching proportions (the censoring events for the on-treatment analysis) are given. But the reasons follow-up ended (outcome, death, emigration, administrative end) are not counted by strategy, and the on-treatment analysis has no censoring counts.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (21 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (34 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "11",
+  "verdict": "reported",
+  "confidence": 0.55,
+  "rationale": "Table 1 and Table S3 give missing-data frequencies by strategy for the variables with missingness (HbA1c, eGFR), crude and weighted. There is no explicit statement that the other registry-derived variables are complete, which a strict assessor might score as partial.",
+  "evidence_quotes": [
+   "HbA1c missing\t1017 (1.9)\t1051 (3.2)\t\t1283 (2.4)\t803 (2.4)",
+   "eGFR missing\t795 (1.5)\t824 (2.5)\t\t1003 (1.9)\t626 (1.9)"
+  ]
+ }
+]

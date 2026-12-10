@@ -1,0 +1,40 @@
+{
+ "result_id": "UTI1y_ITT_empa_vs_dapa",
+ "domain": 2,
+ "answers": [
+  {
+   "question": "2.1",
+   "response": "Y",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Time zero is the first reimbursed SGLT2i prescription and the strategy is assigned from which drug it was for, so membership is fixed by information available at the start of follow-up.",
+   "quotes": [
+    "The index date was defined as the date of the first reimbursed prescription for either drug.",
+    "The treatment strategy was defined on the basis of the first SGLT2i prescription redeemed",
+    "classifying individuals according to their initial treatment on their index date and following them for the entire study period, regardless of subsequent changes in therapy"
+   ]
+  },
+  {
+   "question": "2.4",
+   "response": "N",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Exposure comes from prospectively recorded pharmacy dispensings in the National Prescription Registry, made at or before time zero and independent of later UTI.",
+   "quotes": [
+    "the Danish National Prescription Registry, which contains data on all reimbursed prescriptions dispensed at community pharmacies since 1995",
+    "The index date was defined as the date of the first reimbursed prescription for either drug."
+   ]
+  },
+  {
+   "question": "2.5",
+   "response": "PN",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Both drugs are reimbursed and captured nationwide by specific ATC codes including fixed-dose combinations, and prior SGLT2i users are excluded. Residual error (in-hospital initiation, unreported starting dose, dispensing not equal to ingestion) is unlikely to push correct classification below about 95%.",
+   "quotes": [
+    "Empagliflozin\tATC codes: A10BK03, A10BD19, A10BD20, A10BD27\tNPR",
+    "Individuals with any prior SGLT2i use were excluded.",
+    "allowed us to identify all empagliflozin and dapagliflozin initiators in Denmark"
+   ]
+  }
+ ],
+ "support": "The strategies (start empagliflozin vs start dapagliflozin) are distinguishable at time zero: the index date is the first reimbursed SGLT2i dispensing and group membership is set by it, so there is no indistinguishability window (2.2 and 2.3 not reached). Exposure comes from prospectively recorded Danish National Prescription Registry dispensings with drug-specific ATC codes, recorded before and independent of outcomes. Minor non-differential error is possible (hospital-initiated drugs, unreported starting dose, dispensing is not ingestion), but under an ITT estimand defined by initiation almost all participants should be correctly classified.",
+ "direction_of_bias": "Likely negligible; any residual non-differential misclassification would bias toward the null"
+}

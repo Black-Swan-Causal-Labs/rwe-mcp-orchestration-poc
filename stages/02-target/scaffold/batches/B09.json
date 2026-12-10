@@ -1,0 +1,35 @@
+[
+ {
+  "id": "12",
+  "verdict": "reported",
+  "confidence": 0.9,
+  "rationale": "Table 2 reports, for each outcome and strategy, event counts, events per 1000 person-years and IPT-weighted 1-, 3- and 5-year cumulative risks with 95% CIs, and the text repeats the per-strategy risks with CIs.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (20 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (12 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (26 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "13",
+  "verdict": "reported",
+  "confidence": 0.9,
+  "rationale": "For each outcome (UTI, GTI, phimosis) at 1, 3 and 5 years, both risk differences and risk ratios are reported with bootstrap 95% CIs, covering absolute and relative scales.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (16 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (14 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (19 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ },
+ {
+  "id": "14",
+  "verdict": "reported",
+  "confidence": 0.8,
+  "rationale": "Both described sensitivity analyses (on-treatment with 180-day grace period; severe outcome definitions) have numerical RRs with CIs in the text and full risk/RD/RR tables in supplementary Tables S4 and S5; subgroup analyses are reported in figures.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (24 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (29 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (18 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ]
+ }
+]

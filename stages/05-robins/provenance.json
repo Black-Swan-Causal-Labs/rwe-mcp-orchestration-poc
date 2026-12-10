@@ -1,0 +1,284 @@
+{
+ "schema": "mcp-stack/05-robins/provenance v1",
+ "stage": "05-robins (ROBINS-I V2)",
+ "server": {
+  "name": "robins-i-mcp",
+  "package_version": "0.1.0 (PyPI, uvx robins-i-mcp==0.1.0)",
+  "serverInfo": {
+   "name": "robins-i",
+   "version": "1.30.0"
+  },
+  "serverInfo_note": "1.30.0 is the FastMCP SDK version, not the package",
+  "spec_version": "robins-i-v2-cohort-0.1.0",
+  "algorithm_fingerprint": "sha256:da46a69afa13",
+  "source_status": "draft, 20 Nov 2025",
+  "protocol_version": "2025-11-25",
+  "transport": "stdio, local in Claude cloud sandbox"
+ },
+ "client": {
+  "driver": "driver/mcp_repl.py (new this stage: one persistent session, file-queue requests)",
+  "sdk": "mcp 1.30.0 in $VENV (system mcp 2.3.0 breaks the shared driver)"
+ },
+ "session": {
+  "started_at": "2026-12-10T02:12:27.934388+00:00",
+  "finished_at": "2026-12-10T02:19:43.652606+00:00",
+  "single_session": true,
+  "n_calls": 15,
+  "n_isError": 9,
+  "server_time_ms_total": 1717
+ },
+ "calls": [
+  {
+   "request": "00_parse_document.json",
+   "tool": "parse_document",
+   "at": "2026-12-10T02:12:39.896989+00:00",
+   "elapsed_ms": 1095,
+   "isError": false,
+   "error_text": null,
+   "error": null
+  },
+  {
+   "request": "01_set_prespecified_confounders.json",
+   "tool": "set_prespecified_confounders",
+   "at": "2026-12-10T02:12:52.215406+00:00",
+   "elapsed_ms": 8,
+   "isError": false,
+   "error_text": null,
+   "error": null
+  },
+  {
+   "request": "02_specify_result.json",
+   "tool": "specify_result",
+   "at": "2026-12-10T02:13:15.041929+00:00",
+   "elapsed_ms": 91,
+   "isError": false,
+   "error_text": null,
+   "error": null
+  },
+  {
+   "request": "03_assess_result_overview.json",
+   "tool": "assess_result",
+   "at": "2026-12-10T02:13:25.935246+00:00",
+   "elapsed_ms": 18,
+   "isError": true,
+   "error_text": "Output validation error: None is not of type 'string'",
+   "error": null
+  },
+  {
+   "request": "04_assess_result_d1.json",
+   "tool": "assess_result",
+   "at": "2026-12-10T02:13:39.279708+00:00",
+   "elapsed_ms": 18,
+   "isError": true,
+   "error_text": "Output validation error: None is not of type 'string'",
+   "error": null
+  },
+  {
+   "request": "05_get_spec_full.json",
+   "tool": "get_spec",
+   "at": "2026-12-10T02:14:20.661105+00:00",
+   "elapsed_ms": 17,
+   "isError": false,
+   "error_text": null,
+   "error": null
+  },
+  {
+   "request": "06_submit_answers_d1.json",
+   "tool": "submit_answers",
+   "at": "2026-12-10T02:18:02.886038+00:00",
+   "elapsed_ms": 57,
+   "isError": true,
+   "error_text": "Output validation error: None is not of type 'array'",
+   "error": null
+  },
+  {
+   "request": "07_submit_answers_d2.json",
+   "tool": "submit_answers",
+   "at": "2026-12-10T02:18:13.743743+00:00",
+   "elapsed_ms": 47,
+   "isError": true,
+   "error_text": "Output validation error: None is not of type 'array'",
+   "error": null
+  },
+  {
+   "request": "08_submit_answers_d3.json",
+   "tool": "submit_answers",
+   "at": "2026-12-10T02:18:24.105495+00:00",
+   "elapsed_ms": 46,
+   "isError": true,
+   "error_text": "Output validation error: None is not of type 'array'",
+   "error": null
+  },
+  {
+   "request": "09_submit_answers_d4.json",
+   "tool": "submit_answers",
+   "at": "2026-12-10T02:18:34.964903+00:00",
+   "elapsed_ms": 30,
+   "isError": true,
+   "error_text": "Output validation error: None is not of type 'array'",
+   "error": null
+  },
+  {
+   "request": "10_submit_answers_d5.json",
+   "tool": "submit_answers",
+   "at": "2026-12-10T02:18:45.312086+00:00",
+   "elapsed_ms": 38,
+   "isError": true,
+   "error_text": "Output validation error: None is not of type 'array'",
+   "error": null
+  },
+  {
+   "request": "11_submit_answers_d6.json",
+   "tool": "submit_answers",
+   "at": "2026-12-10T02:18:56.162446+00:00",
+   "elapsed_ms": 51,
+   "isError": true,
+   "error_text": "Output validation error: None is not of type 'array'",
+   "error": null
+  },
+  {
+   "request": "12_submit_answers_finalize.json",
+   "tool": "submit_answers",
+   "at": "2026-12-10T02:19:08.521733+00:00",
+   "elapsed_ms": 172,
+   "isError": true,
+   "error_text": "Output validation error: None is not of type 'array'",
+   "error": null
+  },
+  {
+   "request": "13_render_report.json",
+   "tool": "render_report",
+   "at": "2026-12-10T02:19:20.001686+00:00",
+   "elapsed_ms": 17,
+   "isError": false,
+   "error_text": null,
+   "error": null
+  },
+  {
+   "request": "14_export_robvis.json",
+   "tool": "export_robvis",
+   "at": "2026-12-10T02:19:32.831168+00:00",
+   "elapsed_ms": 12,
+   "isError": false,
+   "error_text": null,
+   "error": null
+  }
+ ],
+ "inputs": {
+  "main_text": {
+   "path": "01-pubmed/fulltext.PMC13341337.txt",
+   "sha256": "aa013cc60311c0f08e432a25df39c8ef6cc49c2e75f94173050f2f4c3241e518",
+   "origin": "PubMed MCP get_full_text_article (stage 1)"
+  },
+  "supplement": {
+   "path": "01-pubmed/supplements/DOM-28-7367-s001.docx",
+   "sha256": "857fa42a1424929e791a77d34620a23b3045fd59db3d00a7be031b7965f5474d",
+   "origin": "user upload; passed as original .docx (server ingests docx natively)"
+  },
+  "bundle_text_sha256": "96ec4d427804fc4a166b1d27c17fcdd3a4746d33a3dba664e76730d65356d2fd",
+  "ratified_inputs": "04-review/ratified_inputs.json",
+  "p1": "inputs/p1_confounders.json",
+  "specify_result": "inputs/specify_result.json",
+  "submits": "inputs/submit_d1..6.json",
+  "upstream_context_used": [
+   "02-target/tte_spec.json (via review packet)",
+   "03-dagstudio/review_packet.md",
+   "03-dagstudio/inputs/covariate_mapping.json"
+  ]
+ },
+ "caller_supplied_answers": "By server design the caller answers B1/B3 (specify_result) and every signalling question; the server binds quotes to offsets, runs absence searches and computes judgements. B1=Y, B3=N set by orchestrator (claude-opus-5-5). Signalling questions answered by 6 parallel scorer subagents (claude-opus-5-5, pinned; pure scorers, no MCP access), following the fan-out pattern listed as 'planned' in robins-i-mcp docs/STATUS.md (no skill shipped). Orchestrator verified every quote is a unique exact substring of the bundle before submission and did not change any response.",
+ "errors": [
+  {
+   "id": "E1",
+   "tool": "assess_result",
+   "calls": [
+    "03 (domain 0)",
+    "04 (domain 1)"
+   ],
+   "error": "Output validation error: None is not of type 'string'",
+   "cause": "Return type is a TypedDict(total=False); FastMCP's generated outputSchema gives every key type string/array with default null, then fills absent keys with None and fails its own server-side validation. Same class of bug as TARGET 0.2.0 render_checklist.",
+   "impact": "The per-domain scaffold (questions in play, cue hits, answer schema) is unreachable over MCP. Not retried for domains 2-6 (deterministic)."
+  },
+  {
+   "id": "E2",
+   "tool": "submit_answers",
+   "calls": [
+    "06-11 (domains 1-6)",
+    "12 (domain 0 finalize)"
+   ],
+   "error": "Output validation error: None is not of type 'array'",
+   "cause": "Same TypedDict/outputSchema bug in SubmitResult.",
+   "impact": "Server state IS updated (answers stored, judgement computed, assessment finalized) but the caller sees only the error: per-domain judgement, 'incomplete' signals, evidence_warnings and the stamped 'record' object for export_robvis are lost from the response. Quote-rejection and gate errors (raised as ValueError) would still surface readably; none occurred."
+  }
+ ],
+ "workarounds": [
+  {
+   "id": "W1",
+   "for": "E1",
+   "what": "Used get_spec(detail='full') (MCP) for the question rubric, asked_if conditions and response vocabularies, and the parse_document cue_survey (MCP) for cue hit counts, sliced per domain into scoring/rubrics/."
+  },
+  {
+   "id": "W2",
+   "for": "E1/E2",
+   "what": "Read the installed package source (read-only, no modification) to diagnose the bug and confirm answer schema and that submit_answers mutates state before the failing return."
+  },
+  {
+   "id": "W3",
+   "for": "E2",
+   "what": "Confirmed completion indirectly: finalize (domain 0) raises a readable ValueError if any domain is incomplete; it did not. render_report then succeeded and returned all six server-computed judgements, paths and the provenance stamp. export_robvis used session state (no records argument) because the finalize 'record' was never returned."
+  },
+  {
+   "id": "W4",
+   "for": "quote binding",
+   "what": "Reconstructed the server's exact bundle text by importing robins_i_mcp.ingest in a separate process (driver/rebuild_bundle_text.py); sha256 equals the server's text_sha256. Used only to give scorers exact text for verbatim quotes; NOT used to compute any judgement. driver/diag_out_of_band.py also called the tool functions directly in a separate process to locate E1; its outputs were discarded."
+  },
+  {
+   "id": "W5",
+   "for": "driver",
+   "what": "Shared mcp_session.py breaks on mcp SDK 2.x and cannot pause between calls; wrote driver/mcp_repl.py (persistent session, file-queue) and ran it under mcp<2."
+  },
+  {
+   "id": "W6",
+   "for": "Europe PMC block",
+   "what": "parse_pmcid not attempted (host blocked, stage 0); parse_document with local text + docx paths instead."
+  }
+ ],
+ "transformations": [
+  {
+   "id": "T1",
+   "from": "04-review/ratified_inputs.json (+ 03-dagstudio covariate_mapping.json)",
+   "to": "set_prespecified_confounders.confounders",
+   "how": "14 DAG nodes flattened to 14 strings 'Node: covariate; covariate', CalendarYear annotated with residual SMD. Unmeasured BMI/lifestyle/SES/hygiene put in rationale, not P1 (per qualification C, importance not established). ratified_by = John, stage 4."
+  },
+  {
+   "id": "T2",
+   "from": "ratified B + Table S1 + Methods",
+   "to": "specify_result",
+   "how": "Free-text result_assessed/outcome/location, target_trial dict (C1-C3), C4='no_itt', information_sources (D1). No schema shared with TARGET tte_spec.json; written by hand."
+  },
+  {
+   "id": "T3",
+   "from": "get_spec(full) + cue_survey",
+   "to": "scoring/rubrics/domainN.json",
+   "how": "Variant A questions extracted per domain (substitute for assess_result scaffold)."
+  },
+  {
+   "id": "T4",
+   "from": "scorer subagent JSON",
+   "to": "submit_answers args",
+   "how": "Empty fields dropped; responses, quotes, rationales unchanged."
+  },
+  {
+   "id": "T5",
+   "from": "render_report content_base64",
+   "to": "ROBINS-I_V2_report.UTI1y_ITT.html",
+   "how": "base64 decode only."
+  }
+ ],
+ "observations": [
+  "Section detection is coarse on plain text: 'methods' span is 567 chars and most of Methods falls in 'results'; extractor_version reports '(pypdf)' for a .txt input.",
+  "P1 ratified flag is set by a free-text ratified_by string; the server cannot verify a human actually ratified.",
+  "robvis export maps V2 to the V1 7-domain template (D4 'deviations' = NA) and flags the record as not final.",
+  "DAG Studio output (adjustment sets, overadjustment) has no machine input slot in ROBINS; it reached domain 1 only through scorer context and P1 text."
+ ]
+}

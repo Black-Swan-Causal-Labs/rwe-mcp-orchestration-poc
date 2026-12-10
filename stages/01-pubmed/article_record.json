@@ -1,0 +1,229 @@
+{
+ "schema": "mcp-stack/01-pubmed/article_record v1",
+ "stage": "01-pubmed",
+ "created_utc": "2026-12-10T01:50Z",
+ "source_server": {
+  "name": "PubMed (claude.ai connector)",
+  "version": "not exposed by connector",
+  "tools_used": [
+   "search_articles",
+   "get_article_metadata",
+   "get_full_text_article",
+   "get_copyright_status",
+   "convert_article_ids"
+  ]
+ },
+ "identifiers": {
+  "pmid": "42236297",
+  "pmcid": "PMC13341337",
+  "doi": "10.1111/dom.70937"
+ },
+ "citation": {
+  "authors": [
+   "Ljungberg C",
+   "Bonnesen K",
+   "Schmidt M",
+   "Vandenbroucke-Grauls C",
+   "Dalager-Pedersen M",
+   "Sørensen HT",
+   "Nørgaard M",
+   "Thomsen RW"
+  ],
+  "title": "Empagliflozin Versus Dapagliflozin and Urogenital Adverse Events in Type 2 Diabetes: A Target Trial Emulation",
+  "journal": "Diabetes Obes Metab",
+  "year": 2026,
+  "volume": "28",
+  "issue": "8",
+  "pages": "7367-7379",
+  "epub": "2026-06-03",
+  "formatted": "Ljungberg C, Bonnesen K, Schmidt M, et al. Empagliflozin versus dapagliflozin and urogenital adverse events in type 2 diabetes: a target trial emulation. Diabetes Obes Metab. 2026;28(8):7367-7379. doi:10.1111/dom.70937"
+ },
+ "access": {
+  "pmc_full_text_via_connector": true,
+  "license_per_connector": {
+   "type": null,
+   "is_open_access": false,
+   "note": "connector get_copyright_status returned no licence (source=pubmed only)"
+  },
+  "license_per_pmc_page": "CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/), read from the PMC article page via browser, not via MCP",
+  "copyright": "© 2026 The Author(s). Published by John Wiley & Sons Ltd."
+ },
+ "supplements": [
+  {
+   "label": "Supporting Information (Tables S1–S6/S7, Figures S1–S7)",
+   "filename": "DOM-28-7367-s001.docx",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13341337/bin/DOM-28-7367-s001.docx",
+   "contains": [
+    "Table S1: Specification of the protocol components (target trial specification and emulation)",
+    "Table S2: Code and variable definitions",
+    "Table S3: Male subcohort baseline",
+    "Table S4: On-treatment risks",
+    "Table S5: Severe-outcome risks",
+    "Table S6: BMI",
+    "Figures S1–S7"
+   ],
+   "retrieved": false,
+   "reason": "PubMed connector has no supplement tool; sandbox network blocks pmc.ncbi.nlm.nih.gov and Europe PMC. Awaiting user upload."
+  }
+ ],
+ "selection_criteria_fit": {
+  "recent": "Epub 2026-06-03",
+  "open_access_full_text": "Yes, PMC full text retrievable via connector; CC BY-NC-ND 4.0 on PMC",
+  "pharmacological": "Empagliflozin vs dapagliflozin (SGLT2 inhibitors)",
+  "active_comparator_new_user": "Yes, explicit in abstract and methods; prior SGLT2i use excluded",
+  "explicit_target_trial_spec": "Yes, but located in supplement Table S1; main text gives per-component sections 2.2–2.6",
+  "defined_exposures_outcomes_confounders": "Yes; Table 1 lists covariates, outcome definitions in 2.4, codes in Table S2",
+  "straightforward_estimate": "Yes: IPTW ITT cumulative risk ratio at 1 year, bootstrap CI",
+  "supplement_available": "Yes, one .docx"
+ },
+ "design_summary": {
+  "data_source": "Danish nationwide registries (Civil Registration System, National Patient Registry, National Prescription Registry, Register of Laboratory Results for Research)",
+  "eligibility": [
+   "Age ≥18",
+   "Initiated empagliflozin or dapagliflozin 2015-01-01 to 2022-12-31",
+   "No prior SGLT2i use",
+   "≥1 metformin prescription in prior year",
+   "Most recent eGFR not <30 mL/min/1.73m²",
+   "≥12 months residence in Denmark before index"
+  ],
+  "time_zero": "Date of first reimbursed prescription of empagliflozin or dapagliflozin (index date)",
+  "treatment_strategies": {
+   "intervention": "Initiate empagliflozin (10 or 25 mg)",
+   "comparator": "Initiate dapagliflozin (5 or 10 mg)",
+   "background": "Other glucose-lowering therapy allowed"
+  },
+  "assignment": "Observational; confounding addressed by stabilised IPT weights from logistic propensity score",
+  "follow_up": "From index until outcome, death, emigration, 5 years, or 2024-01-31",
+  "causal_contrast": "Intention-to-treat (primary); on-treatment with 180-day grace period (sensitivity)",
+  "estimand_measure": "IPTW cumulative risk (Aalen–Johansen, death as competing risk); RD and RR at 1, 3, 5 years; 500-sample bootstrap 95% CI; complete-case",
+  "n": {
+   "empagliflozin": 53083,
+   "dapagliflozin": 33349,
+   "screened": 119406
+  }
+ },
+ "exposures": {
+  "treatment": "empagliflozin initiation",
+  "comparator": "dapagliflozin initiation"
+ },
+ "outcomes": [
+  {
+   "name": "Urinary tract infection (UTI)",
+   "definition": "First hospital inpatient/outpatient diagnosis of nephritis, renal abscess, cystitis, urethritis or urethral abscess, or redemption of a UTI-specific antibiotic (sulfamethizole, trimethoprim, pivmecillinam, nitrofurantoin)"
+  },
+  {
+   "name": "Genital tract infection (GTI)",
+   "definition": "First hospital diagnosis of urogenital candidiasis, balanitis, vaginitis or vulvitis, or reimbursed clotrimazole prescription"
+  },
+  {
+   "name": "Phimosis",
+   "definition": "Hospital inpatient/outpatient diagnosis in males (male-only analysis with re-estimated weights)"
+  }
+ ],
+ "confounders_adjusted": [
+  "Age",
+  "Sex",
+  "Calendar year of initiation (not balanced after weighting, SMD 0.40)",
+  "Diabetes duration",
+  "Retinopathy",
+  "Neuropathy",
+  "Nephropathy",
+  "Insulin",
+  "GLP-1RA",
+  "DPP-4 inhibitors",
+  "Sulfonylureas",
+  "Other diabetes treatment",
+  "HbA1c category (incl. missing)",
+  "eGFR category (incl. missing)",
+  "Atherosclerotic CVD",
+  "Heart failure",
+  "Solid cancer (non-urogenital)",
+  "Urogenital cancer",
+  "Haematological cancer",
+  "COPD",
+  "Hospital-diagnosed obesity",
+  "Urological surgery",
+  "Genital surgery",
+  "UTI in prior 1 y",
+  "GTI in prior 1 y",
+  "UTI in prior 10 y",
+  "GTI in prior 10 y",
+  "Benign prostatic hypertrophy",
+  "Urinary incontinence",
+  "Urinary stone/obstruction",
+  "Psoriasis",
+  "Lichen planus",
+  "Lichen sclerosus",
+  "Dermatitis/eczema",
+  "Antihypertensives",
+  "Thiazides",
+  "Loop diuretics",
+  "Statins",
+  "Antiplatelets",
+  "Oral glucocorticoids",
+  "Topical glucocorticoids",
+  "NSAIDs",
+  "Immunosuppressants",
+  "HRT",
+  "Mental disorder",
+  "Alcoholism",
+  "Dementia",
+  "Hospital outpatient contacts prior 1 y",
+  "Hospital admissions prior 1 y"
+ ],
+ "confounders_source": "Table 1 of main text (variable list); full definitions in supplement Table S2 (not yet retrieved)",
+ "unmeasured_confounders_acknowledged": [
+  "Lifestyle",
+  "Socioeconomic status",
+  "Hygiene-related behaviour",
+  "BMI (addressed with external cohort, Table S6/S7)"
+ ],
+ "primary_estimate": {
+  "selected_for_pipeline": true,
+  "outcome": "UTI",
+  "timepoint": "1 year",
+  "analysis": "ITT, IPT-weighted",
+  "measure": "Risk ratio",
+  "contrast": "empagliflozin vs dapagliflozin (numerator empagliflozin)",
+  "value": 0.98,
+  "ci95": [
+   0.95,
+   1.01
+  ],
+  "risks": {
+   "empagliflozin": "10.3% (10.1–10.6)",
+   "dapagliflozin": "10.6% (10.3–10.9)"
+  },
+  "risk_difference": {
+   "value_pct": -0.2,
+   "ci95_pct": [
+    -0.6,
+    0.1
+   ]
+  },
+  "source_location": "Abstract; Results 3.2; Table 2"
+ },
+ "other_reported_estimates": {
+  "GTI_1y_RR": [
+   1.14,
+   1.04,
+   1.25
+  ],
+  "phimosis_1y_RR": [
+   1.23,
+   1.04,
+   1.52
+  ],
+  "UTI_5y_RR": [
+   0.98,
+   0.96,
+   1.01
+  ]
+ },
+ "agent_interpretations_requiring_review": [
+  "The paper does not designate a single primary outcome; UTI, GTI and phimosis are co-equal. The agent chose 1-year UTI RR (first listed outcome, first estimate in abstract) as the pipeline's primary estimate. Confirm at the human review checkpoint.",
+  "Contrast orientation is inconsistent in the source: Section 2.5 and the Table 2 caption say 'dapagliflozin versus empagliflozin', and the PS models P(dapagliflozin), but the RR values equal empagliflozin/dapagliflozin (10.3/10.6) and the abstract says 'empagliflozin versus dapagliflozin'. The agent recorded empagliflozin as numerator based on the numbers.",
+  "Main text cites BMI as 'Table S7' but the supplement list names it Table S6; the supplement list has no Table S7.",
+  "Calendar year remained imbalanced after weighting (SMD 0.40), acknowledged by authors."
+ ]
+}

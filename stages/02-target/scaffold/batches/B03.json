@@ -1,0 +1,48 @@
+[
+ {
+  "id": "6a",
+  "verdict": "reported",
+  "confidence": 0.85,
+  "rationale": "Table S1's target-trial column states the eligibility criteria as protocol conditions: age, type 2 diabetes treated with metformin in the past 365 days, no prior SGLT2i, and no kidney failure defined by an eGFR threshold.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (28 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ],
+  "not_applicable_condition": ""
+ },
+ {
+  "id": "7a",
+  "verdict": "reported",
+  "confidence": 0.72,
+  "rationale": "Section 2.2 explains how each criterion was found in the data: the first reimbursed prescription, no prior SGLT2i, metformin redeemed in the past year, the most recent eGFR, and 12 months of residence. Table S2 gives the ATC/NPU codes and registries. The deviation from the protocol (the residence requirement) is acknowledged in Table S1.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (23 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (13 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (25 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ],
+  "not_applicable_condition": ""
+ },
+ {
+  "id": "6b",
+  "verdict": "reported",
+  "confidence": 0.6,
+  "rationale": "The strategies give the agent, once-daily frequency, starting and maximum doses, duration (the whole follow-up), the discontinuation rule (contraindication), dose adjustment by physicians, and the background glucose-lowering therapies allowed. Monitoring is not described, but the strategies are implementable as written for an ITT active-comparator trial.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (49 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (15 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (13 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ],
+  "not_applicable_condition": ""
+ },
+ {
+  "id": "7b",
+  "verdict": "reported",
+  "confidence": 0.7,
+  "rationale": "Exposure comes from the first redeemed prescription in the National Prescription Registry, and Table S2 gives the ATC codes. Adherence and discontinuation are built from days supplied with a 180-day grace period (used for the on-treatment analysis); the ITT primary contrast does not need adherence information.",
+  "evidence_quotes": [
+   "[verbatim excerpt omitted here (15 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (8 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]",
+   "[verbatim excerpt omitted here (30 words); kept in 02-target/TARGET_checklist.PMC13341337.html, 02-target/checklist_results.json, 02-target/scaffold/rescore_6h.json, 02-target/tte_spec.json]"
+  ],
+  "not_applicable_condition": ""
+ }
+]

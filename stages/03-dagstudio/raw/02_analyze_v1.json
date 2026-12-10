@@ -1,0 +1,343 @@
+{
+ "call": {
+  "index": 2,
+  "label": "analyze_v1",
+  "tool": "analyze_dag",
+  "purpose": "backdoor paths + minimal sufficient sets, V1",
+  "arguments": {
+   "dagitty_string": "<str len=1966; see inputs/>"
+  },
+  "at": "2026-12-10T02:02:27.202295+00:00",
+  "isError": false,
+  "structured_present": false,
+  "elapsed_ms": 46
+ },
+ "arguments": {
+  "dagitty_string": "dag {\n  SGLT2i_Empa [exposure]\n  UTI_1y [outcome]\n  BMI [latent]\n  Lifestyle [latent]\n  SES [latent]\n  Hygiene [latent]\n  Age -> SGLT2i_Empa\n  Age -> UTI_1y\n  Sex -> SGLT2i_Empa\n  Sex -> UTI_1y\n  CalendarYear -> SGLT2i_Empa\n  CalendarYear -> UTI_1y\n  DiabetesDuration -> SGLT2i_Empa\n  DiabetesDuration -> UTI_1y\n  DiabetesComplications -> SGLT2i_Empa\n  DiabetesComplications -> UTI_1y\n  GlucoseLoweringTx -> SGLT2i_Empa\n  GlucoseLoweringTx -> UTI_1y\n  HbA1c -> SGLT2i_Empa\n  HbA1c -> UTI_1y\n  eGFR -> SGLT2i_Empa\n  eGFR -> UTI_1y\n  PriorUrogenitalInfection -> SGLT2i_Empa\n  PriorUrogenitalInfection -> UTI_1y\n  UrogenitalPathology_Surgery -> SGLT2i_Empa\n  UrogenitalPathology_Surgery -> UTI_1y\n  Comorbidities -> SGLT2i_Empa\n  Comorbidities -> UTI_1y\n  Comedications -> SGLT2i_Empa\n  Comedications -> UTI_1y\n  Frailty_HealthcareUse -> SGLT2i_Empa\n  Frailty_HealthcareUse -> UTI_1y\n  Obesity_dx -> SGLT2i_Empa\n  Obesity_dx -> UTI_1y\n  SGLT2i_Empa -> UTI_1y\n  Age -> DiabetesDuration\n  Age -> Comorbidities\n  Age -> Frailty_HealthcareUse\n  Age -> eGFR\n  Age -> UrogenitalPathology_Surgery\n  Sex -> UrogenitalPathology_Surgery\n  Sex -> PriorUrogenitalInfection\n  DiabetesDuration -> DiabetesComplications\n  DiabetesDuration -> GlucoseLoweringTx\n  DiabetesComplications -> eGFR\n  HbA1c -> GlucoseLoweringTx\n  Comorbidities -> Comedications\n  Comorbidities -> Frailty_HealthcareUse\n  CalendarYear -> GlucoseLoweringTx\n  UrogenitalPathology_Surgery -> PriorUrogenitalInfection\n  BMI -> Obesity_dx\n  BMI -> HbA1c\n  BMI -> Comorbidities\n  BMI -> UTI_1y\n  Lifestyle -> BMI\n  Lifestyle -> Comorbidities\n  Lifestyle -> UTI_1y\n  SES -> Lifestyle\n  SES -> Hygiene\n  SES -> Comorbidities\n  SES -> Frailty_HealthcareUse\n  Hygiene -> UTI_1y\n  SGLT2i_Empa -> Glycosuria\n  Glycosuria -> UTI_1y\n  SGLT2i_Empa -> Discontinuation_Switch\n  Discontinuation_Switch -> UTI_1y\n  SGLT2i_Empa -> Death\n  Death -> UTI_1y\n  Age -> Death\n  Comorbidities -> Death\n  Frailty_HealthcareUse -> Death\n}"
+ },
+ "response": {
+  "identifiable": true,
+  "backdoor_paths": [
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "DiabetesDuration",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "DiabetesDuration",
+    "DiabetesComplications",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "DiabetesDuration",
+    "DiabetesComplications",
+    "eGFR",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "DiabetesDuration",
+    "GlucoseLoweringTx",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "Comorbidities",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "Comorbidities",
+    "Comedications",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "Comorbidities",
+    "Frailty_HealthcareUse",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "Comorbidities",
+    "Frailty_HealthcareUse",
+    "Death",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "Comorbidities",
+    "Death",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "Frailty_HealthcareUse",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "Frailty_HealthcareUse",
+    "Death",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "eGFR",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "UrogenitalPathology_Surgery",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "UrogenitalPathology_Surgery",
+    "PriorUrogenitalInfection",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Age",
+    "Death",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Sex",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Sex",
+    "UrogenitalPathology_Surgery",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Sex",
+    "UrogenitalPathology_Surgery",
+    "PriorUrogenitalInfection",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "Sex",
+    "PriorUrogenitalInfection",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "CalendarYear",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "CalendarYear",
+    "GlucoseLoweringTx",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "Comorbidities",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "Comorbidities",
+    "Comedications",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "Comorbidities",
+    "Frailty_HealthcareUse",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "Comorbidities",
+    "Frailty_HealthcareUse",
+    "Death",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "Comorbidities",
+    "Death",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "Frailty_HealthcareUse",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "Frailty_HealthcareUse",
+    "Death",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "eGFR",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "UrogenitalPathology_Surgery",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "UrogenitalPathology_Surgery",
+    "PriorUrogenitalInfection",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "Age",
+    "Death",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "DiabetesComplications",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "DiabetesComplications",
+    "eGFR",
+    "UTI_1y"
+   ],
+   [
+    "SGLT2i_Empa",
+    "DiabetesDuration",
+    "GlucoseLoweringTx",
+    "UTI_1y"
+   ]
+  ],
+  "minimal_adjustment_sets": [
+   [
+    "Age",
+    "Sex",
+    "CalendarYear",
+    "DiabetesDuration",
+    "DiabetesComplications",
+    "GlucoseLoweringTx",
+    "HbA1c",
+    "eGFR",
+    "PriorUrogenitalInfection",
+    "UrogenitalPathology_Surgery",
+    "Comorbidities",
+    "Comedications",
+    "Frailty_HealthcareUse",
+    "Obesity_dx"
+   ]
+  ],
+  "all_directed_paths": [],
+  "exposure": "SGLT2i_Empa",
+  "outcome": "UTI_1y",
+  "concordance": {
+   "reference_engine": "dagitty",
+   "reference_version": "git-7a65777",
+   "reference_commit": "7a65777",
+   "validated_at": "2026-07-06T18:17:13.956Z",
+   "cases_validated": 15,
+   "cases_concordant": 15
+  },
+  "diagnostics": {
+   "identifiability": "identifiable",
+   "unmeasured_confounding_present": false,
+   "overadjustment_detected": false,
+   "flags": [
+    {
+     "severity": "warning",
+     "code": "IDENT_PATHS_TRUNCATED",
+     "message": "Path enumeration hit its budget; backdoor_paths and all_directed_paths may be incomplete. Adjustment-set validity is unaffected (checked by d-separation, not path lists)."
+    },
+    {
+     "severity": "info",
+     "code": "IDENT_OK",
+     "message": "At least one minimal sufficient adjustment set blocks every backdoor path."
+    }
+   ]
+  },
+  "engine_version": "0.3.0+ba5488d",
+  "citations": [
+   {
+    "source": "Pearl 2009",
+    "reference": "Theorem 3.3.2 (backdoor criterion); Cambridge University Press, 2nd ed."
+   },
+   {
+    "source": "Pearl 2009",
+    "reference": "Definition 1.2.3 (d-separation); Cambridge University Press, 2nd ed."
+   },
+   {
+    "source": "Greenland, Pearl & Robins 1999",
+    "reference": "Causal Diagrams for Epidemiologic Research, Epidemiology 10(1):37–48"
+   },
+   {
+    "source": "Textor et al. 2016",
+    "reference": "Robust causal inference using directed acyclic graphs: the R package 'dagitty', International Journal of Epidemiology 45(6):1887–1894"
+   }
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+[
+ {
+  "tool": "check_overadjustment",
+  "arguments": {
+   "dagitty_string": "@file:inputs/dag_v2_unmeasured_sensitivity.dagitty",
+   "adjustment_set": [
+    "Age",
+    "CalendarYear",
+    "Comedications",
+    "Comorbidities",
+    "DiabetesComplications",
+    "DiabetesDuration",
+    "Frailty_HealthcareUse",
+    "GlucoseLoweringTx",
+    "HbA1c",
+    "Obesity_dx",
+    "PriorUrogenitalInfection",
+    "Sex",
+    "UrogenitalPathology_Surgery",
+    "eGFR",
+    "BMI",
+    "SES"
+   ]
+  }
+ },
+ {
+  "tool": "check_overadjustment",
+  "arguments": {
+   "dagitty_string": "@file:inputs/dag_v2_unmeasured_sensitivity.dagitty",
+   "adjustment_set": [
+    "Age",
+    "CalendarYear",
+    "Comedications",
+    "Comorbidities",
+    "DiabetesComplications",
+    "DiabetesDuration",
+    "Frailty_HealthcareUse",
+    "GlucoseLoweringTx",
+    "HbA1c",
+    "Obesity_dx",
+    "PriorUrogenitalInfection",
+    "Sex",
+    "UrogenitalPathology_Surgery",
+    "eGFR",
+    "BMI"
+   ]
+  }
+ },
+ {
+  "tool": "check_overadjustment",
+  "arguments": {
+   "dagitty_string": "@file:inputs/dag_v2_unmeasured_sensitivity.dagitty",
+   "adjustment_set": [
+    "Age",
+    "CalendarYear",
+    "Comedications",
+    "Comorbidities",
+    "DiabetesComplications",
+    "DiabetesDuration",
+    "Frailty_HealthcareUse",
+    "GlucoseLoweringTx",
+    "HbA1c",
+    "Obesity_dx",
+    "PriorUrogenitalInfection",
+    "Sex",
+    "UrogenitalPathology_Surgery",
+    "eGFR",
+    "SES"
+   ]
+  }
+ },
+ {
+  "tool": "analyze_dag",
+  "arguments": {
+   "dagitty_string": "@file:inputs/dag_v2_pruned.dagitty"
+  }
+ },
+ {
+  "tool": "check_overadjustment",
+  "arguments": {
+   "dagitty_string": "@file:inputs/dag_v2_pruned.dagitty",
+   "adjustment_set": [
+    "Age",
+    "CalendarYear",
+    "Comedications",
+    "Comorbidities",
+    "DiabetesComplications",
+    "DiabetesDuration",
+    "Frailty_HealthcareUse",
+    "GlucoseLoweringTx",
+    "HbA1c",
+    "Obesity_dx",
+    "PriorUrogenitalInfection",
+    "Sex",
+    "UrogenitalPathology_Surgery",
+    "eGFR"
+   ]
+  }
+ }
+]

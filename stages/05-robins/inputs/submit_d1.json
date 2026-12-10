@@ -1,0 +1,51 @@
+{
+ "result_id": "UTI1y_ITT_empa_vs_dapa",
+ "domain": 1,
+ "answers": [
+  {
+   "question": "1.1",
+   "response": "WN",
+   "evidence_mode": "reviewer_prior",
+   "rationale": "Every P1 node is among the authors' PS/IPTW covariates, and weighting balanced all of them (SMD ≤0.01) except CalendarYear, whose index-year SMD stayed at 0.40 after IPTW with no further adjustment in the outcome model. Following the reviewer, the size of the residual confounding is not inferred from that imbalance; the authors report that UTI estimates were stable across calendar-year strata, so the remaining bias is judged probably not substantial. BMI beyond hospital-diagnosed obesity, lifestyle, SES and hygiene are not controlled, but they are potential confounders outside P1 and are not counted here.",
+   "quotes": [
+    "IPT weighting reduced all standardized mean differences to ≤ 0.01, except for initiation year (Figure S2).",
+    "Because treatment choice evolved over calendar time reflecting changes in clinical practice, complete balance for calendar year was not achieved",
+    "Propensity scores (PSs) were computed using logistic regression models predicting the probability of initiating dapagliflozin versus empagliflozin."
+   ],
+   "prior_ref": "P1 all 14 nodes (Age, Sex, CalendarYear, DiabetesDuration, DiabetesComplications, GlucoseLoweringTx, HbA1c, eGFR, PriorUrogenitalInfection, UrogenitalPathology_Surgery, Comorbidities, Comedications, Frailty_HealthcareUse, Obesity_dx); deciding item = CalendarYear (residual index-year SMD 0.40 after IPTW)"
+  },
+  {
+   "question": "1.2",
+   "response": "PY",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "Covariates are objective records from nationwide Danish registries: hospital diagnoses with a 10-year look-back, dispensed prescriptions with a 1-year look-back, and lab values (HbA1c, eGFR) measured before initiation. The main weak measure is Obesity_dx (hospital obesity diagnoses have low sensitivity for BMI), which the authors acknowledge.",
+   "quotes": [
+    "Data on covariates were obtained from nationwide registries and are listed in Tables 1 and S2.",
+    "Look-back period is one year for reimbursed prescriptions and ten years for hospital diagnoses.",
+    "only hospital contact diagnoses of obesity, which have a known low sensitivity for BMI in the obese range"
+   ]
+  },
+  {
+   "question": "1.3",
+   "response": "N",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "The PS model uses only baseline covariates measured before the index date. Death is a competing risk, not conditioned on, and ITT does not censor at switch or discontinuation. DAG Studio overadjustment check under V1 was ok.",
+   "quotes": [
+    "Same, except all baseline covariates used to calculate the inverse probability weights",
+    "The eGFR value used was the most recent measurement prior to treatment initiation."
+   ]
+  },
+  {
+   "question": "1.4",
+   "response": "N",
+   "evidence_mode": "manuscript_positive",
+   "rationale": "The only bias-related checks are an external BMI comparison in the DD2 cohort (Table S6, cited as S7), which found almost identical median BMI, and calendar-year stratification, which left UTI estimates stable. Neither points to serious uncontrolled confounding. No negative controls, E-values or quantitative bias analysis.",
+   "quotes": [
+    "assessed BMI levels among empagliflozin and dapagliflozin users in an external Danish clinical cohort of patients with Type 2 diabetes",
+    "In stratified analyses, RRs for GTI and phimosis were slightly higher in earlier calendar years and attenuated in later periods, while estimates for UTI remained stable."
+   ]
+  }
+ ],
+ "support": "Active-comparator new-user design comparing empagliflozin with dapagliflozin, using stabilised IPTW on 49 baseline registry covariates that map onto all 14 ratified P1 nodes. Weighting balanced every covariate (SMD ≤0.01) except index year (SMD 0.41 crude, 0.40 weighted), which the authors attribute to market-entry timing. Calendar year was not added to the outcome model, but UTI estimates were reported stable across calendar-year strata. Per the reviewer's ruling, no magnitude of residual confounding is inferred from the imbalance itself, so 1.1 is WN with CalendarYear as the deciding item. Covariates are objective pre-baseline registry measures (1.2 PY; Obesity_dx is a low-sensitivity BMI proxy) and no post-baseline variable is adjusted for (1.3 N). Potential unmeasured confounders outside P1 (BMI, lifestyle, SES, hygiene) are acknowledged by the authors, and BMI is partly addressed by an external DD2 comparison. There are no negative controls, E-values or formal bias analysis, and nothing points to serious confounding (1.4 N).",
+ "direction_of_bias": "Unpredictable (calendar-year residual imbalance and unmeasured BMI/SES/lifestyle/hygiene have no clearly established direction)"
+}
